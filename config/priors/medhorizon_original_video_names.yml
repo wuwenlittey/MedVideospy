@@ -1,0 +1,4 @@
+# Use ONLY when your MultiBypass files already match the released metadata IDs.
+agent:
+  sd_hierarchical:
+    video_map_path: null

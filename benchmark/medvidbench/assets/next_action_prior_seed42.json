@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "protocol": {
+    "source_manifest": "experiments/data_splits/main/medvidbench/next_action_source_seed42.json",
+    "test_manifest": "experiments/data_splits/main/medvidbench/next_action_test_seed42.json",
+    "source_questions": 335,
+    "test_questions": 335,
+    "source_videos": 40,
+    "test_videos": 41,
+    "video_overlap": 0,
+    "policy": "Fixed source-stratified 40/41 video split with 335/335 questions; candidate-set and source answer distributions use source answers only.",
+    "name": "next_action_prior_seed42"
+  },
+  "temporal": {
+    "tal": {},
+    "next_action": {
+      "AVOS": {
+        "n": 18,
+        "distribution": {
+          "tying": 0.666667,
+          "suturing": 0.333333
+        },
+        "support_videos": 3
+      },
+      "AVOS::cutting|suturing|tying": {
+        "n": 18,
+        "distribution": {
+          "tying": 0.666667,
+          "suturing": 0.333333
+        },
+        "support_videos": 3
+      },
+      "CholecT50": {
+        "n": 51,
+        "distribution": {
+          "gallbladder extraction": 0.294118,
+          "gallbladder packaging": 0.254902,
+          "cleaning and coagulation": 0.235294,
+          "gallbladder dissection": 0.117647,
+          "clipping and cutting": 0.098039
+        },
+        "support_videos": 18
+      },
+      "CholecT50::carlot triangle dissection|cleaning and coagulation|clipping and cutting|gallbladder dissection|gallbladder extraction|gallbladder packaging|preparation": {
+        "n": 51,
+        "distribution": {
+          "gallbladder extraction": 0.294118,
+          "gallbladder packaging": 0.254902,
+          "cleaning and coagulation": 0.235294,
+          "gallbladder dissection": 0.117647,
+          "clipping and cutting": 0.098039
+        },
+        "support_videos": 18
+      },
+      "CoPESD": {
+        "n": 163,
+        "distribution": {
+          "dissect flap tissue with knife": 0.644172,
+          "retract flap edge with forceps only": 0.165644,
+          "lift flap with forceps": 0.110429,
+          "position flap with forceps only": 0.067485,
+          "stabilize flap with forceps": 0.01227
+        },
+        "support_videos": 4
+      },
+      "CoPESD::dissect flap tissue with knife|lift flap with forceps|position flap with forceps and knife|position flap with forceps only|retract flap edge with forceps and knife|retract flap edge with forceps only|stabilize flap with forceps": {
+        "n": 163,
+        "distribution": {
+          "dissect flap tissue with knife": 0.644172,
+          "retract flap edge with forceps only": 0.165644,
+          "lift flap with forceps": 0.110429,
+          "position flap with forceps only": 0.067485,
+          "stabilize flap with forceps": 0.01227
+        },
+        "support_videos": 4
+      },
+      "EgoSurgery": {
+        "n": 87,
+        "distribution": {
+          "dissection": 0.37931,
+          "hemostasis": 0.252874,
+          "incision": 0.195402,
+          "closure": 0.137931,
+          "design": 0.034483
+        },
+        "support_videos": 7
+      },
+      "EgoSurgery::closing|dressing|incision|preparation": {
+        "n": 87,
+        "distribution": {
+          "dissection": 0.37931,
+          "hemostasis": 0.252874,
+          "incision": 0.195402,
+          "closure": 0.137931,
+          "design": 0.034483
+        },
+        "support_videos": 7
+      },
+      "NurViD": {
+        "n": 16,
+        "distribution": {
+          "position the patient": 0.3125,
+          "withdraw contaminated bed shee": 0.1875,
+          "document": 0.125,
+          "secure ostomy bag": 0.125,
+          "check": 0.0625,
+          "rub lower limbs": 0.0625,
+          "handwashing": 0.0625,
+          "administer oxygen": 0.0625
+        },
+        "support_videos": 8
+      },
+      "NurViD::administer oxygen|assist with ventilation using a simple respirator|defibrillate|identify cardiac arrest|open airway|perform chest compressions": {
+        "n": 1,
+        "distribution": {
+          "administer oxygen": 1.0
+        },
+        "support_videos": 1
+      },
+      "NurViD::apply leak prevention ointment|apply skin protection film|cleanse skin|handwashing|remove ostomy bag|remove the base plate|secure ostomy bag|secure the base|spray stoma care powder|trim ostomy bag baseplate": {
+        "n": 2,
+        "distribution": {
+          "secure ostomy bag": 1.0
+        },
+        "support_videos": 1
+      },
+      "NurViD::assist patient taking medicine|check|document|handwashing|organize the bed unit|position the patient|prepare medications": {
+        "n": 1,
+        "distribution": {
+          "check": 1.0
+        },
+        "support_videos": 1
+      },
+      "NurViD::change pillowcase|handwashing|prepare operating space|remove proximal bedsheet|replace clean bedsheet|spread the opposite side bed sheet|spread the proximal bedshee|withdraw contaminated bed shee|withdraw the opposite side bed sheet": {
+        "n": 3,
+        "distribution": {
+          "withdraw contaminated bed shee": 1.0
+        },
+        "support_videos": 1
+      },
+      "NurViD::change upper clothing|cleanse back|cleanse chest and abdomen|cleanse perineum|handwashing|rub lower limbs|rub upper limbs|soak feet|wash face": {
+        "n": 1,
+        "distribution": {
+          "rub lower limbs": 1.0
+        },
+        "support_videos": 1
+      },
+      "NurViD::check the pressure reducer|document|insert gastric tube|measure the length of the gastric tube|observe drainage situation|position the patient": {
+        "n": 2,
+        "distribution": {
+          "document": 1.0
+        },
+        "support_videos": 1
+      },
+      "NurViD::check|collect stool specimen|handwashing|wear gloves": {
+        "n": 1,
+        "distribution": {
+          "handwashing": 1.0
+        },
+        "support_videos": 1
+      },
+      "NurViD::clean and scrub the perineum|draw bed curtains|place an underpad|position the patient": {
+        "n": 5,
+        "distribution": {
+          "position the patient": 1.0
+        },
+        "support_videos": 1
+      }
+    },
+    "dense_captioning": {}
+  },
+  "spatial_action_object": {
+    "stg": {},
+    "region_caption": {
+      "objects": {},
+      "object_phase": {}
+    },
+    "cvs_assessment": {}
+  }
+}

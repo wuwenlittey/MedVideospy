@@ -166,3 +166,28 @@ python benchmark/medvidbench/run.py \
 `--sample-manifest experiments/data_splits/main/medvidbench/leaderboard_test.json`。全量完成后，
 将 `submission.json` 上传到
 [MedVidBench Leaderboard](https://huggingface.co/spaces/UII-AI/MedVidBench-Leaderboard)。
+
+## 多模态索引与语义工具
+
+```bash
+python -m benchmark.medvidbench.build_index --workers 8
+python -m benchmark.medvidbench.run --agent videospy --mode debug \
+  --enabled-tools semantic_search semantic_overview clip_skim frame_inspect
+```
+
+两个语义工具可以分别启用。Embedding 共用 `tools.semantic_search` 配置，
+`semantic_overview` 的视觉模型仍使用自己的配置。未预建时，首次调用会自动建立当前输入的索引。
+
+建库入口默认 `--mode full`，不指定 `--sample-manifest` 时处理整个公开数据集。
+可传入与评测相同的 manifest，再按 mode 采样。隐藏集同样通过 manifest 选择，
+只支持 full。路径参数为 `--metadata-path`、`--frame-root`，`--config` 可重复。
+`--force` 强制重建，默认复用已完成索引；单项失败不影响其他输入，最终返回非零退出码。
+
+索引只使用样本实际提供的有序图片和 FPS，包括 Reader 绘制的 RC 目标框，不扩展到完整源视频。
+同一 `video_id` 的不同帧序列、FPS 或目标框分别缓存，相同输入在不同问题之间复用。
+低 FPS 不会补造图片，没有帧的切片不生成向量。所有返回时间均从当前输入序列起点计算，
+与原有查看工具一致。
+
+缓存位于 `output/videospy/index/medvidbench/<model>/2048d_clip10s_fps1/`，
+文件名为 `<video_id>.<指纹>.json`。改变索引参数会使用对应目录和新缓存，
+改变检索 Top-K 或工具组合不需要重建。

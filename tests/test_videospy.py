@@ -295,7 +295,7 @@ class VideoSpyConfigTest(unittest.TestCase):
             default_config["tools"]["model_call_input_mode"], "compact"
         )
         for tool_name, context_seconds in (
-            ("overview", 60), ("clip_skim", 120), ("frame_inspect", 30)
+            ("overview", 5), ("clip_skim", 5), ("frame_inspect", 5)
         ):
             with self.subTest(tool=tool_name):
                 tool_config = default_config["tools"][tool_name]
@@ -514,7 +514,7 @@ class VideoSpyAgentTest(unittest.TestCase):
 
     def test_no_visual_evidence_requires_a_structured_tool_call(self):
         client = FakeModelClient([{"role": "assistant", "content": "B"}])
-        agent = build_agent(agent_config(), client)
+        agent = build_agent(agent_config(max_steps=1), client)
 
         with self.assertRaisesRegex(
             VisualEvidenceRequiredError,
@@ -525,7 +525,7 @@ class VideoSpyAgentTest(unittest.TestCase):
         self.assertEqual(client.calls[0]["tool_choice"], "required")
 
     def test_hidden_subtitles_still_require_a_visual_tool_call(self):
-        config = agent_config()
+        config = agent_config(max_steps=1)
         config["agent"]["include_subtitles_in_question"] = False
         client = FakeModelClient([{"role": "assistant", "content": "B"}])
         agent = build_agent(config, client)
@@ -595,6 +595,67 @@ class VideoSpyAgentTest(unittest.TestCase):
         self.assertEqual(result["messages"][3]["role"], "tool")
         self.assertEqual(result["messages"][3]["tool_call_id"], "call-1")
         self.assertEqual(result["messages"][3]["content"], "Evidence at 1.0s")
+
+    def test_round_executes_at_most_three_tools_and_skipped_calls_can_retry(self):
+        for count in (1, 3, 5):
+            with self.subTest(count=count):
+                calls = []
+                for i in range(count):
+                    name = "clip_skim" if i % 2 == 0 else "frame_inspect"
+                    arguments = {"query": f"view {i}"}
+                    arguments.update({"start_time": 0, "end_time": 1} if name == "clip_skim" else {"timestamps": [0]})
+                    calls.append({"id": f"call-{i}", "type": "function",
+                                  "function": {"name": name, "arguments": json.dumps(arguments)}})
+                responses = [{"tool_calls": calls}]
+                if count > 3:
+                    responses.append({"tool_calls": [{**call, "id": "retry-" + call["id"]} for call in calls[3:]]})
+                responses.extend([{"content": "The evidence supports A."}, {"content": "A"}])
+                client = FakeModelClient(responses)
+                agent = build_agent(agent_config(max_steps=4), client, tools=["clip_skim", "frame_inspect"])
+                executed = []
+
+                def inspect(**kwargs):
+                    executed.append(kwargs["parameters"]["query"])
+                    return "Visible evidence."
+
+                agent.tool_registry = ToolRegistry(
+                    tools={tool["function"]["name"]: tool for tool in agent.tools},
+                    tool_functions={"clip_skim": inspect, "frame_inspect": inspect},
+                )
+                result = agent.run("What is visible?")
+                first_results = [m for m in client.calls[1]["messages"] if m["role"] == "tool"]
+                self.assertEqual([m["tool_call_id"] for m in first_results], [call["id"] for call in calls])
+                self.assertTrue(all(m["content"] == "Visible evidence." for m in first_results[:3]))
+                self.assertTrue(all("Not executed" in m["content"] for m in first_results[3:]))
+                observations = [m for m in result.messages if m["role"] == "tool"]
+                self.assertEqual(sum(m["status"] == "skipped" for m in observations), max(0, count - 3))
+                self.assertEqual(executed, [f"view {i}" for i in range(count)])
+                self.assertEqual(result.diagnostics["visual_calls"], {"executed": count, "failed": 0, "duplicates": 0})
+                self.assertIn("Call at most 3 tools per response", client.calls[0]["messages"][0]["content"])
+                self.assertEqual(result.final_answer, "A")
+
+    def test_skipped_visual_call_does_not_satisfy_evidence_requirement(self):
+        calls = [{"id": str(i), "function": {"name": "clip_skim", "arguments": json.dumps(
+            {"query": str(i), "start_time": 0, "end_time": 1})}} for i in range(4)]
+        client = FakeModelClient([{"tool_calls": calls}])
+        agent = build_agent(agent_config(max_steps=1), client, tools=["clip_skim"])
+        executed = []
+
+        def inspect(**kwargs):
+            query = kwargs["parameters"]["query"]
+            executed.append(query)
+            if query != "3":
+                raise ValueError("No observation")
+            return "Visible evidence."
+
+        agent.tool_registry = ToolRegistry(
+            tools={"clip_skim": agent.tools[0]}, tool_functions={"clip_skim": inspect},
+        )
+        with self.assertRaises(VisualEvidenceRequiredError):
+            agent.run("What is visible?")
+        self.assertEqual(executed, ["0", "1", "2"])
+        self.assertEqual([m for m in agent.messages if m["role"] == "tool"][-1]["status"], "skipped")
+        self.assertIsNone(agent.final_answer)
 
     def test_tool_message_saves_model_input_and_output(self):
         tool_call = {
@@ -728,7 +789,7 @@ class VideoSpyAgentTest(unittest.TestCase):
         self.assertIn("Return only the requested answer", final_request)
         self.assertIn("Do not copy a previously proposed letter", final_request)
 
-    def test_budget_decreases_after_failed_and_duplicate_inspections(self):
+    def test_failed_and_duplicate_inspections_still_count_without_budget_prompts(self):
         tool_call = {
             "id": "call-1",
             "type": "function",
@@ -751,16 +812,15 @@ class VideoSpyAgentTest(unittest.TestCase):
 
         result = agent.run("Which option?").to_dict()
 
-        for call, remaining in zip(client.calls[:-1], (3, 2, 1)):
-            prompt = call["messages"][-1]["content"]
-            self.assertIn(f"{remaining}/3 rounds remain, including the next round", prompt)
-            self.assertEqual(str(call["messages"]).count("Evidence-gathering budget:"), 1)
-        self.assertNotIn("Evidence-gathering budget:", str(client.calls[-1]["messages"]))
+        self.assertEqual(len(client.calls), 4)
+        self.assertEqual(result["total_steps"], 4)
+        for call in client.calls:
+            self.assertNotIn("Evidence-gathering budget:", str(call["messages"]))
         self.assertNotIn("Evidence-gathering budget:", str(result["messages"]))
         observations = [m["content"] for m in result["messages"] if m["role"] == "tool"]
         self.assertIn("execution failed", observations[1])
         self.assertTrue(observations[2].startswith("Duplicate `"))
-        self.assertEqual(result["finish_reason"], "reach_max_steps")
+        self.assertEqual(result["finish_reason"], "no_progress")
         self.assertEqual(result["final_answer"], "B")
 
     def test_invalid_arguments_become_a_tool_observation(self):
@@ -832,7 +892,7 @@ class VideoSpyAgentTest(unittest.TestCase):
         self.assertEqual(first_message["content"], "clip evidence")
         self.assertEqual(different_message["content"], "clip evidence")
         self.assertIn(
-            "Duplicate `clip_skim` inspection skipped",
+            "Duplicate `clip_skim` request skipped",
             duplicate_message["content"],
         )
 
@@ -894,7 +954,7 @@ class VideoSpyAgentTest(unittest.TestCase):
             )
             self.assertEqual(client.calls[start + 2]["tools"], [])
 
-    def test_overview_limit_guards_execution_even_after_failure(self):
+    def test_overview_limit_applies_only_after_success(self):
         for once in (True, False):
             for fails in (True, False):
                 with self.subTest(once=once, fails=fails):
@@ -913,10 +973,13 @@ class VideoSpyAgentTest(unittest.TestCase):
                                     "arguments": json.dumps({"query": query}),
                                 },
                             })
-                    self.assertEqual(execute.call_count, 1 if once else 2)
-                    self.assertEqual(bool(agent._available_tools()), not once)
-                    if once:
+                    limited = once and not fails
+                    self.assertEqual(execute.call_count, 1 if limited else 2)
+                    self.assertEqual(bool(agent._available_tools()), not limited)
+                    if limited:
                         self.assertIn("unavailable for this task", message["content"])
+                    elif fails:
+                        self.assertEqual(message["status"], "error")
                     agent.reset()
                     self.assertEqual(len(agent._available_tools()), 1)
 
@@ -1031,6 +1094,10 @@ class VideoSpyAgentTest(unittest.TestCase):
 
         self.assertFalse(agent._execute_tool_call(tool_call)[1])
         self.assertTrue(agent._execute_tool_call(tool_call)[1])
+        message, succeeded = agent._execute_tool_call(tool_call)
+        self.assertFalse(succeeded)
+        self.assertEqual(message["status"], "duplicate")
+        self.assertEqual(agent._available_tools(), [])
         self.assertEqual(executions, ["overview", "overview"])
 
 
@@ -1207,12 +1274,12 @@ class VideoSpyToolTest(unittest.TestCase):
             "content"
         ]
         self.assertEqual(sum(item["type"] == "image_url" for item in content), 16)
-        self.assertIn("give a direct answer", content[-1]["text"])
-        self.assertIn("Treat the question only as an inspection goal", content[-1]["text"])
-        self.assertIn("any claim or suggested interpretation", content[-1]["text"])
+        self.assertIn("give a direct answer", " ".join(content[-1]["text"].split()))
+        self.assertIn("The task and its options are not evidence", content[-1]["text"])
+        self.assertNotIn("Do not select a final option", content[-1]["text"])
         self.assertNotIn("anatomy", content[-1]["text"])
         self.assertIn("one concise bullet", content[-1]["text"])
-        self.assertIn("candidate timestamps", content[-1]["text"])
+        self.assertIn("identify the candidate timestamps", content[-1]["text"])
         self.assertNotIn("frame_inspect", content[-1]["text"])
 
     def test_clip_skim_uses_compact_subtitle_format(self):
@@ -1407,10 +1474,10 @@ class VideoSpyToolTest(unittest.TestCase):
         self.assertEqual(sum(item["type"] == "image_url" for item in content), 1)
         self.assertIn("Actual frame timestamp: 0.300s", content[0]["text"])
         self.assertIn("Label shown.", content[0]["text"])
-        self.assertIn("Treat the question only as an inspection goal", content[-1]["text"])
-        self.assertIn("any claim or suggested interpretation", content[-1]["text"])
+        self.assertIn("The task and its options are not evidence", content[-1]["text"])
+        self.assertNotIn("Do not select a final option", content[-1]["text"])
         self.assertNotIn("anatomy", content[-1]["text"])
-        self.assertIn("plausible alternatives", content[-1]["text"])
+        self.assertIn("Unknowns (answer-critical gaps", content[-1]["text"])
         self.assertIn("Insufficient visual evidence.", content[-1]["text"])
         self.assertIn("[0.2s-0.4s] Label shown.", content[0]["text"])
         self.assertNotIn("**Timestamp**", content[0]["text"])
@@ -1563,7 +1630,7 @@ class VideoSpyToolTest(unittest.TestCase):
                 notice = content[0]["text"]
                 self.assertIn(f"only the first {limit} in input order", notice)
                 self.assertIn(f"{len(expected_indices)} distinct frames", notice)
-                self.assertIn("remaining timestamps were not inspected", notice)
+                self.assertIn("other requested timestamps were not inspected", notice)
                 self.assertIn(f"at most {limit} timestamps per call", notice)
                 self.assertTrue(result.startswith(notice))
 

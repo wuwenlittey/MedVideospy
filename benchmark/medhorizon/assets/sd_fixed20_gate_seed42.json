@@ -1,0 +1,601 @@
+{
+  "version": 1,
+  "protocol": "thresholds frozen from source-video internal validation",
+  "gate": {
+    "min_support_videos": 1,
+    "min_normalized_score": 0.8,
+    "min_normalized_margin": 0.7,
+    "max_nearest_distance": 0.1
+  },
+  "high_confidence_uids": [
+    "15",
+    "20",
+    "21",
+    "123",
+    "131",
+    "156",
+    "183",
+    "185",
+    "202",
+    "231",
+    "309",
+    "323",
+    "342",
+    "389",
+    "411",
+    "420",
+    "443",
+    "458",
+    "488",
+    "504",
+    "509",
+    "521",
+    "524",
+    "529",
+    "545",
+    "564",
+    "587",
+    "638",
+    "639",
+    "641",
+    "642",
+    "681",
+    "697",
+    "741",
+    "781",
+    "783",
+    "810",
+    "846"
+  ],
+  "base_fallback_uids": [
+    "23",
+    "51",
+    "53",
+    "68",
+    "80",
+    "116",
+    "121",
+    "197",
+    "206",
+    "241",
+    "244",
+    "335",
+    "386",
+    "387",
+    "402",
+    "408",
+    "412",
+    "422",
+    "444",
+    "511",
+    "538",
+    "563",
+    "567",
+    "680",
+    "714",
+    "774",
+    "847"
+  ],
+  "audit": {
+    "15": {
+      "accepted": true,
+      "prior_answer": "C",
+      "support_videos": 2,
+      "normalized_score": 0.9999831339850652,
+      "normalized_margin": 0.9999662817887787,
+      "nearest_distance": 0.08351759951314797
+    },
+    "20": {
+      "accepted": true,
+      "prior_answer": "B",
+      "support_videos": 3,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.00739126773328129
+    },
+    "21": {
+      "accepted": true,
+      "prior_answer": "C",
+      "support_videos": 3,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.0017974313017835863
+    },
+    "23": {
+      "accepted": false,
+      "prior_answer": "A",
+      "support_videos": 1,
+      "normalized_score": 0.5591827150786297,
+      "normalized_margin": 0.11836543015725937,
+      "nearest_distance": 0.04512037837346583
+    },
+    "51": {
+      "accepted": false,
+      "prior_answer": "C",
+      "support_videos": 1,
+      "normalized_score": 0.9980670095089447,
+      "normalized_margin": 0.9961340190178894,
+      "nearest_distance": 0.8711215153168494
+    },
+    "53": {
+      "accepted": false,
+      "prior_answer": "D",
+      "support_videos": 2,
+      "normalized_score": 0.716867262716761,
+      "normalized_margin": 0.43373452543352203,
+      "nearest_distance": 0.05748057181504318
+    },
+    "68": {
+      "accepted": false,
+      "prior_answer": "B",
+      "support_videos": 2,
+      "normalized_score": 0.701914548617369,
+      "normalized_margin": 0.4038290972347381,
+      "nearest_distance": 0.0762725264972568
+    },
+    "80": {
+      "accepted": false,
+      "prior_answer": "C",
+      "support_videos": 2,
+      "normalized_score": 0.6799538146267996,
+      "normalized_margin": 0.43362814292968904,
+      "nearest_distance": 0.0016144450563310153
+    },
+    "116": {
+      "accepted": false,
+      "prior_answer": "C",
+      "support_videos": 3,
+      "normalized_score": 0.6791231061478383,
+      "normalized_margin": 0.35824621229567655,
+      "nearest_distance": 0.017686185052793707
+    },
+    "121": {
+      "accepted": false,
+      "prior_answer": "D",
+      "support_videos": 3,
+      "normalized_score": 0.705396864061961,
+      "normalized_margin": 0.4578457899262628,
+      "nearest_distance": 0.02982651316347046
+    },
+    "123": {
+      "accepted": true,
+      "prior_answer": "D",
+      "support_videos": 3,
+      "normalized_score": 0.9999326733080653,
+      "normalized_margin": 0.9998653466161307,
+      "nearest_distance": 0.05206112677090621
+    },
+    "131": {
+      "accepted": true,
+      "prior_answer": "A",
+      "support_videos": 2,
+      "normalized_score": 0.9296735466026212,
+      "normalized_margin": 0.8593609126916847,
+      "nearest_distance": 0.03363759616310788
+    },
+    "156": {
+      "accepted": true,
+      "prior_answer": "D",
+      "support_videos": 2,
+      "normalized_score": 0.9999999999999987,
+      "normalized_margin": 0.9999999999999974,
+      "nearest_distance": 0.015438747026162769
+    },
+    "183": {
+      "accepted": true,
+      "prior_answer": "D",
+      "support_videos": 2,
+      "normalized_score": 0.999999996258495,
+      "normalized_margin": 0.99999999251699,
+      "nearest_distance": 0.02608714609303925
+    },
+    "185": {
+      "accepted": true,
+      "prior_answer": "C",
+      "support_videos": 2,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.007995648619738227
+    },
+    "197": {
+      "accepted": false,
+      "prior_answer": "B",
+      "support_videos": 2,
+      "normalized_score": 0.5682736503905179,
+      "normalized_margin": 0.14793904052556145,
+      "nearest_distance": 0.0029323266203397924
+    },
+    "202": {
+      "accepted": true,
+      "prior_answer": "D",
+      "support_videos": 2,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.0243083603497396
+    },
+    "206": {
+      "accepted": false,
+      "prior_answer": "D",
+      "support_videos": 1,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.12935619583446195
+    },
+    "231": {
+      "accepted": true,
+      "prior_answer": "C",
+      "support_videos": 3,
+      "normalized_score": 0.9970100745118694,
+      "normalized_margin": 0.9940201490237406,
+      "nearest_distance": 0.005989724844315321
+    },
+    "241": {
+      "accepted": false,
+      "prior_answer": "C",
+      "support_videos": 1,
+      "normalized_score": 0.9999999995248243,
+      "normalized_margin": 0.9999999990630726,
+      "nearest_distance": 0.12845957523851126
+    },
+    "244": {
+      "accepted": false,
+      "prior_answer": "D",
+      "support_videos": 2,
+      "normalized_score": 0.6813283945705741,
+      "normalized_margin": 0.36361336465494687,
+      "nearest_distance": 0.006539863210335173
+    },
+    "309": {
+      "accepted": true,
+      "prior_answer": "B",
+      "support_videos": 2,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.024873989983092204
+    },
+    "323": {
+      "accepted": true,
+      "prior_answer": "D",
+      "support_videos": 2,
+      "normalized_score": 0.9999999561205023,
+      "normalized_margin": 0.9999999122410047,
+      "nearest_distance": 0.0016770853082769266
+    },
+    "335": {
+      "accepted": false,
+      "prior_answer": "A",
+      "support_videos": 1,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.10254035093577438
+    },
+    "342": {
+      "accepted": true,
+      "prior_answer": "A",
+      "support_videos": 2,
+      "normalized_score": 0.9999991517345894,
+      "normalized_margin": 0.999998338455456,
+      "nearest_distance": 0.047540422019000717
+    },
+    "386": {
+      "accepted": false,
+      "prior_answer": "C",
+      "support_videos": 1,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.42652162310994296
+    },
+    "387": {
+      "accepted": false,
+      "prior_answer": "C",
+      "support_videos": 1,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.2899024187459359
+    },
+    "389": {
+      "accepted": true,
+      "prior_answer": "D",
+      "support_videos": 3,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.00026630563486637615
+    },
+    "402": {
+      "accepted": false,
+      "prior_answer": "A",
+      "support_videos": 2,
+      "normalized_score": 0.9999999976924129,
+      "normalized_margin": 0.9999999953848259,
+      "nearest_distance": 0.46902586420737846
+    },
+    "408": {
+      "accepted": false,
+      "prior_answer": "A",
+      "support_videos": 2,
+      "normalized_score": 0.7235091562938153,
+      "normalized_margin": 0.447018448879596,
+      "nearest_distance": 0.02387705855256217
+    },
+    "411": {
+      "accepted": true,
+      "prior_answer": "A",
+      "support_videos": 2,
+      "normalized_score": 0.9999994276483921,
+      "normalized_margin": 0.9999988552967842,
+      "nearest_distance": 0.015179245278588271
+    },
+    "412": {
+      "accepted": false,
+      "prior_answer": "D",
+      "support_videos": 2,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.30810315426017093
+    },
+    "420": {
+      "accepted": true,
+      "prior_answer": "B",
+      "support_videos": 2,
+      "normalized_score": 0.9999561106122591,
+      "normalized_margin": 0.9999122212245182,
+      "nearest_distance": 0.09474482266940187
+    },
+    "422": {
+      "accepted": false,
+      "prior_answer": "A",
+      "support_videos": 3,
+      "normalized_score": 0.9999999999999192,
+      "normalized_margin": 0.9999999999998385,
+      "nearest_distance": 0.17462244791203568
+    },
+    "443": {
+      "accepted": true,
+      "prior_answer": "B",
+      "support_videos": 1,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.01304101223720354
+    },
+    "444": {
+      "accepted": false,
+      "prior_answer": "B",
+      "support_videos": 2,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.5116360846925702
+    },
+    "458": {
+      "accepted": true,
+      "prior_answer": "B",
+      "support_videos": 2,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.02472661901205586
+    },
+    "488": {
+      "accepted": true,
+      "prior_answer": "A",
+      "support_videos": 2,
+      "normalized_score": 0.999831878007892,
+      "normalized_margin": 0.99966865997755,
+      "nearest_distance": 0.07292797804344034
+    },
+    "504": {
+      "accepted": true,
+      "prior_answer": "D",
+      "support_videos": 1,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.07582767202861906
+    },
+    "509": {
+      "accepted": true,
+      "prior_answer": "B",
+      "support_videos": 3,
+      "normalized_score": 0.9999999982881583,
+      "normalized_margin": 0.9999999965763167,
+      "nearest_distance": 0.0016206646079708897
+    },
+    "511": {
+      "accepted": false,
+      "prior_answer": "D",
+      "support_videos": 2,
+      "normalized_score": 0.5129543233100433,
+      "normalized_margin": 0.025908646620086684,
+      "nearest_distance": 0.0066551528247247305
+    },
+    "521": {
+      "accepted": true,
+      "prior_answer": "D",
+      "support_videos": 3,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.08382168641687793
+    },
+    "524": {
+      "accepted": true,
+      "prior_answer": "C",
+      "support_videos": 2,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.05979841054467916
+    },
+    "529": {
+      "accepted": true,
+      "prior_answer": "A",
+      "support_videos": 3,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.0038237381565577877
+    },
+    "538": {
+      "accepted": false,
+      "prior_answer": "D",
+      "support_videos": 1,
+      "normalized_score": 0.7120654247698232,
+      "normalized_margin": 0.424130849902719,
+      "nearest_distance": 0.00516007082186086
+    },
+    "545": {
+      "accepted": true,
+      "prior_answer": "D",
+      "support_videos": 2,
+      "normalized_score": 0.9999999999999997,
+      "normalized_margin": 0.9999999999999993,
+      "nearest_distance": 0.067782119057476
+    },
+    "563": {
+      "accepted": false,
+      "prior_answer": "D",
+      "support_videos": 2,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.2923950743705491
+    },
+    "564": {
+      "accepted": true,
+      "prior_answer": "C",
+      "support_videos": 1,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.010185009348360308
+    },
+    "567": {
+      "accepted": false,
+      "prior_answer": "B",
+      "support_videos": 1,
+      "normalized_score": 0.771551600238048,
+      "normalized_margin": 0.5431032004760961,
+      "nearest_distance": 0.004047175663871
+    },
+    "587": {
+      "accepted": true,
+      "prior_answer": "A",
+      "support_videos": 2,
+      "normalized_score": 0.9661508842899259,
+      "normalized_margin": 0.9323017685798519,
+      "nearest_distance": 0.03185084000434818
+    },
+    "638": {
+      "accepted": true,
+      "prior_answer": "D",
+      "support_videos": 2,
+      "normalized_score": 0.9601132978454812,
+      "normalized_margin": 0.9202265956909622,
+      "nearest_distance": 0.09259418908769212
+    },
+    "639": {
+      "accepted": true,
+      "prior_answer": "A",
+      "support_videos": 2,
+      "normalized_score": 0.9051291184020496,
+      "normalized_margin": 0.8250116311669955,
+      "nearest_distance": 0.010065634674922608
+    },
+    "641": {
+      "accepted": true,
+      "prior_answer": "C",
+      "support_videos": 3,
+      "normalized_score": 0.9018014937150898,
+      "normalized_margin": 0.8036029874301795,
+      "nearest_distance": 0.002262549346981446
+    },
+    "642": {
+      "accepted": true,
+      "prior_answer": "A",
+      "support_videos": 3,
+      "normalized_score": 0.9976873310108937,
+      "normalized_margin": 0.9953746620217874,
+      "nearest_distance": 0.018022105286829043
+    },
+    "680": {
+      "accepted": false,
+      "prior_answer": "B",
+      "support_videos": 1,
+      "normalized_score": 0.7690776388658371,
+      "normalized_margin": 0.5381552777316743,
+      "nearest_distance": 0.053045404208194924
+    },
+    "681": {
+      "accepted": true,
+      "prior_answer": "A",
+      "support_videos": 2,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.05276861596067128
+    },
+    "697": {
+      "accepted": true,
+      "prior_answer": "D",
+      "support_videos": 1,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.054388519496422566
+    },
+    "714": {
+      "accepted": false,
+      "prior_answer": "A",
+      "support_videos": 3,
+      "normalized_score": 0.6674023473137382,
+      "normalized_margin": 0.3349142968947807,
+      "nearest_distance": 0.03605582638669058
+    },
+    "741": {
+      "accepted": true,
+      "prior_answer": "B",
+      "support_videos": 2,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.02746272786645987
+    },
+    "774": {
+      "accepted": false,
+      "prior_answer": "D",
+      "support_videos": 1,
+      "normalized_score": 0.6361066578518092,
+      "normalized_margin": 0.27221331570361845,
+      "nearest_distance": 0.01333439121492691
+    },
+    "781": {
+      "accepted": true,
+      "prior_answer": "A",
+      "support_videos": 3,
+      "normalized_score": 0.9858271534881353,
+      "normalized_margin": 0.9716543069762706,
+      "nearest_distance": 0.04646164373240208
+    },
+    "783": {
+      "accepted": true,
+      "prior_answer": "C",
+      "support_videos": 2,
+      "normalized_score": 0.9116410900355981,
+      "normalized_margin": 0.8232821800711962,
+      "nearest_distance": 0.019692863061154697
+    },
+    "810": {
+      "accepted": true,
+      "prior_answer": "B",
+      "support_videos": 2,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.02733642640815223
+    },
+    "846": {
+      "accepted": true,
+      "prior_answer": "C",
+      "support_videos": 1,
+      "normalized_score": 0.8289695427098287,
+      "normalized_margin": 0.7285887783657,
+      "nearest_distance": 0.026148173540350428
+    },
+    "847": {
+      "accepted": false,
+      "prior_answer": "A",
+      "support_videos": 2,
+      "normalized_score": 1.0,
+      "normalized_margin": 1.0,
+      "nearest_distance": 0.6370744645039474
+    }
+  }
+}

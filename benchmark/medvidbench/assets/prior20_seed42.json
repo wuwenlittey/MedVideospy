@@ -1,0 +1,1157 @@
+{
+  "version": 1,
+  "protocol": {
+    "source_manifest": "experiments/data_splits/main/medvidbench/prior20_source_seed42.json",
+    "test_manifest": "experiments/data_splits/main/medvidbench/prior20_test_seed42.json",
+    "source_questions": 225,
+    "test_questions": 899,
+    "source_videos": 18,
+    "test_videos": 76,
+    "video_overlap": 0,
+    "policy": "Aggregate statistics only; held-out answers are never read."
+  },
+  "temporal": {
+    "tal": {
+      "AVOS::cutting": {
+        "support_videos": 1,
+        "start": {
+          "n": 1,
+          "median": 0.00145,
+          "q25": 0.00145,
+          "q75": 0.00145
+        },
+        "end": {
+          "n": 1,
+          "median": 0.034083,
+          "q25": 0.034083,
+          "q75": 0.034083
+        },
+        "duration": {
+          "n": 1,
+          "median": 0.032632,
+          "q25": 0.032632,
+          "q75": 0.032632
+        }
+      },
+      "AVOS::suturing": {
+        "support_videos": 1,
+        "start": {
+          "n": 29,
+          "median": 0.029453,
+          "q25": 0.015759,
+          "q75": 0.04089
+        },
+        "end": {
+          "n": 29,
+          "median": 0.035868,
+          "q25": 0.024764,
+          "q75": 0.058447
+        },
+        "duration": {
+          "n": 29,
+          "median": 0.009933,
+          "q25": 0.003587,
+          "q75": 0.014368
+        }
+      },
+      "AVOS::tying": {
+        "support_videos": 1,
+        "start": {
+          "n": 22,
+          "median": 0.035597,
+          "q25": 0.021941,
+          "q75": 0.045312
+        },
+        "end": {
+          "n": 22,
+          "median": 0.039554,
+          "q25": 0.02616,
+          "q75": 0.047917
+        },
+        "duration": {
+          "n": 22,
+          "median": 0.004095,
+          "q25": 0.002604,
+          "q75": 0.004231
+        }
+      },
+      "CholecT50::cleaning and coagulation": {
+        "support_videos": 1,
+        "start": {
+          "n": 2,
+          "median": 0.046955,
+          "q25": 0.019273,
+          "q75": 0.019273
+        },
+        "end": {
+          "n": 2,
+          "median": 0.095865,
+          "q25": 0.091785,
+          "q75": 0.091785
+        },
+        "duration": {
+          "n": 2,
+          "median": 0.048909,
+          "q25": 0.025307,
+          "q75": 0.025307
+        }
+      },
+      "CholecT50::gallbladder dissection": {
+        "support_videos": 1,
+        "start": {
+          "n": 2,
+          "median": 0.033815,
+          "q25": 0.0,
+          "q75": 0.0
+        },
+        "end": {
+          "n": 2,
+          "median": 0.093906,
+          "q25": 0.087874,
+          "q75": 0.087874
+        },
+        "duration": {
+          "n": 2,
+          "median": 0.060091,
+          "q25": 0.032308,
+          "q75": 0.032308
+        }
+      },
+      "CholecT50::gallbladder extraction": {
+        "support_videos": 1,
+        "start": {
+          "n": 1,
+          "median": 0.349462,
+          "q25": 0.349462,
+          "q75": 0.349462
+        },
+        "end": {
+          "n": 1,
+          "median": 0.498208,
+          "q25": 0.498208,
+          "q75": 0.498208
+        },
+        "duration": {
+          "n": 1,
+          "median": 0.148746,
+          "q25": 0.148746,
+          "q75": 0.148746
+        }
+      },
+      "CoPESD::adjust camera": {
+        "support_videos": 1,
+        "start": {
+          "n": 9,
+          "median": 0.22973,
+          "q25": 0.089552,
+          "q75": 0.554054
+        },
+        "end": {
+          "n": 9,
+          "median": 0.22973,
+          "q25": 0.089552,
+          "q75": 0.554054
+        },
+        "duration": {
+          "n": 9,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0
+        }
+      },
+      "CoPESD::dissect flap tissue with knife": {
+        "support_videos": 1,
+        "start": {
+          "n": 14,
+          "median": 0.338235,
+          "q25": 0.142857,
+          "q75": 0.45098
+        },
+        "end": {
+          "n": 14,
+          "median": 0.468933,
+          "q25": 0.264706,
+          "q75": 0.933333
+        },
+        "duration": {
+          "n": 14,
+          "median": 0.112363,
+          "q25": 0.051948,
+          "q75": 0.285714
+        }
+      },
+      "CoPESD::stabilize flap with forceps": {
+        "support_videos": 1,
+        "start": {
+          "n": 1,
+          "median": 0.466154,
+          "q25": 0.466154,
+          "q75": 0.466154
+        },
+        "end": {
+          "n": 1,
+          "median": 0.498462,
+          "q25": 0.498462,
+          "q75": 0.498462
+        },
+        "duration": {
+          "n": 1,
+          "median": 0.032308,
+          "q25": 0.032308,
+          "q75": 0.032308
+        }
+      },
+      "EgoSurgery::design": {
+        "support_videos": 1,
+        "start": {
+          "n": 2,
+          "median": 0.245665,
+          "q25": 0.0,
+          "q75": 0.0
+        },
+        "end": {
+          "n": 2,
+          "median": 0.288477,
+          "q25": 0.045161,
+          "q75": 0.045161
+        },
+        "duration": {
+          "n": 2,
+          "median": 0.042812,
+          "q25": 0.040462,
+          "q75": 0.040462
+        }
+      },
+      "EgoSurgery::dissection": {
+        "support_videos": 2,
+        "start": {
+          "n": 5,
+          "median": 0.139785,
+          "q25": 0.091549,
+          "q75": 0.289474
+        },
+        "end": {
+          "n": 5,
+          "median": 0.301075,
+          "q25": 0.197183,
+          "q75": 0.986842
+        },
+        "duration": {
+          "n": 5,
+          "median": 0.122449,
+          "q25": 0.105634,
+          "q75": 0.16129
+        }
+      },
+      "EgoSurgery::incision": {
+        "support_videos": 1,
+        "start": {
+          "n": 2,
+          "median": 0.843846,
+          "q25": 0.839416,
+          "q75": 0.839416
+        },
+        "end": {
+          "n": 2,
+          "median": 0.914825,
+          "q25": 0.912409,
+          "q75": 0.912409
+        },
+        "duration": {
+          "n": 2,
+          "median": 0.070979,
+          "q25": 0.068966,
+          "q75": 0.068966
+        }
+      },
+      "EgoSurgery::irrigation": {
+        "support_videos": 1,
+        "start": {
+          "n": 1,
+          "median": 0.743363,
+          "q25": 0.743363,
+          "q75": 0.743363
+        },
+        "end": {
+          "n": 1,
+          "median": 0.858407,
+          "q25": 0.858407,
+          "q75": 0.858407
+        },
+        "duration": {
+          "n": 1,
+          "median": 0.115044,
+          "q25": 0.115044,
+          "q75": 0.115044
+        }
+      },
+      "NurViD::assist patient taking medicine": {
+        "support_videos": 1,
+        "start": {
+          "n": 1,
+          "median": 0.711656,
+          "q25": 0.711656,
+          "q75": 0.711656
+        },
+        "end": {
+          "n": 1,
+          "median": 0.773006,
+          "q25": 0.773006,
+          "q75": 0.773006
+        },
+        "duration": {
+          "n": 1,
+          "median": 0.06135,
+          "q25": 0.06135,
+          "q75": 0.06135
+        }
+      },
+      "NurViD::check": {
+        "support_videos": 2,
+        "start": {
+          "n": 5,
+          "median": 0.303704,
+          "q25": 0.251908,
+          "q75": 0.392405
+        },
+        "end": {
+          "n": 5,
+          "median": 0.974684,
+          "q25": 0.474074,
+          "q75": 1.0
+        },
+        "duration": {
+          "n": 5,
+          "median": 0.17037,
+          "q25": 0.167939,
+          "q75": 0.582278
+        }
+      },
+      "NurViD::clean and scrub the perineum": {
+        "support_videos": 2,
+        "start": {
+          "n": 7,
+          "median": 0.358829,
+          "q25": 0.107143,
+          "q75": 0.447059
+        },
+        "end": {
+          "n": 7,
+          "median": 0.478754,
+          "q25": 0.317604,
+          "q75": 0.670588
+        },
+        "duration": {
+          "n": 7,
+          "median": 0.169027,
+          "q25": 0.119924,
+          "q75": 0.208711
+        }
+      },
+      "NurViD::cleanse skin": {
+        "support_videos": 1,
+        "start": {
+          "n": 1,
+          "median": 0.421348,
+          "q25": 0.421348,
+          "q75": 0.421348
+        },
+        "end": {
+          "n": 1,
+          "median": 0.769663,
+          "q25": 0.769663,
+          "q75": 0.769663
+        },
+        "duration": {
+          "n": 1,
+          "median": 0.348315,
+          "q25": 0.348315,
+          "q75": 0.348315
+        }
+      },
+      "NurViD::handwashing": {
+        "support_videos": 1,
+        "start": {
+          "n": 1,
+          "median": 0.761538,
+          "q25": 0.761538,
+          "q75": 0.761538
+        },
+        "end": {
+          "n": 1,
+          "median": 1.0,
+          "q25": 1.0,
+          "q75": 1.0
+        },
+        "duration": {
+          "n": 1,
+          "median": 0.238462,
+          "q25": 0.238462,
+          "q75": 0.238462
+        }
+      },
+      "NurViD::measure the length of the gastric tube": {
+        "support_videos": 1,
+        "start": {
+          "n": 2,
+          "median": 0.270166,
+          "q25": 0.146497,
+          "q75": 0.146497
+        },
+        "end": {
+          "n": 2,
+          "median": 0.423725,
+          "q25": 0.229299,
+          "q75": 0.229299
+        },
+        "duration": {
+          "n": 2,
+          "median": 0.153559,
+          "q25": 0.082803,
+          "q75": 0.082803
+        }
+      },
+      "NurViD::organize the bed unit": {
+        "support_videos": 1,
+        "start": {
+          "n": 1,
+          "median": 0.826087,
+          "q25": 0.826087,
+          "q75": 0.826087
+        },
+        "end": {
+          "n": 1,
+          "median": 0.869565,
+          "q25": 0.869565,
+          "q75": 0.869565
+        },
+        "duration": {
+          "n": 1,
+          "median": 0.043478,
+          "q25": 0.043478,
+          "q75": 0.043478
+        }
+      },
+      "NurViD::place an underpad": {
+        "support_videos": 1,
+        "start": {
+          "n": 2,
+          "median": 0.769458,
+          "q25": 0.627097,
+          "q75": 0.627097
+        },
+        "end": {
+          "n": 2,
+          "median": 0.859032,
+          "q25": 0.718065,
+          "q75": 0.718065
+        },
+        "duration": {
+          "n": 2,
+          "median": 0.089574,
+          "q25": 0.08818,
+          "q75": 0.08818
+        }
+      },
+      "NurViD::position the patient": {
+        "support_videos": 1,
+        "start": {
+          "n": 2,
+          "median": 0.150307,
+          "q25": 0.0,
+          "q75": 0.0
+        },
+        "end": {
+          "n": 2,
+          "median": 0.429443,
+          "q25": 0.386503,
+          "q75": 0.386503
+        },
+        "duration": {
+          "n": 2,
+          "median": 0.279136,
+          "q25": 0.08589,
+          "q75": 0.08589
+        }
+      },
+      "NurViD::prepare medications": {
+        "support_videos": 1,
+        "start": {
+          "n": 2,
+          "median": 0.132184,
+          "q25": 0.0,
+          "q75": 0.0
+        },
+        "end": {
+          "n": 2,
+          "median": 0.295938,
+          "q25": 0.178082,
+          "q75": 0.178082
+        },
+        "duration": {
+          "n": 2,
+          "median": 0.163754,
+          "q25": 0.149425,
+          "q75": 0.149425
+        }
+      },
+      "NurViD::remove gastric tube": {
+        "support_videos": 1,
+        "start": {
+          "n": 1,
+          "median": 0.952446,
+          "q25": 0.952446,
+          "q75": 0.952446
+        },
+        "end": {
+          "n": 1,
+          "median": 1.0,
+          "q25": 1.0,
+          "q75": 1.0
+        },
+        "duration": {
+          "n": 1,
+          "median": 0.047554,
+          "q25": 0.047554,
+          "q75": 0.047554
+        }
+      },
+      "NurViD::remove ostomy bag": {
+        "support_videos": 1,
+        "start": {
+          "n": 1,
+          "median": 0.777778,
+          "q25": 0.777778,
+          "q75": 0.777778
+        },
+        "end": {
+          "n": 1,
+          "median": 1.0,
+          "q25": 1.0,
+          "q75": 1.0
+        },
+        "duration": {
+          "n": 1,
+          "median": 0.222222,
+          "q25": 0.222222,
+          "q75": 0.222222
+        }
+      },
+      "NurViD::trim ostomy bag baseplate": {
+        "support_videos": 1,
+        "start": {
+          "n": 1,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0
+        },
+        "end": {
+          "n": 1,
+          "median": 0.193191,
+          "q25": 0.193191,
+          "q75": 0.193191
+        },
+        "duration": {
+          "n": 1,
+          "median": 0.193191,
+          "q25": 0.193191,
+          "q75": 0.193191
+        }
+      }
+    },
+    "next_action": {
+      "AVOS": {
+        "n": 1,
+        "distribution": {
+          "tying": 1.0
+        },
+        "support_videos": 1
+      },
+      "AVOS::cutting|suturing|tying": {
+        "n": 1,
+        "distribution": {
+          "tying": 1.0
+        },
+        "support_videos": 1
+      },
+      "CholecT50": {
+        "n": 6,
+        "distribution": {
+          "gallbladder extraction": 0.666667,
+          "cleaning and coagulation": 0.333333
+        },
+        "support_videos": 2
+      },
+      "CholecT50::carlot triangle dissection|cleaning and coagulation|clipping and cutting|gallbladder dissection|gallbladder extraction|gallbladder packaging|preparation": {
+        "n": 6,
+        "distribution": {
+          "gallbladder extraction": 0.666667,
+          "cleaning and coagulation": 0.333333
+        },
+        "support_videos": 2
+      },
+      "CoPESD": {
+        "n": 3,
+        "distribution": {
+          "dissect flap tissue with knife": 1.0
+        },
+        "support_videos": 1
+      },
+      "CoPESD::dissect flap tissue with knife|lift flap with forceps|position flap with forceps and knife|position flap with forceps only|retract flap edge with forceps and knife|retract flap edge with forceps only|stabilize flap with forceps": {
+        "n": 3,
+        "distribution": {
+          "dissect flap tissue with knife": 1.0
+        },
+        "support_videos": 1
+      },
+      "EgoSurgery": {
+        "n": 6,
+        "distribution": {
+          "closure": 0.333333,
+          "hemostasis": 0.333333,
+          "dissection": 0.166667,
+          "irrigation": 0.166667
+        },
+        "support_videos": 2
+      },
+      "EgoSurgery::closing|dressing|incision|preparation": {
+        "n": 6,
+        "distribution": {
+          "closure": 0.333333,
+          "hemostasis": 0.333333,
+          "dissection": 0.166667,
+          "irrigation": 0.166667
+        },
+        "support_videos": 2
+      },
+      "NurViD": {
+        "n": 3,
+        "distribution": {
+          "position the patient": 0.666667,
+          "check": 0.333333
+        },
+        "support_videos": 2
+      },
+      "NurViD::assist patient taking medicine|check|document|handwashing|organize the bed unit|position the patient|prepare medications": {
+        "n": 1,
+        "distribution": {
+          "check": 1.0
+        },
+        "support_videos": 1
+      },
+      "NurViD::clean and scrub the perineum|draw bed curtains|place an underpad|position the patient": {
+        "n": 2,
+        "distribution": {
+          "position the patient": 1.0
+        },
+        "support_videos": 1
+      }
+    },
+    "dense_captioning": {
+      "AVOS": {
+        "support_videos": 1,
+        "event_count": {
+          "n": 10,
+          "median": 5.0,
+          "q25": 4.0,
+          "q75": 6.0
+        },
+        "event_center": {
+          "n": 56,
+          "median": 0.03076,
+          "q25": 0.01183,
+          "q75": 0.047753
+        }
+      },
+      "CholecT50": {
+        "support_videos": 1,
+        "event_count": {
+          "n": 2,
+          "median": 3.5,
+          "q25": 2.0,
+          "q75": 2.0
+        },
+        "event_center": {
+          "n": 7,
+          "median": 0.055914,
+          "q25": 0.023124,
+          "q75": 0.070269
+        }
+      },
+      "CoPESD": {
+        "support_videos": 1,
+        "event_count": {
+          "n": 5,
+          "median": 10.0,
+          "q25": 7.0,
+          "q75": 11.0
+        },
+        "event_center": {
+          "n": 50,
+          "median": 0.376263,
+          "q25": 0.12987,
+          "q75": 0.733766
+        }
+      },
+      "EgoSurgery": {
+        "support_videos": 2,
+        "event_count": {
+          "n": 11,
+          "median": 2.0,
+          "q25": 2.0,
+          "q75": 3.0
+        },
+        "event_center": {
+          "n": 27,
+          "median": 0.729839,
+          "q25": 0.298077,
+          "q75": 0.875912
+        }
+      },
+      "NurViD": {
+        "support_videos": 5,
+        "event_count": {
+          "n": 27,
+          "median": 2.0,
+          "q25": 2.0,
+          "q75": 3.0
+        },
+        "event_center": {
+          "n": 76,
+          "median": 0.485318,
+          "q25": 0.196921,
+          "q75": 0.754717
+        }
+      }
+    }
+  },
+  "spatial_action_object": {
+    "stg": {
+      "CholecTrack20::grasper track 1": {
+        "support_videos": 1,
+        "center_x": {
+          "n": 16,
+          "median": 0.310012,
+          "q25": 0.279274,
+          "q75": 0.32377
+        },
+        "center_y": {
+          "n": 16,
+          "median": 0.532292,
+          "q25": 0.438542,
+          "q75": 0.547917
+        },
+        "width": {
+          "n": 16,
+          "median": 0.318501,
+          "q25": 0.278689,
+          "q75": 0.350117
+        },
+        "height": {
+          "n": 16,
+          "median": 0.180208,
+          "q25": 0.164583,
+          "q75": 0.1875
+        }
+      },
+      "CholecTrack20::grasper track 2": {
+        "support_videos": 1,
+        "center_x": {
+          "n": 8,
+          "median": 0.721311,
+          "q25": 0.687939,
+          "q75": 0.728337
+        },
+        "center_y": {
+          "n": 8,
+          "median": 0.152083,
+          "q25": 0.095833,
+          "q75": 0.201042
+        },
+        "width": {
+          "n": 8,
+          "median": 0.14637,
+          "q25": 0.117096,
+          "q75": 0.166276
+        },
+        "height": {
+          "n": 8,
+          "median": 0.130208,
+          "q25": 0.116667,
+          "q75": 0.135417
+        }
+      },
+      "CholecTrack20::hook track 3": {
+        "support_videos": 1,
+        "center_x": {
+          "n": 44,
+          "median": 0.63144,
+          "q25": 0.538056,
+          "q75": 0.687939
+        },
+        "center_y": {
+          "n": 44,
+          "median": 0.321354,
+          "q25": 0.229167,
+          "q75": 0.447917
+        },
+        "width": {
+          "n": 44,
+          "median": 0.142857,
+          "q25": 0.104215,
+          "q75": 0.194379
+        },
+        "height": {
+          "n": 44,
+          "median": 0.257292,
+          "q25": 0.172917,
+          "q75": 0.316667
+        }
+      },
+      "CholecTrack20::scissors track 5": {
+        "support_videos": 1,
+        "center_x": {
+          "n": 2,
+          "median": 0.588407,
+          "q25": 0.57904,
+          "q75": 0.57904
+        },
+        "center_y": {
+          "n": 2,
+          "median": 0.406771,
+          "q25": 0.386458,
+          "q75": 0.386458
+        },
+        "width": {
+          "n": 2,
+          "median": 0.262295,
+          "q25": 0.230679,
+          "q75": 0.230679
+        },
+        "height": {
+          "n": 2,
+          "median": 0.413542,
+          "q25": 0.375,
+          "q75": 0.375
+        }
+      },
+      "CoPESD::forceps": {
+        "support_videos": 1,
+        "center_x": {
+          "n": 10,
+          "median": 0.305,
+          "q25": 0.295,
+          "q75": 0.305
+        },
+        "center_y": {
+          "n": 10,
+          "median": 0.62776,
+          "q25": 0.614817,
+          "q75": 0.62776
+        },
+        "width": {
+          "n": 10,
+          "median": 0.25,
+          "q25": 0.22,
+          "q75": 0.25
+        },
+        "height": {
+          "n": 10,
+          "median": 0.73778,
+          "q25": 0.73778,
+          "q75": 0.73778
+        }
+      },
+      "CoPESD::knife": {
+        "support_videos": 1,
+        "center_x": {
+          "n": 6,
+          "median": 0.625,
+          "q25": 0.62,
+          "q75": 0.625
+        },
+        "center_y": {
+          "n": 6,
+          "median": 0.692478,
+          "q25": 0.660119,
+          "q75": 0.692478
+        },
+        "width": {
+          "n": 6,
+          "median": 0.315,
+          "q25": 0.27,
+          "q75": 0.36
+        },
+        "height": {
+          "n": 6,
+          "median": 0.608345,
+          "q25": 0.595401,
+          "q75": 0.608345
+        }
+      },
+      "EgoSurgery::bipolar forceps": {
+        "support_videos": 1,
+        "center_x": {
+          "n": 16,
+          "median": 0.67474,
+          "q25": 0.528385,
+          "q75": 0.717448
+        },
+        "center_y": {
+          "n": 16,
+          "median": 0.694676,
+          "q25": 0.674074,
+          "q75": 0.714352
+        },
+        "width": {
+          "n": 16,
+          "median": 0.304688,
+          "q25": 0.072396,
+          "q75": 0.3625
+        },
+        "height": {
+          "n": 16,
+          "median": 0.556944,
+          "q25": 0.392593,
+          "q75": 0.618519
+        }
+      },
+      "EgoSurgery::gauze": {
+        "support_videos": 1,
+        "center_x": {
+          "n": 4,
+          "median": 0.477083,
+          "q25": 0.447135,
+          "q75": 0.495833
+        },
+        "center_y": {
+          "n": 4,
+          "median": 0.699537,
+          "q25": 0.668056,
+          "q75": 0.706944
+        },
+        "width": {
+          "n": 4,
+          "median": 0.20625,
+          "q25": 0.155208,
+          "q75": 0.2125
+        },
+        "height": {
+          "n": 4,
+          "median": 0.599074,
+          "q25": 0.516667,
+          "q75": 0.613889
+        }
+      },
+      "EgoSurgery::own hands right": {
+        "support_videos": 1,
+        "center_x": {
+          "n": 4,
+          "median": 0.758333,
+          "q25": 0.605469,
+          "q75": 0.788281
+        },
+        "center_y": {
+          "n": 4,
+          "median": 0.774074,
+          "q25": 0.753704,
+          "q75": 0.79213
+        },
+        "width": {
+          "n": 4,
+          "median": 0.390365,
+          "q25": 0.266146,
+          "q75": 0.422396
+        },
+        "height": {
+          "n": 4,
+          "median": 0.45,
+          "q25": 0.341667,
+          "q75": 0.486111
+        }
+      },
+      "EgoSurgery::retractor": {
+        "support_videos": 1,
+        "center_x": {
+          "n": 4,
+          "median": 0.386328,
+          "q25": 0.367188,
+          "q75": 0.404948
+        },
+        "center_y": {
+          "n": 4,
+          "median": 0.331713,
+          "q25": 0.276389,
+          "q75": 0.3625
+        },
+        "width": {
+          "n": 4,
+          "median": 0.201563,
+          "q25": 0.126042,
+          "q75": 0.205208
+        },
+        "height": {
+          "n": 4,
+          "median": 0.039352,
+          "q25": 0.031481,
+          "q75": 0.041667
+        }
+      },
+      "EgoSurgery::suction cannula": {
+        "support_videos": 1,
+        "center_x": {
+          "n": 12,
+          "median": 0.695964,
+          "q25": 0.627604,
+          "q75": 0.729427
+        },
+        "center_y": {
+          "n": 12,
+          "median": 0.228009,
+          "q25": 0.116667,
+          "q75": 0.260648
+        },
+        "width": {
+          "n": 12,
+          "median": 0.258854,
+          "q25": 0.163021,
+          "q75": 0.386458
+        },
+        "height": {
+          "n": 12,
+          "median": 0.356944,
+          "q25": 0.217593,
+          "q75": 0.376852
+        }
+      },
+      "EgoSurgery::tweezers": {
+        "support_videos": 1,
+        "center_x": {
+          "n": 4,
+          "median": 0.345182,
+          "q25": 0.305729,
+          "q75": 0.364583
+        },
+        "center_y": {
+          "n": 4,
+          "median": 0.312269,
+          "q25": 0.184259,
+          "q75": 0.323611
+        },
+        "width": {
+          "n": 4,
+          "median": 0.253125,
+          "q25": 0.228125,
+          "q75": 0.259896
+        },
+        "height": {
+          "n": 4,
+          "median": 0.320833,
+          "q25": 0.199074,
+          "q75": 0.333333
+        }
+      }
+    },
+    "region_caption": {
+      "objects": {
+        "CholecTrack20": {
+          "n": 1,
+          "distribution": {
+            "grasper 1": 1.0
+          }
+        },
+        "CoPESD": {
+          "n": 1,
+          "distribution": {
+            "knife": 1.0
+          }
+        },
+        "EgoSurgery": {
+          "n": 11,
+          "distribution": {
+            "own hands left": 0.363636,
+            "bipolar forceps": 0.181818,
+            "own hands right": 0.181818,
+            "tweezers": 0.090909,
+            "syringe": 0.090909,
+            "gauze": 0.090909
+          }
+        }
+      },
+      "object_phase": {
+        "EgoSurgery::bipolar forceps": {
+          "n": 2,
+          "distribution": {
+            "hemostasis": 1.0
+          }
+        },
+        "EgoSurgery::gauze": {
+          "n": 1,
+          "distribution": {
+            "dissection": 1.0
+          }
+        },
+        "EgoSurgery::own hands left": {
+          "n": 4,
+          "distribution": {
+            "hemostasis": 0.5,
+            "dissection": 0.5
+          }
+        },
+        "EgoSurgery::own hands right": {
+          "n": 2,
+          "distribution": {
+            "dissection": 0.5,
+            "anesthesia": 0.5
+          }
+        },
+        "EgoSurgery::syringe": {
+          "n": 1,
+          "distribution": {
+            "anesthesia": 1.0
+          }
+        },
+        "EgoSurgery::tweezers": {
+          "n": 1,
+          "distribution": {
+            "dissection": 1.0
+          }
+        }
+      }
+    },
+    "cvs_assessment": {
+      "Cholec80_CVS": {
+        "critical view achieved": {
+          "n": 24,
+          "distribution": {
+            "False": 1.0
+          }
+        },
+        "cystic plate": {
+          "n": 24,
+          "distribution": {
+            "0": 1.0
+          }
+        },
+        "hepatocystic triangle": {
+          "n": 24,
+          "distribution": {
+            "0": 1.0
+          }
+        },
+        "total": {
+          "n": 24,
+          "distribution": {
+            "0": 1.0
+          }
+        },
+        "two structures": {
+          "n": 24,
+          "distribution": {
+            "0": 1.0
+          }
+        }
+      }
+    }
+  }
+}

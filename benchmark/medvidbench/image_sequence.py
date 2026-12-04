@@ -1,4 +1,6 @@
+from bisect import bisect_left, bisect_right
 from pathlib import Path
+from statistics import median
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -31,6 +33,8 @@ class ImageSequenceReader:
             self._resolve_path(path, frame_root) for path in frame_paths
         ]
         self.fps = fps
+        self.frame_timestamps = self._infer_frame_timestamps(frame_paths, fps)
+        self.duration = max(self.frame_timestamps[-1], len(frame_paths) / fps)
         self.cache: dict[int, np.ndarray] = {}
         self.rc_frame_index = None
         self.rc_bbox = None
@@ -54,6 +58,80 @@ class ImageSequenceReader:
 
     def __len__(self) -> int:
         return len(self.frame_paths)
+
+    @staticmethod
+    def _infer_frame_timestamps(frame_paths: list[str], fps: float) -> list[float]:
+        """Recover timestamps for sparse numeric frame sequences when possible."""
+        try:
+            frame_numbers = [int(Path(path).stem) for path in frame_paths]
+        except ValueError:
+            return [index / fps for index in range(len(frame_paths))]
+        gaps = [
+            right - left
+            for left, right in zip(frame_numbers, frame_numbers[1:])
+            if right > left
+        ]
+        if not gaps:
+            return [index / fps for index in range(len(frame_paths))]
+        source_fps = float(median(gaps)) * fps
+        first = frame_numbers[0]
+        return [(number - first) / source_fps for number in frame_numbers]
+
+    def index_for_timestamp(self, timestamp: float) -> int:
+        position = bisect_left(self.frame_timestamps, timestamp)
+        if position <= 0:
+            return 0
+        if position >= len(self.frame_timestamps):
+            return len(self.frame_timestamps) - 1
+        before = self.frame_timestamps[position - 1]
+        after = self.frame_timestamps[position]
+        return position - 1 if timestamp - before <= after - timestamp else position
+
+    def timestamp_for_index(self, index: int) -> float:
+        return self.frame_timestamps[index]
+
+    def indices_in_range(self, start_time: float, end_time: float) -> list[int]:
+        if end_time < start_time:
+            raise ValueError("end_time must be greater than or equal to start_time.")
+        first = bisect_left(self.frame_timestamps, start_time)
+        last = bisect_right(self.frame_timestamps, end_time)
+        return list(range(first, last))
+
+    def sample_indices(
+        self, start_time: float, end_time: float, count: int
+    ) -> list[int]:
+        if count <= 0:
+            return []
+        candidates = self.indices_in_range(start_time, end_time)
+        if not candidates:
+            return [self.index_for_timestamp((start_time + end_time) / 2)]
+        if len(candidates) <= count:
+            return candidates
+        targets = np.linspace(start_time, end_time, count)
+        first, last = candidates[0], candidates[-1]
+        indices = []
+        for target in targets:
+            index = min(max(self.index_for_timestamp(float(target)), first), last)
+            if not indices or indices[-1] != index:
+                indices.append(index)
+        if len(indices) < count:
+            selected = set(indices)
+            fill_positions = np.linspace(0, len(candidates) - 1, count).astype(int)
+            for position in fill_positions:
+                index = candidates[int(position)]
+                if index not in selected:
+                    indices.append(index)
+                    selected.add(index)
+                    if len(indices) == count:
+                        break
+            if len(indices) < count:
+                for index in candidates:
+                    if index not in selected:
+                        indices.append(index)
+                        selected.add(index)
+                        if len(indices) == count:
+                            break
+        return sorted(indices)
 
     def get_avg_fps(self) -> float:
         return self.fps

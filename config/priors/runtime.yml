@@ -1,0 +1,27 @@
+# Inference deployment overlay; model environment variables apply to every visual tool.
+agent:
+  model: &model
+    model_name: VIDEOSPY_MODEL
+    api_base: OPENAI_API_BASE
+    api_key: OPENAI_API_KEY
+    temperature: 0.0
+    seed: 42
+    enable_thinking: false
+  max_steps: 16
+tools:
+  enabled: [overview, clip_skim, frame_inspect]
+  overview:
+    model: *model
+  clip_skim:
+    model: *model
+  frame_inspect:
+    model: *model
+  observation_judge:
+    enabled: false
+  visual_memory:
+    enabled: false
+  memory_search:
+    enabled: false
+TASK_SKILLS: {}
+evolving:
+  enabled: false

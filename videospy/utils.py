@@ -40,7 +40,7 @@ def sanitize_run_name_segment(value: object) -> str:
     )
 
 
-def parse_video_timestamp(value) -> float:
+def parse_video_timestamp(value, *, allow_negative=False) -> float:
     if isinstance(value, bool):
         raise ValueError(f"timestamp must be a number or string, got {value!r}.")
 
@@ -74,8 +74,9 @@ def parse_video_timestamp(value) -> float:
             f"timestamp must be a number or string, got {type(value).__name__}."
         )
 
-    if not math.isfinite(seconds) or seconds < 0:
-        raise ValueError(f"timestamp must be finite and non-negative, got {value!r}.")
+    if not math.isfinite(seconds) or (seconds < 0 and not allow_negative):
+        requirement = "finite" if allow_negative else "finite and non-negative"
+        raise ValueError(f"timestamp must be {requirement}, got {value!r}.")
     return seconds
 
 
@@ -94,6 +95,29 @@ def validate_time_range(
             f"end_time must not exceed the video duration "
             f"({video_duration:.1f}s), got {end_time}."
         )
+
+
+def resolve_clip_range(reader, start_time, end_time):
+    """Use the same parsed, bounded interval for inspection and deduplication."""
+    duration = getattr(reader, "duration", len(reader) / reader.get_avg_fps())
+    start = parse_video_timestamp(start_time)
+    requested_end = parse_video_timestamp(end_time)
+    end = min(requested_end, duration)
+    if start > duration:
+        # Clipping only the end turns a start past the video end into an inverted
+        # interval that fails before the tool runs. Keep the requested span at the
+        # end of the video instead.
+        span = requested_end - start
+        end = duration
+        start = max(0.0, duration - (span if span > 0 else duration))
+    validate_time_range(start, end, duration)
+    return start, end
+
+
+def calendar_time_summary(reader, ranges):
+    """Compact source-provided clock mapping, separate from evidence coverage."""
+    formatter = getattr(reader, "format_time_ranges", None)
+    return formatter(ranges) if formatter is not None else ""
 
 
 def select_subtitles_in_range(
@@ -115,6 +139,7 @@ def sampled_subtitles_text(
     context_seconds: float = 0,
     start_time: float = 0,
     end_time: float = math.inf,
+    reader=None,
 ) -> str:
     if not isinstance(enabled, bool):
         raise ValueError(f"use_subtitles must be a boolean, got {enabled!r}.")
@@ -148,12 +173,15 @@ def sampled_subtitles_text(
         )
     ]
     lines = [
-        f"[{float(item['start_time']):.1f}s-{float(item['end_time']):.1f}s] "
-        f"{item['subtitle']}"
+        f"[{float(item['start_time']):.1f}s-{float(item['end_time']):.1f}s]"
+        f" {item['subtitle']}"
         for item in selected
         if item.get("subtitle") is not None
     ]
-    return "\n".join(lines) if lines else "No subtitle found."
+    if not lines:
+        return "No subtitle found."
+    calendar = calendar_time_summary(reader, [(item['start_time'], item['end_time']) for item in selected])
+    return (calendar + "\n" if calendar else "") + "\n".join(lines)
 
 
 def load_subtitles(subtitle_path: str | None) -> list[dict]:

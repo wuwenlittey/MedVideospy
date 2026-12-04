@@ -37,11 +37,11 @@ frame_inspect_tool = {
                 },
                 "timestamps": {
                     "type": "array",
-                    "items": {"type": "number", "minimum": 0},
+                    "items": {"type": ["number", "string"], "minimum": 0},
                     "minItems": 1,
                     "description": (
                         "One or more frame times in seconds from the beginning of "
-                        "the video."
+                        "the video, or MM:SS / HH:MM:SS (24:04 = 1444 seconds)."
                     ),
                 },
             },
@@ -64,10 +64,25 @@ def execute_frame_inspect(config: dict, parameters: dict) -> str:
     if not isinstance(requested_timestamps, list) or not requested_timestamps:
         raise ValueError("timestamps must be a non-empty array.")
     requested_count = len(requested_timestamps)
+    overflow_policy = config.get("overflow_policy", "first")
+    if overflow_policy not in {"first", "uniform"}:
+        raise ValueError(
+            f"overflow_policy must be 'first' or 'uniform', got {overflow_policy!r}."
+        )
+    selected_timestamps = requested_timestamps
+    if requested_count > max_frames:
+        if overflow_policy == "uniform" and max_frames > 1:
+            positions = [
+                round(index * (requested_count - 1) / (max_frames - 1))
+                for index in range(max_frames)
+            ]
+            selected_timestamps = [requested_timestamps[index] for index in positions]
+        else:
+            selected_timestamps = requested_timestamps[:max_frames]
     timestamps = sorted(
         {
             parse_video_timestamp(timestamp)
-            for timestamp in requested_timestamps[:max_frames]
+            for timestamp in selected_timestamps
         }
     )
     video_reader = parameters["vr"]
@@ -86,20 +101,35 @@ def execute_frame_inspect(config: dict, parameters: dict) -> str:
                 f"(0.0s - {video_duration:.1f}s), got {timestamp}."
             )
         bounded_timestamp = min(timestamp, video_duration)
-        frame_index = min(int(bounded_timestamp * fps + 0.5), len(video_reader) - 1)
+        index_for_timestamp = getattr(video_reader, "index_for_timestamp", None)
+        frame_index = (
+            index_for_timestamp(bounded_timestamp)
+            if callable(index_for_timestamp)
+            else min(int(bounded_timestamp * fps + 0.5), len(video_reader) - 1)
+        )
         frame_requests.setdefault(frame_index, []).append(timestamp)
 
     frame_indices = sorted(frame_requests)
     frames = video_reader.get_batch(frame_indices).asnumpy()
-    actual_timestamps = [index / fps for index in frame_indices]
-    coverage = sampling_summary(actual_timestamps)
+    timestamp_for_index = getattr(video_reader, "timestamp_for_index", None)
+    actual_timestamps = [
+        timestamp_for_index(index) if callable(timestamp_for_index) else index / fps
+        for index in frame_indices
+    ]
+    coverage = sampling_summary(actual_timestamps, reader=video_reader)
     limit_notice = ""
     if requested_count > max_frames:
+        selection = (
+            f"{max_frames} timestamps were selected uniformly across the complete "
+            "request, preserving its first and last positions"
+            if overflow_policy == "uniform" and max_frames > 1
+            else f"only the first {max_frames} in input order were used"
+        )
         limit_notice = (
-            f"Requested {requested_count} timestamps; only the first {max_frames} "
-            f"in input order were used, yielding {len(frame_indices)} distinct frames. "
-            "The remaining timestamps were not inspected. "
-            f"frame_inspect supports at most {max_frames} timestamps per call.\n"
+            f"Requested {requested_count} timestamps; {selection}, yielding "
+            f"{len(frame_indices)} distinct frames. The other requested timestamps "
+            f"were not inspected. frame_inspect supports at most {max_frames} "
+            "timestamps per call.\n"
         )
     content = [{"type": "text", "text": limit_notice}] if limit_notice else []
     for frame, frame_index, actual_timestamp in zip(
@@ -115,6 +145,7 @@ def execute_frame_inspect(config: dict, parameters: dict) -> str:
             context_seconds=subtitle_context_seconds,
             start_time=0,
             end_time=video_duration,
+            reader=video_reader,
         )
         image_buffer = BytesIO()
         Image.fromarray(frame).save(image_buffer, format="jpeg")
@@ -171,10 +202,9 @@ def execute_frame_inspect(config: dict, parameters: dict) -> str:
     response = ModelClient(config["model"]).chat(
         messages=[{"role": "user", "content": content}]
     )
-    observation = response["content"]
     actual_text = ", ".join(f"{timestamp:.3f}s" for timestamp in actual_timestamps)
     requested_text = ", ".join(f"{timestamp:.3f}s" for timestamp in timestamps)
     return (
         f"{limit_notice}Frame inspection at {actual_text} "
-        f"(requested {requested_text}):\n{coverage}{observation}"
+        f"(requested {requested_text}):\n{coverage}{response['content']}"
     )

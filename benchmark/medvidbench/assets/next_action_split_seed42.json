@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "protocol": {
+    "source_manifest": "experiments/data_splits/main/medvidbench/next_action_source_seed42.json",
+    "test_manifest": "experiments/data_splits/main/medvidbench/next_action_test_seed42.json",
+    "source_questions": 335,
+    "test_questions": 335,
+    "source_videos": 40,
+    "test_videos": 41,
+    "video_overlap": 0,
+    "policy": "Fixed source-stratified 40/41 video split with 335/335 questions; candidate-set and source answer distributions use source answers only.",
+    "name": "next_action_prior_seed42"
+  },
+  "total_questions": 670,
+  "total_videos": 81,
+  "source_question_fraction": 0.5,
+  "source_video_fraction": 0.49382716049382713,
+  "source_video_keys": [
+    "AVOS::BWGNKectNVA",
+    "AVOS::rzKGRcXNXm4",
+    "AVOS::zPP8sy1C6-4",
+    "CholecT50::VID01",
+    "CholecT50::VID08",
+    "CholecT50::VID103",
+    "CholecT50::VID110",
+    "CholecT50::VID111",
+    "CholecT50::VID12",
+    "CholecT50::VID18",
+    "CholecT50::VID31",
+    "CholecT50::VID32",
+    "CholecT50::VID35",
+    "CholecT50::VID36",
+    "CholecT50::VID48",
+    "CholecT50::VID50",
+    "CholecT50::VID52",
+    "CholecT50::VID65",
+    "CholecT50::VID68",
+    "CholecT50::VID73",
+    "CholecT50::VID96",
+    "CoPESD::003054",
+    "CoPESD::010300",
+    "CoPESD::012710",
+    "CoPESD::014014",
+    "EgoSurgery::01_1",
+    "EgoSurgery::05_1",
+    "EgoSurgery::08_1",
+    "EgoSurgery::12_1",
+    "EgoSurgery::14_1",
+    "EgoSurgery::14_2",
+    "EgoSurgery::15_1",
+    "NurViD::1rlxKsx_n-Y",
+    "NurViD::8WEjKytxNxg",
+    "NurViD::HWrr0tJTlsE",
+    "NurViD::KBDLtoPR140",
+    "NurViD::LstlIyTlT3k",
+    "NurViD::j7bdt74NOcQ",
+    "NurViD::sIYzY8jnifU",
+    "NurViD::tP8SXuK2veI"
+  ],
+  "test_video_keys": [
+    "AVOS::8CKX0j-OBl8",
+    "AVOS::8bhWGpkmWp8",
+    "AVOS::TFwFMav_cpE",
+    "AVOS::_B0S8vqgKT8",
+    "CholecT50::VID04",
+    "CholecT50::VID05",
+    "CholecT50::VID06",
+    "CholecT50::VID10",
+    "CholecT50::VID13",
+    "CholecT50::VID14",
+    "CholecT50::VID22",
+    "CholecT50::VID23",
+    "CholecT50::VID26",
+    "CholecT50::VID27",
+    "CholecT50::VID29",
+    "CholecT50::VID43",
+    "CholecT50::VID47",
+    "CholecT50::VID56",
+    "CholecT50::VID60",
+    "CholecT50::VID62",
+    "CholecT50::VID70",
+    "CholecT50::VID74",
+    "CoPESD::000937",
+    "CoPESD::001841",
+    "CoPESD::012626",
+    "CoPESD::020502",
+    "EgoSurgery::02_1",
+    "EgoSurgery::03_2",
+    "EgoSurgery::06_1",
+    "EgoSurgery::07_1",
+    "EgoSurgery::10_1",
+    "EgoSurgery::11_1",
+    "EgoSurgery::13_1",
+    "NurViD::5W3o4HjyV2k",
+    "NurViD::Fd8GDFzySQ8",
+    "NurViD::K_Yv4ahcghI",
+    "NurViD::cKtB81VN_4Q",
+    "NurViD::fM0rd3yFSjg",
+    "NurViD::jGJNtSF2RLA",
+    "NurViD::mCQCLkAcn0Y",
+    "NurViD::oWjA-D0ugg8"
+  ],
+  "source": {
+    "questions": 335,
+    "videos": 40,
+    "source_videos": {
+      "AVOS": 3,
+      "CholecT50": 18,
+      "CoPESD": 4,
+      "EgoSurgery": 7,
+      "NurViD": 8
+    },
+    "source_questions": {
+      "AVOS": 18,
+      "CholecT50": 51,
+      "CoPESD": 163,
+      "EgoSurgery": 87,
+      "NurViD": 16
+    },
+    "answers": {
+      "AVOS": {
+        "suturing": 6,
+        "tying": 12
+      },
+      "CholecT50": {
+        "cleaning and coagulation": 12,
+        "clipping and cutting": 5,
+        "gallbladder dissection": 6,
+        "gallbladder extraction": 15,
+        "gallbladder packaging": 13
+      },
+      "CoPESD": {
+        "dissect flap tissue with knife": 105,
+        "lift flap with forceps": 18,
+        "position flap with forceps only": 11,
+        "retract flap edge with forceps only": 27,
+        "stabilize flap with forceps": 2
+      },
+      "EgoSurgery": {
+        "closure": 12,
+        "design": 3,
+        "dissection": 33,
+        "hemostasis": 22,
+        "incision": 17
+      },
+      "NurViD": {
+        "administer oxygen": 1,
+        "check": 1,
+        "document": 2,
+        "handwashing": 1,
+        "position the patient": 5,
+        "rub lower limbs": 1,
+        "secure ostomy bag": 2,
+        "withdraw contaminated bed shee": 3
+      }
+    }
+  },
+  "test": {
+    "questions": 335,
+    "videos": 41,
+    "source_videos": {
+      "AVOS": 4,
+      "CholecT50": 18,
+      "CoPESD": 4,
+      "EgoSurgery": 7,
+      "NurViD": 8
+    },
+    "source_questions": {
+      "AVOS": 16,
+      "CholecT50": 51,
+      "CoPESD": 165,
+      "EgoSurgery": 90,
+      "NurViD": 13
+    },
+    "answers": {
+      "AVOS": {
+        "cutting": 1,
+        "suturing": 6,
+        "tying": 9
+      },
+      "CholecT50": {
+        "cleaning and coagulation": 11,
+        "clipping and cutting": 4,
+        "gallbladder dissection": 5,
+        "gallbladder extraction": 16,
+        "gallbladder packaging": 15
+      },
+      "CoPESD": {
+        "dissect flap tissue with knife": 78,
+        "lift flap with forceps": 15,
+        "position flap with forceps and knife": 3,
+        "position flap with forceps only": 45,
+        "retract flap edge with forceps and knife": 5,
+        "retract flap edge with forceps only": 15,
+        "stabilize flap with forceps": 4
+      },
+      "EgoSurgery": {
+        "anesthesia": 3,
+        "closure": 12,
+        "design": 5,
+        "dissection": 29,
+        "hemostasis": 17,
+        "incision": 23,
+        "irrigation": 1
+      },
+      "NurViD": {
+        "blood collection": 2,
+        "defibrillate": 1,
+        "place an underpad": 5,
+        "position the patient": 3,
+        "remove needle": 1,
+        "rub upper limbs": 1
+      }
+    }
+  }
+}

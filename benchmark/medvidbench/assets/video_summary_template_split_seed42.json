@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "protocol": {
+    "name": "video_summary_template_prior_seed42",
+    "source_manifest": "experiments/data_splits/main/medvidbench/video_summary_template_source_seed42.json",
+    "test_manifest": "experiments/data_splits/main/medvidbench/video_summary_template_test_seed42.json",
+    "source_questions": 290,
+    "test_questions": 290,
+    "source_videos": 25,
+    "test_videos": 24,
+    "video_overlap": 0,
+    "policy": "Source-only modular answer templates; no held-out answer text is read at inference."
+  },
+  "total_questions": 580,
+  "total_videos": 49,
+  "source_question_fraction": 0.5,
+  "source_video_fraction": 0.5102040816326531,
+  "source_video_keys": [
+    "CholecT50::VID02",
+    "CholecT50::VID05",
+    "CholecT50::VID06",
+    "CholecT50::VID12",
+    "CholecT50::VID14",
+    "CholecT50::VID18",
+    "CholecT50::VID23",
+    "CholecT50::VID26",
+    "CholecT50::VID27",
+    "CholecT50::VID32",
+    "CholecT50::VID35",
+    "CholecT50::VID43",
+    "CholecT50::VID48",
+    "CholecT50::VID50",
+    "CholecT50::VID52",
+    "CholecT50::VID60",
+    "CholecT50::VID68",
+    "CholecT50::VID70",
+    "CholecT50::VID73",
+    "CholecT50::VID74",
+    "CoPESD::000937",
+    "CoPESD::003054",
+    "CoPESD::012710",
+    "CoPESD::014014",
+    "CoPESD::222032"
+  ],
+  "test_video_keys": [
+    "CholecT50::VID01",
+    "CholecT50::VID04",
+    "CholecT50::VID08",
+    "CholecT50::VID10",
+    "CholecT50::VID103",
+    "CholecT50::VID110",
+    "CholecT50::VID111",
+    "CholecT50::VID13",
+    "CholecT50::VID22",
+    "CholecT50::VID29",
+    "CholecT50::VID31",
+    "CholecT50::VID36",
+    "CholecT50::VID47",
+    "CholecT50::VID51",
+    "CholecT50::VID56",
+    "CholecT50::VID57",
+    "CholecT50::VID62",
+    "CholecT50::VID65",
+    "CholecT50::VID75",
+    "CholecT50::VID96",
+    "CoPESD::001841",
+    "CoPESD::010300",
+    "CoPESD::012626",
+    "CoPESD::020502"
+  ],
+  "source_qa_types": {
+    "video_summary_gemini": 157,
+    "video_summary_gpt": 133
+  },
+  "test_qa_types": {
+    "video_summary_gemini": 153,
+    "video_summary_gpt": 137
+  },
+  "source_data_sources": {
+    "CholecT50": 68,
+    "CoPESD": 222
+  },
+  "test_data_sources": {
+    "CholecT50": 70,
+    "CoPESD": 220
+  }
+}

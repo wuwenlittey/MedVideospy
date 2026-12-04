@@ -24,8 +24,8 @@ def add_common_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--mode", choices=MODES, default="full")
     parser.add_argument(
         "--enabled-tools", nargs="*", default=None,
-        choices=("overview", "clip_skim", "frame_inspect"),
-        help="VideoSpy only: override enabled visual tools; no names disables all.",
+        choices=("overview", "semantic_overview", "clip_skim", "frame_inspect", "semantic_search"),
+        help="VideoSpy only: override enabled tools; no names disables all.",
     )
     parser.add_argument(
         "--config",

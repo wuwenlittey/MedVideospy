@@ -1,0 +1,64 @@
+{
+  "baseline": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "3",
+        "failures": "29",
+        "skipped": "5",
+        "tests": "854",
+        "time": "62.899",
+        "timestamp": "2026-12-04T21:56:55.592323+08:00",
+        "hostname": "szu-a22088842039259136517524"
+      }
+    ],
+    "failing_tests": [
+      "tests.test_benchmarks.SampleManifestTest::test_both_benchmarks_apply_stride_after_manifest_selection",
+      "tests.test_benchmarks.SampleManifestTest::test_default_test_manifest_is_sampled_before_modes",
+      "tests.test_benchmarks.SampleManifestTest::test_stride_without_manifest_and_boundary_counts",
+      "tests.test_evolving.OfflinePipelineTest::test_modes_sample_before_classification_and_bad_source_is_skipped",
+      "tests.test_experiment_scripts.ManualExperimentScriptsTest::test_deployment_header_defaults_and_overrides_without_launching_services",
+      "tests.test_experiment_scripts.ManualExperimentScriptsTest::test_domain_failure_allows_all_four_evaluations_in_three_original_scripts",
+      "tests.test_experiment_scripts.ManualExperimentScriptsTest::test_failed_training_stops_evaluations_and_changed_results_require_fresh_evaluation",
+      "tests.test_experiment_scripts.ManualExperimentScriptsTest::test_three_training_scripts_execute_classification_reflection_storage_and_evaluation_loading",
+      "tests.test_offline_v19.OfflineV19Test::test_fenced_null_is_a_successful_empty_reflection",
+      "tests.test_offline_v20::test_corrective_conversation_and_raw_responses_are_preserved[null]",
+      "tests.test_offline_v20::test_skill_request_exposes_message_indices_and_assessments_without_extra_calls",
+      "tests.test_supplementary_package.SupplementaryPackageTest::test_archive_contains_only_source_and_required_support",
+      "tests.test_supplementary_package.SupplementaryPackageTest::test_private_connection_values_are_absent_from_archive",
+      "tests.test_supplementary_package.SupplementaryPackageTest::test_unpacked_cli_runs_without_repository_or_external_service",
+      "tests.test_videospy.VideoSpyAgentTest::test_budget_decreases_after_failed_and_duplicate_inspections",
+      "tests.test_videospy.VideoSpyAgentTest::test_failed_tool_request_can_be_retried",
+      "tests.test_videospy.VideoSpyConfigTest::test_visual_tools_default_to_sampled_frame_subtitles"
+    ]
+  },
+  "release": {
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "3",
+        "failures": "14",
+        "skipped": "5",
+        "tests": "963",
+        "time": "105.052",
+        "timestamp": "2026-12-04T22:08:17.088518+08:00",
+        "hostname": "szu-a22088842039259136517524"
+      }
+    ],
+    "failing_tests": [
+      "tests.test_benchmarks.SampleManifestTest::test_default_test_manifest_is_sampled_before_modes",
+      "tests.test_evolving.OfflinePipelineTest::test_modes_sample_before_classification_and_bad_source_is_skipped",
+      "tests.test_experiment_scripts.ManualExperimentScriptsTest::test_deployment_header_defaults_and_overrides_without_launching_services",
+      "tests.test_experiment_scripts.ManualExperimentScriptsTest::test_domain_failure_allows_all_four_evaluations_in_three_original_scripts",
+      "tests.test_experiment_scripts.ManualExperimentScriptsTest::test_failed_training_stops_evaluations_and_changed_results_require_fresh_evaluation",
+      "tests.test_experiment_scripts.ManualExperimentScriptsTest::test_three_training_scripts_execute_classification_reflection_storage_and_evaluation_loading",
+      "tests.test_offline_v19.OfflineV19Test::test_fenced_null_is_a_successful_empty_reflection",
+      "tests.test_offline_v20::test_corrective_conversation_and_raw_responses_are_preserved[null]",
+      "tests.test_offline_v20::test_skill_request_exposes_message_indices_and_assessments_without_extra_calls",
+      "tests.test_supplementary_package.SupplementaryPackageTest::test_archive_contains_only_source_and_required_support",
+      "tests.test_supplementary_package.SupplementaryPackageTest::test_private_connection_values_are_absent_from_archive",
+      "tests.test_supplementary_package.SupplementaryPackageTest::test_unpacked_cli_runs_without_repository_or_external_service"
+    ]
+  },
+  "new_failing_test_ids": []
+}

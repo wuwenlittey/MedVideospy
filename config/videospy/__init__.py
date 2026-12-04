@@ -77,6 +77,9 @@ def init_config(config: dict, args: argparse.Namespace) -> dict:
     )
     if isinstance(embedding_model, dict):
         _resolve_model_environment(embedding_model)
+    semantic_model = config["tools"].get("semantic_search", {}).get("model")
+    if isinstance(semantic_model, dict):
+        _resolve_model_environment(semantic_model)
     for tool_name in config["tools"]["enabled"]:
         tool_config = config["tools"][tool_name]
         if "model" in tool_config:

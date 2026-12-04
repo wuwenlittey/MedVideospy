@@ -1,0 +1,16 @@
+# MedHorizon also requires --no-specialized-routes.
+medvidbench:
+  routing:
+    enabled: false
+agent:
+  pr_single_pass:
+    enabled: false
+  ir_instrument:
+    enabled: false
+  sd_hierarchical:
+    enabled: false
+tools:
+  clip_skim:
+    refinement:
+      high_resolution: false
+      temporal_fill: false

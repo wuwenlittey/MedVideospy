@@ -16,10 +16,22 @@ from benchmark.medvidbench import evaluate, official_runner
 
 class JudgeConfigurationTest(unittest.TestCase):
     def test_checked_in_config_accepts_typed_settings(self):
-        cfg = evaluate.load_evaluation_llm_config()
+        with patch.dict(os.environ, {
+            "MEDVIDBENCH_JUDGE_MODEL": "test-judge",
+            "MEDVIDBENCH_JUDGE_API_BASE": "http://localhost:23333/v1",
+            "MEDVIDBENCH_JUDGE_API_KEY": "test-key",
+        }):
+            cfg = evaluate.load_evaluation_llm_config()
+        self.assertEqual(cfg["model"], "test-judge")
+        self.assertEqual(cfg["api_key"], "test-key")
         self.assertEqual({key: cfg[key] for key in (
             "max_workers", "enable_thinking", "max_completion_tokens", "timeout")},
             {"max_workers": 2, "enable_thinking": False, "max_completion_tokens": 2048, "timeout": 120})
+
+    def test_missing_judge_environment_fails_before_api_request(self):
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(ValueError, "MEDVIDBENCH_JUDGE_MODEL"):
+                evaluate.load_evaluation_llm_config()
 
     def test_evaluation_does_not_publish_partial_or_failed_llm_metrics(self):
         with tempfile.TemporaryDirectory() as directory:

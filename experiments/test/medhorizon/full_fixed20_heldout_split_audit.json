@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "source_asset": "benchmark/medhorizon/assets/time_prior_fixed20_seed42.json",
+  "source_videos": 68,
+  "excluded_questions": 306,
+  "heldout_videos": 272,
+  "heldout_questions": 947,
+  "parts": {
+    "gpu0": {
+      "videos": 135,
+      "questions": 475,
+      "estimated_weight": 3728.5000000000027,
+      "capabilities": {
+        "BPQ": 19,
+        "CPR": 10,
+        "Hist": 24,
+        "IR": 81,
+        "LA": 16,
+        "LLS": 19,
+        "PR": 174,
+        "RL": 30,
+        "RSR": 10,
+        "SD": 34,
+        "WR": 10,
+        "site": 24,
+        "size": 24
+      },
+      "routes": {
+        "base": 163,
+        "ir_instrument_prior": 81,
+        "pr_timeline_single_pass": 174,
+        "refine": 29,
+        "sd_prior_verify": 8,
+        "sd_time_prior": 20
+      }
+    },
+    "gpu1": {
+      "videos": 137,
+      "questions": 472,
+      "estimated_weight": 3726.4000000000033,
+      "capabilities": {
+        "BPQ": 20,
+        "CPR": 10,
+        "Hist": 23,
+        "IR": 85,
+        "LA": 16,
+        "LLS": 20,
+        "PR": 171,
+        "RL": 30,
+        "RSR": 10,
+        "SD": 31,
+        "WR": 10,
+        "site": 23,
+        "size": 23
+      },
+      "routes": {
+        "base": 161,
+        "ir_instrument_prior": 85,
+        "pr_timeline_single_pass": 171,
+        "refine": 30,
+        "sd_prior_verify": 7,
+        "sd_time_prior": 18
+      }
+    }
+  }
+}

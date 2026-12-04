@@ -142,6 +142,42 @@ def load_dataset(metadata_path: Path) -> list[dict]:
     return json.loads(metadata_path.read_text(encoding="utf-8"))
 
 
+def annotate_input_video_max_frames(dataset: list[dict]) -> None:
+    """Attach input-only video lengths used to normalize hidden-test CVS clips.
+
+    The source calibration stores lengths for its training videos. Leaderboard
+    videos are disjoint, so derive their maximum frame number from the public
+    question metadata instead of falling back to Refine. This never reads an
+    answer or other ground-truth annotation.
+    """
+    maxima: dict[tuple[str, str], float] = {}
+    for sample in dataset:
+        metadata = sample.get("metadata") or {}
+        source = str(sample.get("data_source", sample.get("dataset_name", "unknown")))
+        video_id = str(metadata.get("video_id", ""))
+        if not video_id:
+            continue
+        candidates = [metadata.get("end_frame")]
+        sampled_frames = sample.get("sampled_video_frames") or []
+        if sampled_frames:
+            candidates.append(max(sampled_frames))
+        for candidate in candidates:
+            try:
+                value = float(candidate)
+            except (TypeError, ValueError):
+                continue
+            key = (source, video_id)
+            maxima[key] = max(maxima.get(key, 0.0), value)
+
+    for sample in dataset:
+        metadata = sample.get("metadata") or {}
+        source = str(sample.get("data_source", sample.get("dataset_name", "unknown")))
+        video_id = str(metadata.get("video_id", ""))
+        maximum = maxima.get((source, video_id))
+        if maximum:
+            metadata["_input_video_max_frame"] = maximum
+
+
 def _load_manifest(path: str | Path) -> tuple[str, list[int] | None]:
     manifest = json.loads(Path(path).expanduser().read_text(encoding="utf-8"))
     dataset_name = DEFAULT_DATASET
@@ -269,11 +305,71 @@ def task_prompt_key(qa_type: str) -> str:
     return qa_type
 
 
-def build_task_agent_config(config: dict, qa_type: str, agent_name: str) -> dict:
+def build_task_agent_config(config: dict, sample_or_qa_type: dict | str, agent_name: str) -> dict:
     if agent_name != "videospy":
         return config
     task_config = copy.deepcopy(config)
-    task_config.setdefault('_runtime', {})['task_type'] = task_prompt_key(qa_type)
+    sample = sample_or_qa_type if isinstance(sample_or_qa_type, dict) else None
+    qa_type = sample.get("qa_type", "") if sample is not None else sample_or_qa_type
+    task_config.setdefault("_runtime", {})["task_type"] = task_prompt_key(qa_type)
+    routing = (task_config.get("medvidbench") or {}).get("routing") or {}
+    if routing.get("enabled") and sample is not None:
+        from benchmark.medvidbench.gating import gate_sample
+        from benchmark.medvidbench.router import apply_route
+        decision = gate_sample(sample, routing.get("prior_path"))
+        route = decision["route"]
+        source = str(sample.get("data_source", sample.get("dataset_name", "unknown")))
+        dvc_legacy4 = (
+            task_prompt_key(qa_type) == "dense_captioning"
+            and source in {"AVOS", "CholecT50"}
+        )
+        if route in {"dvc_template_full", "dvc_template_partial"}:
+            decision = {
+                **decision,
+                "dvc_frame_policy": "legacy4" if dvc_legacy4 else "timeline12",
+            }
+        apply_route(task_config, "refine" if route == "refine" else "base")
+        if route in {"tal_time_focused", "tal_time_partial"}:
+            frame_inspect = task_config.setdefault("tools", {}).setdefault("frame_inspect", {})
+            frame_inspect["max_frames"] = 12
+            frame_inspect["overflow_policy"] = "uniform"
+        elif route in {"dvc_template_full", "dvc_template_partial"}:
+            frame_inspect = task_config.setdefault("tools", {}).setdefault("frame_inspect", {})
+            frame_inspect["max_frames"] = 4 if dvc_legacy4 else 12
+            frame_inspect["overflow_policy"] = "first" if dvc_legacy4 else "uniform"
+        elif route.startswith("stg_"):
+            frame_inspect = task_config.setdefault("tools", {}).setdefault("frame_inspect", {})
+            frame_inspect["max_frames"] = 8
+            frame_inspect["overflow_policy"] = "uniform"
+        task_config["_runtime"]["medvidbench_route"] = route
+        task_config["_runtime"]["medvidbench_gate"] = decision
+        if decision["state"] == "prior_visual":
+            if route == "tal_time_focused":
+                task_config.setdefault("agent", {})["max_steps"] = 4
+            elif route == "dvc_template_full":
+                task_config.setdefault("agent", {})["max_steps"] = 3
+            else:
+                task_config["_runtime"]["single_visual_observation"] = True
+                # Keep exactly one successful visual observation, but allow the
+                # model to repair malformed or failed tool calls first.
+                task_config.setdefault("agent", {})["max_steps"] = 3
+        elif decision["state"] == "prior_partial":
+            task_config.setdefault("agent", {})["max_steps"] = (
+                5 if route == "tal_time_partial"
+                else 4 if route == "dvc_template_partial"
+                else 3
+            )
+        elif decision["state"] == "prior_direct":
+            task_config["_runtime"]["direct_answer"] = decision["direct_answer"]
+        if task_prompt_key(qa_type) == "tal":
+            task_config.setdefault("agent", {})["max_steps"] = 20
+            if route == "tal_time_focused":
+                task_config["_runtime"]["max_successful_visual_rounds"] = 12
+            elif route == "tal_time_partial":
+                task_config["_runtime"]["max_successful_visual_rounds"] = 12
+        elif task_prompt_key(qa_type) == "stg":
+            task_config["_runtime"]["single_visual_observation"] = True
+            task_config.setdefault("agent", {})["max_steps"] = 3
     return task_config
 
 
@@ -446,6 +542,7 @@ def write_report(
 def run_benchmark(args: argparse.Namespace, agent_class=None) -> int:
     dataset_name, metadata_path, frame_root = resolve_dataset(args)
     dataset = load_dataset(metadata_path)
+    annotate_input_video_max_frames(dataset)
     selected_indices = select_indices(
         len(dataset),
         args.mode,
@@ -454,6 +551,8 @@ def run_benchmark(args: argparse.Namespace, agent_class=None) -> int:
     selected_keys = [str(index) for index in selected_indices]
     agent_name = getattr(args, "agent", "videoseek")
     config = build_agent_config(args)
+    if agent_name == "videospy" and "semantic_search" in config["tools"]:
+        config["tools"]["semantic_search"]["benchmark"] = "medvidbench"
     model_name = get_agent_model_name(config, agent_name)
     run_dir = create_run_dir(
         "medvidbench",
@@ -563,10 +662,15 @@ def _execute_benchmark(
             video_id = sample["metadata"].get(
                 "video_id", f"sample_{source_index}"
             )
-            task_config = build_task_agent_config(
-                config, sample["qa_type"], agent_name
-            )
+            task_config = build_task_agent_config(config, sample, agent_name)
+            index_kwargs = {}
+            if agent_name == "videospy" and {"semantic_search", "semantic_overview"}.intersection(
+                get_agent_tools(task_config, agent_name)
+            ):
+                from benchmark.medvidbench.index import create_index
+                index_kwargs["video_index"] = create_index(task_config["tools"]["semantic_search"], reader, video_id)
             task_agent = agent_class(
+                **index_kwargs,
                 config=task_config,
                 video_path=f"{video_id}.frames",
                 subtitle_path=None,
@@ -580,9 +684,24 @@ def _execute_benchmark(
                 'query': conversation_value(sample, {'human', 'user'}).strip().removeprefix(
                     'You are an expert in understanding procedural healthcare videos.').strip(),
             }
-            trajectory = task_agent.run(build_question(sample))
+            question = build_question(sample)
+            routing = (task_config.get("medvidbench") or {}).get("routing") or {}
+            if routing.get("enabled"):
+                from benchmark.medvidbench.gating import gated_question
+                question = gated_question(
+                    question, task_config.get("_runtime", {}).get("medvidbench_gate", {})
+                )
+            trajectory = task_agent.run(question)
             trajectory_dict = trajectory.to_dict()
             prediction = trajectory_dict.get("final_answer", "")
+            if (
+                task_prompt_key(sample.get("qa_type", "")) == "stg"
+                and str(task_config.get("_runtime", {}).get("medvidbench_route", "")).startswith("stg_")
+            ):
+                from benchmark.medvidbench.stg_spatial import to_native_prediction
+                first_frame = reader.get_batch([0]).asnumpy()[0]
+                height, width = first_frame.shape[:2]
+                prediction = to_native_prediction(prediction, width, height)
             record = {
                 "sample_key": sample_key,
                 "status": "success",
@@ -591,6 +710,8 @@ def _execute_benchmark(
                 "video_id": video_id,
                 "memory_source": medvidbench_source_context(sample),
                 "prediction": prediction,
+                "route": task_config.get("_runtime", {}).get("medvidbench_route", "base"),
+                "gate_state": task_config.get("_runtime", {}).get("medvidbench_gate", {}).get("state", "base"),
             }
         except Exception as error:
             error_traceback = traceback.format_exc()

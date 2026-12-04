@@ -1,0 +1,38 @@
+{
+  "total_questions": 3267,
+  "unique_questions": 3267,
+  "parts": {
+    "cvs_assessment": {
+      "manifest": "cvs_score_test_seed42.json",
+      "questions": 299
+    },
+    "skill_assessment": {
+      "manifest": "skill_score_test_seed42.json",
+      "questions": 75
+    },
+    "next_action": {
+      "manifest": "next_action_test_seed42.json",
+      "questions": 335
+    },
+    "video_summary": {
+      "manifest": "video_summary_template_test_seed42.json",
+      "questions": 290
+    },
+    "region_caption": {
+      "manifest": "region_caption_template_test_seed42.json",
+      "questions": 155
+    },
+    "dense_captioning": {
+      "manifest": "dvc_template_test_seed42.json",
+      "questions": 740
+    },
+    "tal": {
+      "manifest": "tal_time_test_seed42.json",
+      "questions": 817
+    },
+    "stg": {
+      "manifest": "stg_spatial_test_seed42.json",
+      "questions": 556
+    }
+  }
+}

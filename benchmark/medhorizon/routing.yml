@@ -1,0 +1,59 @@
+# MedHorizon capability-specialized routes. Per-question switches are applied
+# by benchmark.medhorizon.router after all config files have been merged.
+medhorizon_routing:
+  enabled: true
+  sd_gate_path: benchmark/medhorizon/assets/sd_fixed20_gate_seed42.json
+
+agent:
+  pr_refinement:
+    enabled: false
+  pr_single_pass:
+    enabled: true
+    calibration_path: benchmark/medhorizon/assets/pr_timeline_fixed20_seed42.json
+    min_support_videos: 3
+    max_distance: 0.15
+    min_margin: 0.075
+    context_seconds: 30.0
+    context_frames_each: 2
+    core_frames: 12
+  ir_instrument:
+    enabled: false
+    calibration_path: benchmark/medhorizon/assets/ir_instrument_fixed20_seed42.json
+    min_support_videos: 4
+    min_top_ratio: 0.75
+    min_margin: 0.40
+  sd_hierarchical:
+    enabled: false
+    mode: prior_only
+    calibration_path: benchmark/medhorizon/assets/sd_timeline_fixed20_seed42.json
+    video_map_path: benchmark/medhorizon/assets/sd_sbp_video_map.json
+    bandwidth: 0.04
+    context_seconds: 30.0
+    context_frames_each: 4
+    core_frames: 12
+
+tools:
+  clip_skim:
+    refinement:
+      high_resolution: false
+      temporal_fill: false
+  observation_judge:
+    enabled: false
+    observation_bank: output/visual_memory/observation_facts
+    fail_open: true
+    option_gate: true
+    embedding:
+      model_name: wemm-embedding-2b
+      api_base: WEMM_EMBEDDING_API_BASE
+      api_key: WEMM_EMBEDDING_API_KEY
+      timeout: 60
+      max_retries: 1
+    model:
+      model_name: DEEPSEEK_JUDGE_MODEL
+      api_base: DEEPSEEK_JUDGE_API_BASE
+      api_key: DEEPSEEK_JUDGE_API_KEY
+      temperature: 0.0
+      max_completion_tokens: 2048
+      request_timeout: 180
+      max_retries: 2
+      enable_thinking: false

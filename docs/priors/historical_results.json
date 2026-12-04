@@ -1,0 +1,260 @@
+{
+  "notice": "Historical results exported from the original working tree; not rerun by this release. Raw trajectories and data are not included.",
+  "results": [
+    {
+      "source_path": "output/videospy/medhorizon/full_routed_fixed20_heldout_4b_20261028_gpu0/metrics.json",
+      "source_sha256": "710c2e660c4a9742aee9e6b72f91fdc9884b47b70a3962bd1e9057f86bd62c8d",
+      "overall": {
+        "correct": 262,
+        "total": 475,
+        "answered": 475,
+        "accuracy": 0.5515789473684211,
+        "unanswered": 0
+      },
+      "by_category": {
+        "compositional_reasoning": {
+          "correct": 120,
+          "total": 237,
+          "answered": 237,
+          "accuracy": 0.5063291139240507,
+          "unanswered": 0
+        },
+        "temporal_localization": {
+          "correct": 142,
+          "total": 238,
+          "answered": 238,
+          "accuracy": 0.5966386554621849,
+          "unanswered": 0
+        }
+      }
+    },
+    {
+      "source_path": "output/videospy/medhorizon/full_routed_fixed20_heldout_4b_20261028_gpu1/metrics.json",
+      "source_sha256": "92ed4264a21b4b5147954c479d2e8f73c16fe36968768cc451e2bc34348149ec",
+      "overall": {
+        "correct": 209,
+        "total": 472,
+        "answered": 471,
+        "accuracy": 0.4427966101694915,
+        "unanswered": 1
+      },
+      "by_category": {
+        "compositional_reasoning": {
+          "correct": 109,
+          "total": 240,
+          "answered": 240,
+          "accuracy": 0.45416666666666666,
+          "unanswered": 0
+        },
+        "temporal_localization": {
+          "correct": 100,
+          "total": 232,
+          "answered": 231,
+          "accuracy": 0.43103448275862066,
+          "unanswered": 1
+        }
+      }
+    },
+    {
+      "source_path": "output/videospy/medhorizon/full_routed_fixed20_heldout_9b_20261028_gpu0/metrics.json",
+      "source_sha256": "cb34e7c26783ba5543fad317219f35098ae21540c8aeb8ae49ebf3ff98bc1680",
+      "overall": {
+        "correct": 265,
+        "total": 475,
+        "answered": 475,
+        "accuracy": 0.5578947368421052,
+        "unanswered": 0
+      },
+      "by_category": {
+        "compositional_reasoning": {
+          "correct": 116,
+          "total": 237,
+          "answered": 237,
+          "accuracy": 0.48945147679324896,
+          "unanswered": 0
+        },
+        "temporal_localization": {
+          "correct": 149,
+          "total": 238,
+          "answered": 238,
+          "accuracy": 0.6260504201680672,
+          "unanswered": 0
+        }
+      }
+    },
+    {
+      "source_path": "output/videospy/medhorizon/full_routed_fixed20_heldout_9b_20261028_gpu1/metrics.json",
+      "source_sha256": "b23be3b43883e9f906c2e524d879d1f4927e1c5244cc99d2c9da36b8288a66cc",
+      "overall": {
+        "correct": 233,
+        "total": 472,
+        "answered": 472,
+        "accuracy": 0.4936440677966102,
+        "unanswered": 0
+      },
+      "by_category": {
+        "compositional_reasoning": {
+          "correct": 121,
+          "total": 240,
+          "answered": 240,
+          "accuracy": 0.5041666666666667,
+          "unanswered": 0
+        },
+        "temporal_localization": {
+          "correct": 112,
+          "total": 232,
+          "answered": 232,
+          "accuracy": 0.4827586206896552,
+          "unanswered": 0
+        }
+      }
+    },
+    {
+      "source_path": "output/videospy/medvidbench/current_split_base_9b_20261103/evaluation.json",
+      "source_sha256": "f55af22c4762318c47b303669c42e39df9eca64833dced594e183226b3c590c9",
+      "metrics": {
+        "cvs_acc": 0.5139,
+        "nap_acc": 0.206,
+        "sa_acc": 0.0933,
+        "stg_miou": 0.0479,
+        "tag_miou_03": 0.2312,
+        "tag_miou_05": 0.1768,
+        "dvc_f1": 0.2646,
+        "dvc_llm": 2.1207,
+        "vs_llm": 3.389,
+        "rc_llm": 2.7406,
+        "nap_exact_acc": 0.1880597014925373
+      },
+      "status": "complete",
+      "warnings": [
+        "Official NAP_acc differs from local exact label matching: 0.2060 vs 0.1881."
+      ],
+      "errors": [],
+      "judge": {
+        "model": "Qwen3.5-4B",
+        "calls": [
+          {
+            "task": "dense_captioning",
+            "successful": 2223,
+            "total": 2223,
+            "errors": [],
+            "failed": 0,
+            "success_rate": 1.0
+          },
+          {
+            "task": "region_caption",
+            "successful": 155,
+            "total": 155,
+            "errors": [],
+            "failed": 0,
+            "success_rate": 1.0
+          },
+          {
+            "task": "video_summary",
+            "successful": 290,
+            "total": 290,
+            "errors": [],
+            "failed": 0,
+            "success_rate": 1.0
+          }
+        ],
+        "temperature": 0.0,
+        "enable_thinking": false,
+        "max_completion_tokens": 2048,
+        "timeout": 120
+      },
+      "run_summary": {
+        "measured_tasks": 3267,
+        "agent_rounds": {
+          "total": 15028,
+          "average": 4.599938781756964
+        },
+        "token_usage": {
+          "input_tokens": 91776969,
+          "output_tokens": 4132057,
+          "total_tokens": 95909026,
+          "llm_calls": 23486,
+          "calls_without_usage": 0
+        },
+        "elapsed_seconds": {
+          "total": 246586.506,
+          "average": 75.47796326905417
+        }
+      }
+    },
+    {
+      "source_path": "output/videospy/medvidbench/final_routed_9b_20261102/evaluation.json",
+      "source_sha256": "94184c3553290c61f4106ae841acc6366ecc90d0f65ce513d8e872a2147da087",
+      "metrics": {
+        "cvs_acc": 0.786,
+        "nap_acc": 0.3552,
+        "sa_acc": 0.3778,
+        "stg_miou": 0.121,
+        "tag_miou_03": 0.2216,
+        "tag_miou_05": 0.1657,
+        "dvc_f1": 0.2731,
+        "dvc_llm": 2.1921,
+        "vs_llm": 4.3862,
+        "rc_llm": 3.1445,
+        "nap_exact_acc": 0.3402985074626866
+      },
+      "status": "complete",
+      "warnings": [
+        "Skipping 6 failed samples in evaluation; using 3261/3267 completed samples only.",
+        "Official NAP_acc differs from local exact label matching: 0.3552 vs 0.3403."
+      ],
+      "errors": [],
+      "judge": {
+        "model": "Qwen3.5-4B",
+        "calls": [
+          {
+            "task": "dense_captioning",
+            "successful": 2267,
+            "total": 2267,
+            "errors": [],
+            "failed": 0,
+            "success_rate": 1.0
+          },
+          {
+            "task": "region_caption",
+            "successful": 155,
+            "total": 155,
+            "errors": [],
+            "failed": 0,
+            "success_rate": 1.0
+          },
+          {
+            "task": "video_summary",
+            "successful": 290,
+            "total": 290,
+            "errors": [],
+            "failed": 0,
+            "success_rate": 1.0
+          }
+        ],
+        "temperature": 0.0,
+        "enable_thinking": false,
+        "max_completion_tokens": 2048,
+        "timeout": 120
+      },
+      "run_summary": {
+        "measured_tasks": 3261,
+        "agent_rounds": {
+          "total": 10604,
+          "average": 3.2517632628028212
+        },
+        "token_usage": {
+          "input_tokens": 74271534,
+          "output_tokens": 2815141,
+          "total_tokens": 77086675,
+          "llm_calls": 16668,
+          "calls_without_usage": 0
+        },
+        "elapsed_seconds": {
+          "total": 178544.407,
+          "average": 54.75142808954309
+        }
+      }
+    }
+  ]
+}

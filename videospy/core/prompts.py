@@ -7,6 +7,10 @@ def final_answer_message(finish_reason: str) -> dict:
         if finish_reason == "reach_max_steps"
         else "The evidence-gathering phase is complete. "
     )
+    if finish_reason == "repeated_tool_calls":
+        prefix = "Evidence gathering stopped after consecutive rounds of duplicate tool requests. No new evidence was obtained from those requests. "
+    elif finish_reason == "no_progress":
+        prefix = "Evidence gathering stopped after consecutive rounds without a successful tool call. Failed or skipped calls supplied no new evidence. "
     return {
         "role": "user",
         "content": (

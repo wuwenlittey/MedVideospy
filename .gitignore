@@ -54,3 +54,8 @@ docs/refs
 build/
 artifacts/
 experiments/misc/submission*.json
+
+# Prior-routing deployment-local files
+/data
+*.local.yml
+.venv/

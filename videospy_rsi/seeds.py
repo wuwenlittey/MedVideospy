@@ -36,6 +36,7 @@ def task_seed(config):
         source = source.replace("from videospy.model import ModelClient",
                                 "from videospy_rsi.runtime import ModelClient")
         source = source.replace("from .inspection import", "from videospy.tools.inspection import")
+        source = source.replace("from .images import", "from videospy.tools.images import")
         files[f"{name}.py"] = source
     files.update({"runtime_policy.py": RUNTIME_POLICY, "evidence_policy.py": EVIDENCE_POLICY})
     return {"layer": "task", "parent_id": None, "files": files,

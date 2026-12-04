@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "protocol": {
+    "name": "region_caption_template_prior_seed42",
+    "source_manifest": "experiments/data_splits/main/medvidbench/region_caption_template_source_seed42.json",
+    "test_manifest": "experiments/data_splits/main/medvidbench/region_caption_template_test_seed42.json",
+    "source_questions": 155,
+    "test_questions": 155,
+    "source_videos": 14,
+    "test_videos": 13,
+    "video_overlap": 0,
+    "policy": "Source-only object-role/action templates. Held-out object names, phases, and answers are never read by the router."
+  },
+  "region_caption_templates": {
+    "EgoSurgery": {
+      "support_videos": 7,
+      "support_questions": 122,
+      "confidence": "full",
+      "roles": {
+        "cutting_dissection_instrument": {
+          "instruction": "Describe cutting, incision, dissection, scraping, or flap manipulation only when observed.",
+          "support_questions": 13,
+          "support_videos": 5,
+          "source_object_vocabulary": [
+            "Scalpel",
+            "Scissors",
+            "Skewer",
+            "Raspatory"
+          ],
+          "action_distribution": {
+            "cut_dissect": {
+              "count": 11,
+              "ratio": 0.846154,
+              "support_videos": 5
+            },
+            "hold_manipulate": {
+              "count": 5,
+              "ratio": 0.384615,
+              "support_videos": 3
+            },
+            "retract_expose": {
+              "count": 3,
+              "ratio": 0.230769,
+              "support_videos": 2
+            },
+            "stabilize_support": {
+              "count": 1,
+              "ratio": 0.076923,
+              "support_videos": 1
+            }
+          }
+        },
+        "energy_hemostasis_instrument": {
+          "instruction": "Describe energy application, coagulation, dissection, and the immediate hemostatic effect when visible.",
+          "support_questions": 3,
+          "support_videos": 1,
+          "source_object_vocabulary": [
+            "BiClamp",
+            "Electric Cautery"
+          ],
+          "action_distribution": {
+            "hold_manipulate": {
+              "count": 3,
+              "ratio": 1.0,
+              "support_videos": 1
+            },
+            "coagulate_hemostasis": {
+              "count": 3,
+              "ratio": 1.0,
+              "support_videos": 1
+            },
+            "cut_dissect": {
+              "count": 2,
+              "ratio": 0.666667,
+              "support_videos": 1
+            }
+          }
+        },
+        "exposure_support": {
+          "instruction": "Describe retraction, wiping, packing, or maintenance of surgical exposure.",
+          "support_questions": 17,
+          "support_videos": 7,
+          "source_object_vocabulary": [
+            "Mouth Gag",
+            "Gauze",
+            "Retractor"
+          ],
+          "action_distribution": {
+            "retract_expose": {
+              "count": 13,
+              "ratio": 0.764706,
+              "support_videos": 5
+            },
+            "stabilize_support": {
+              "count": 12,
+              "ratio": 0.705882,
+              "support_videos": 6
+            },
+            "hold_manipulate": {
+              "count": 7,
+              "ratio": 0.411765,
+              "support_videos": 6
+            },
+            "cut_dissect": {
+              "count": 3,
+              "ratio": 0.176471,
+              "support_videos": 2
+            },
+            "coagulate_hemostasis": {
+              "count": 1,
+              "ratio": 0.058824,
+              "support_videos": 1
+            }
+          }
+        },
+        "grasping_instrument": {
+          "instruction": "Describe grasping, manipulation, stabilization, or retraction and the visible tissue target.",
+          "support_questions": 20,
+          "support_videos": 5,
+          "source_object_vocabulary": [
+            "Tweezers",
+            "Bipolar Forceps",
+            "Forceps"
+          ],
+          "action_distribution": {
+            "hold_manipulate": {
+              "count": 18,
+              "ratio": 0.9,
+              "support_videos": 5
+            },
+            "coagulate_hemostasis": {
+              "count": 7,
+              "ratio": 0.35,
+              "support_videos": 3
+            },
+            "suture_close": {
+              "count": 4,
+              "ratio": 0.2,
+              "support_videos": 3
+            },
+            "retract_expose": {
+              "count": 4,
+              "ratio": 0.2,
+              "support_videos": 3
+            },
+            "cut_dissect": {
+              "count": 4,
+              "ratio": 0.2,
+              "support_videos": 3
+            },
+            "stabilize_support": {
+              "count": 3,
+              "ratio": 0.15,
+              "support_videos": 2
+            }
+          }
+        },
+        "hands": {
+          "instruction": "Identify which visible hand controls or supports the boxed object, then state its sustained action.",
+          "support_questions": 61,
+          "support_videos": 7,
+          "source_object_vocabulary": [
+            "Own hands left",
+            "Own hands right",
+            "Other hands left",
+            "Other hands right"
+          ],
+          "action_distribution": {
+            "hold_manipulate": {
+              "count": 52,
+              "ratio": 0.852459,
+              "support_videos": 7
+            },
+            "stabilize_support": {
+              "count": 40,
+              "ratio": 0.655738,
+              "support_videos": 7
+            },
+            "retract_expose": {
+              "count": 26,
+              "ratio": 0.42623,
+              "support_videos": 6
+            },
+            "cut_dissect": {
+              "count": 19,
+              "ratio": 0.311475,
+              "support_videos": 6
+            },
+            "coagulate_hemostasis": {
+              "count": 11,
+              "ratio": 0.180328,
+              "support_videos": 3
+            },
+            "clean_suction": {
+              "count": 9,
+              "ratio": 0.147541,
+              "support_videos": 5
+            },
+            "suture_close": {
+              "count": 7,
+              "ratio": 0.114754,
+              "support_videos": 4
+            }
+          }
+        },
+        "suction_delivery": {
+          "instruction": "Describe suction, fluid removal, irrigation, or delivery and its visible purpose.",
+          "support_questions": 8,
+          "support_videos": 5,
+          "source_object_vocabulary": [
+            "Suction Cannula",
+            "Syringe"
+          ],
+          "action_distribution": {
+            "clean_suction": {
+              "count": 7,
+              "ratio": 0.875,
+              "support_videos": 4
+            },
+            "stabilize_support": {
+              "count": 6,
+              "ratio": 0.75,
+              "support_videos": 4
+            },
+            "hold_manipulate": {
+              "count": 6,
+              "ratio": 0.75,
+              "support_videos": 3
+            },
+            "cut_dissect": {
+              "count": 2,
+              "ratio": 0.25,
+              "support_videos": 2
+            }
+          }
+        }
+      },
+      "output_rule": "Track the object initialized by the visible bounding box over the requested interval. Write one concise sentence containing its visually identified role, sustained or changing action, visible target, and immediate purpose/effect; omit unobserved details."
+    },
+    "CholecTrack20": {
+      "support_videos": 4,
+      "support_questions": 18,
+      "confidence": "full",
+      "roles": {
+        "cutting_dissection_instrument": {
+          "instruction": "Describe cutting, incision, dissection, scraping, or flap manipulation only when observed.",
+          "support_questions": 6,
+          "support_videos": 4,
+          "source_object_vocabulary": [
+            "hook_3",
+            "hook_5"
+          ],
+          "action_distribution": {
+            "cut_dissect": {
+              "count": 6,
+              "ratio": 1.0,
+              "support_videos": 4
+            },
+            "hold_manipulate": {
+              "count": 3,
+              "ratio": 0.5,
+              "support_videos": 2
+            },
+            "retract_expose": {
+              "count": 1,
+              "ratio": 0.166667,
+              "support_videos": 1
+            },
+            "stabilize_support": {
+              "count": 1,
+              "ratio": 0.166667,
+              "support_videos": 1
+            },
+            "coagulate_hemostasis": {
+              "count": 1,
+              "ratio": 0.166667,
+              "support_videos": 1
+            }
+          }
+        },
+        "grasping_instrument": {
+          "instruction": "Describe grasping, manipulation, stabilization, or retraction and the visible tissue target.",
+          "support_questions": 12,
+          "support_videos": 4,
+          "source_object_vocabulary": [
+            "grasper_2",
+            "grasper_1",
+            "grasper_4"
+          ],
+          "action_distribution": {
+            "hold_manipulate": {
+              "count": 11,
+              "ratio": 0.916667,
+              "support_videos": 4
+            },
+            "retract_expose": {
+              "count": 11,
+              "ratio": 0.916667,
+              "support_videos": 4
+            },
+            "stabilize_support": {
+              "count": 5,
+              "ratio": 0.416667,
+              "support_videos": 2
+            },
+            "cut_dissect": {
+              "count": 3,
+              "ratio": 0.25,
+              "support_videos": 3
+            }
+          }
+        }
+      },
+      "output_rule": "Track the object initialized by the visible bounding box over the requested interval. Write one concise sentence containing its visually identified role, sustained or changing action, visible target, and immediate purpose/effect; omit unobserved details."
+    },
+    "CoPESD": {
+      "support_videos": 3,
+      "support_questions": 15,
+      "confidence": "partial",
+      "roles": {
+        "cutting_dissection_instrument": {
+          "instruction": "Describe cutting, incision, dissection, scraping, or flap manipulation only when observed.",
+          "support_questions": 15,
+          "support_videos": 3,
+          "source_object_vocabulary": [
+            "knife"
+          ],
+          "action_distribution": {
+            "cut_dissect": {
+              "count": 12,
+              "ratio": 0.8,
+              "support_videos": 3
+            },
+            "hold_manipulate": {
+              "count": 10,
+              "ratio": 0.666667,
+              "support_videos": 2
+            },
+            "retract_expose": {
+              "count": 4,
+              "ratio": 0.266667,
+              "support_videos": 1
+            },
+            "stabilize_support": {
+              "count": 2,
+              "ratio": 0.133333,
+              "support_videos": 1
+            },
+            "suture_close": {
+              "count": 1,
+              "ratio": 0.066667,
+              "support_videos": 1
+            }
+          }
+        }
+      },
+      "output_rule": "Track the object initialized by the visible bounding box over the requested interval. Write one concise sentence containing its visually identified role, sustained or changing action, visible target, and immediate purpose/effect; omit unobserved details."
+    }
+  }
+}

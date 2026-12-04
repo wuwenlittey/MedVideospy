@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "status": "frozen_pr_route_calibration",
+  "source": {
+    "manifests": [
+      "experiments/test/medhorizon/pr_pilot_seed42_30.json",
+      "experiments/test/medhorizon/pr_surgical_holdout_seed43_80.json"
+    ],
+    "surgical_phase_samples": 105,
+    "unique_videos": 87
+  },
+  "datasets": {
+    "autolaparo": {
+      "Dividing Ligament and Peritoneum": {
+        "count": 4,
+        "support_videos": 4,
+        "median_position": 0.203108,
+        "mad": 0.01248241
+      },
+      "Dividing Uterine Vessels and Ligament": {
+        "count": 5,
+        "support_videos": 5,
+        "median_position": 0.53029272,
+        "mad": 0.18476312
+      },
+      "Preparation": {
+        "count": 1,
+        "support_videos": 1,
+        "median_position": 0.09916782,
+        "mad": 0.0
+      },
+      "Suturing": {
+        "count": 1,
+        "support_videos": 1,
+        "median_position": 0.54987212,
+        "mad": 0.0
+      },
+      "Transecting the Vagina": {
+        "count": 2,
+        "support_videos": 2,
+        "median_position": 0.68083723,
+        "mad": 0.23500128
+      },
+      "Washing": {
+        "count": 2,
+        "support_videos": 2,
+        "median_position": 0.9408455,
+        "mad": 0.04392607
+      }
+    },
+    "grasp": {
+      "Bladder Neck Identification": {
+        "count": 2,
+        "support_videos": 2,
+        "median_position": 0.4588089,
+        "mad": 0.15832813
+      },
+      "Bladder Neck Reconstruction": {
+        "count": 1,
+        "support_videos": 1,
+        "median_position": 0.82292901,
+        "mad": 0.0
+      },
+      "Idle": {
+        "count": 6,
+        "support_videos": 5,
+        "median_position": 0.55621468,
+        "mad": 0.34490315
+      },
+      "Left Pelvic and Iliac Lymph Node Dissection": {
+        "count": 1,
+        "support_videos": 1,
+        "median_position": 0.09213174,
+        "mad": 0.0
+      }
+    },
+    "multibypass": {
+      "Anastomosis Test": {
+        "count": 6,
+        "support_videos": 6,
+        "median_position": 0.96020057,
+        "mad": 0.02506215
+      },
+      "Cleaning and Coagulation": {
+        "count": 2,
+        "support_videos": 2,
+        "median_position": 0.67975984,
+        "mad": 0.1628292
+      },
+      "Disassembling": {
+        "count": 2,
+        "support_videos": 2,
+        "median_position": 0.98496553,
+        "mad": 0.01092521
+      },
+      "Gastric Pouch Creation": {
+        "count": 4,
+        "support_videos": 4,
+        "median_position": 0.17246802,
+        "mad": 0.05219845
+      },
+      "Gastrojejunal Anastomosis": {
+        "count": 5,
+        "support_videos": 5,
+        "median_position": 0.53532338,
+        "mad": 0.09841033
+      },
+      "Jejunal Separation": {
+        "count": 8,
+        "support_videos": 8,
+        "median_position": 0.63435891,
+        "mad": 0.04006876
+      },
+      "Jejunojejunal Anastomosis": {
+        "count": 9,
+        "support_videos": 9,
+        "median_position": 0.75255454,
+        "mad": 0.0226761
+      },
+      "Mesenteric Defect Closure": {
+        "count": 1,
+        "support_videos": 1,
+        "median_position": 0.78645833,
+        "mad": 0.0
+      },
+      "Omentum Division": {
+        "count": 3,
+        "support_videos": 3,
+        "median_position": 0.24038655,
+        "mad": 0.00731262
+      },
+      "Petersen Space Closure": {
+        "count": 1,
+        "support_videos": 1,
+        "median_position": 0.81075304,
+        "mad": 0.0
+      },
+      "Preparation": {
+        "count": 4,
+        "support_videos": 4,
+        "median_position": 0.01857299,
+        "mad": 0.00335298
+      }
+    },
+    "pitvqa": {
+      "Nasal/Sphenoid Phase": {
+        "count": 2,
+        "support_videos": 2,
+        "median_position": 0.08810035,
+        "mad": 0.05589118
+      },
+      "Sellar Phase": {
+        "count": 8,
+        "support_videos": 7,
+        "median_position": 0.56649992,
+        "mad": 0.04390048
+      }
+    },
+    "tmvp": {
+      "Left Atrium Dissection": {
+        "count": 4,
+        "support_videos": 4,
+        "median_position": 0.14675483,
+        "mad": 0.04330345
+      },
+      "Left Atrium Suturing": {
+        "count": 1,
+        "support_videos": 1,
+        "median_position": 0.70912981,
+        "mad": 0.0
+      },
+      "Left Heart Drain Placement": {
+        "count": 2,
+        "support_videos": 2,
+        "median_position": 0.15150232,
+        "mad": 0.00633621
+      },
+      "Mitral Valve Exposure": {
+        "count": 2,
+        "support_videos": 2,
+        "median_position": 0.19658049,
+        "mad": 0.08092237
+      },
+      "Perfusion Needle Insertion": {
+        "count": 2,
+        "support_videos": 2,
+        "median_position": 0.07133539,
+        "mad": 0.03228676
+      },
+      "Pericardial Hemostasis Suturing": {
+        "count": 1,
+        "support_videos": 1,
+        "median_position": 0.91548048,
+        "mad": 0.0
+      },
+      "Preparation": {
+        "count": 13,
+        "support_videos": 12,
+        "median_position": 0.11834192,
+        "mad": 0.05768602
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "protocol": {
+    "name": "fixed_video_holdout",
+    "seed": 42,
+    "selection": "MILP target 20% QA with qa_type/data_source coverage; no outcome evaluation"
+  },
+  "metadata_path": "/data/MedVidBench/MedVidU_ECCV2026_TrainVal/medvidu_eccv2026_trainval.json",
+  "parent_manifest": "experiments/data_splits/main/medvidbench/test.json",
+  "total_questions": 1124,
+  "source_questions": 225,
+  "test_questions": 899,
+  "source_question_fraction": 0.2001779359430605,
+  "total_videos": 94,
+  "source_videos": 18,
+  "test_videos": 76,
+  "source_video_keys": [
+    {
+      "data_source": "AVOS",
+      "video_id": "BWGNKectNVA"
+    },
+    {
+      "data_source": "Cholec80_CVS",
+      "video_id": "video54"
+    },
+    {
+      "data_source": "Cholec80_CVS",
+      "video_id": "video62"
+    },
+    {
+      "data_source": "CholecT50",
+      "video_id": "VID29"
+    },
+    {
+      "data_source": "CholecT50",
+      "video_id": "VID68"
+    },
+    {
+      "data_source": "CholecTrack20",
+      "video_id": "VID13"
+    },
+    {
+      "data_source": "CoPESD",
+      "video_id": "012710"
+    },
+    {
+      "data_source": "CoPESD",
+      "video_id": "222032"
+    },
+    {
+      "data_source": "EgoSurgery",
+      "video_id": "11_1"
+    },
+    {
+      "data_source": "EgoSurgery",
+      "video_id": "14_2"
+    },
+    {
+      "data_source": "NurViD",
+      "video_id": "8WEjKytxNxg"
+    },
+    {
+      "data_source": "NurViD",
+      "video_id": "V2N6MXL3RrE"
+    },
+    {
+      "data_source": "NurViD",
+      "video_id": "aKPL2Rmj0hI"
+    },
+    {
+      "data_source": "NurViD",
+      "video_id": "jGJNtSF2RLA"
+    },
+    {
+      "data_source": "NurViD",
+      "video_id": "kVMfKVJN5J0"
+    },
+    {
+      "data_source": "NurViD",
+      "video_id": "u59Zly1rr1Y"
+    },
+    {
+      "data_source": "NurViD",
+      "video_id": "udxHIUUzrRk"
+    },
+    {
+      "data_source": "jigsaws",
+      "video_id": "Needle_Passing_D002"
+    }
+  ],
+  "source_qa_types": {
+    "cvs_assessment": 24,
+    "dense_captioning_gemini": 27,
+    "dense_captioning_gpt": 28,
+    "next_action": 19,
+    "region_caption_gemini": 5,
+    "region_caption_gpt": 8,
+    "skill_assessment": 5,
+    "stg": 30,
+    "tal": 59,
+    "video_summary_gemini": 10,
+    "video_summary_gpt": 10
+  },
+  "test_qa_types": {
+    "cvs_assessment": 94,
+    "dense_captioning_gemini": 109,
+    "dense_captioning_gpt": 111,
+    "next_action": 105,
+    "region_caption_gemini": 26,
+    "region_caption_gpt": 13,
+    "skill_assessment": 22,
+    "stg": 92,
+    "tal": 248,
+    "video_summary_gemini": 40,
+    "video_summary_gpt": 39
+  },
+  "source_data_sources": {
+    "AVOS": 27,
+    "Cholec80_CVS": 24,
+    "CholecT50": 20,
+    "CholecTrack20": 12,
+    "CoPESD": 36,
+    "EgoSurgery": 48,
+    "NurViD": 53,
+    "jigsaws": 5
+  },
+  "test_data_sources": {
+    "AVOS": 114,
+    "Cholec80_CVS": 94,
+    "CholecT50": 55,
+    "CholecTrack20": 29,
+    "CoPESD": 179,
+    "EgoSurgery": 198,
+    "NurViD": 208,
+    "jigsaws": 22
+  },
+  "manifests": {
+    "source": "experiments/data_splits/main/medvidbench/prior20_source_seed42.json",
+    "test": "experiments/data_splits/main/medvidbench/prior20_test_seed42.json"
+  }
+}

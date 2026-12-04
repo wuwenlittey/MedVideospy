@@ -72,5 +72,8 @@ def track_agent_usage(function):
                 return function(agent, *args, **kwargs)
             finally:
                 agent.last_run_token_usage = token_usage.to_dict()
+                finalize = getattr(agent, "_finalize_run_audit", None)
+                if callable(finalize):
+                    finalize()
 
     return wrapper

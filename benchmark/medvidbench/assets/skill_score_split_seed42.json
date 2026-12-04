@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "protocol": {
+    "name": "skill_score_calibration_seed42",
+    "source_manifest": "experiments/data_splits/main/medvidbench/skill_score_source_seed42.json",
+    "test_manifest": "experiments/data_splits/main/medvidbench/skill_score_test_seed42.json",
+    "source_questions": 75,
+    "test_questions": 75,
+    "source_videos": 34,
+    "test_videos": 33,
+    "video_overlap": 0,
+    "policy": "Fixed task-stratified 34/33 video split; each source video contributes once to score calibration."
+  },
+  "total_questions": 150,
+  "total_videos": 67,
+  "source_question_fraction": 0.5,
+  "source_video_fraction": 0.5074626865671642,
+  "source_video_keys": [
+    "Knot_Tying_B003",
+    "Knot_Tying_C003",
+    "Knot_Tying_C004",
+    "Knot_Tying_D001",
+    "Knot_Tying_D003",
+    "Knot_Tying_E001",
+    "Knot_Tying_E003",
+    "Knot_Tying_F003",
+    "Knot_Tying_G004",
+    "Knot_Tying_I002",
+    "Needle_Passing_B001",
+    "Needle_Passing_C004",
+    "Needle_Passing_C005",
+    "Needle_Passing_D004",
+    "Needle_Passing_E001",
+    "Needle_Passing_E003",
+    "Needle_Passing_F003",
+    "Needle_Passing_H002",
+    "Needle_Passing_I005",
+    "Suturing_B001",
+    "Suturing_B002",
+    "Suturing_C003",
+    "Suturing_C005",
+    "Suturing_D002",
+    "Suturing_D005",
+    "Suturing_E001",
+    "Suturing_E005",
+    "Suturing_F003",
+    "Suturing_F004",
+    "Suturing_G003",
+    "Suturing_G005",
+    "Suturing_H004",
+    "Suturing_I003",
+    "Suturing_I004"
+  ],
+  "test_video_keys": [
+    "Knot_Tying_B004",
+    "Knot_Tying_C002",
+    "Knot_Tying_D004",
+    "Knot_Tying_E002",
+    "Knot_Tying_F001",
+    "Knot_Tying_G002",
+    "Knot_Tying_G003",
+    "Knot_Tying_G005",
+    "Knot_Tying_I003",
+    "Knot_Tying_I005",
+    "Needle_Passing_B002",
+    "Needle_Passing_B003",
+    "Needle_Passing_D002",
+    "Needle_Passing_D005",
+    "Needle_Passing_E005",
+    "Needle_Passing_F001",
+    "Needle_Passing_F004",
+    "Needle_Passing_H004",
+    "Needle_Passing_I003",
+    "Suturing_B003",
+    "Suturing_B005",
+    "Suturing_C001",
+    "Suturing_C002",
+    "Suturing_D001",
+    "Suturing_D004",
+    "Suturing_E002",
+    "Suturing_E004",
+    "Suturing_G001",
+    "Suturing_H001",
+    "Suturing_H003",
+    "Suturing_I001",
+    "Suturing_I002",
+    "Suturing_I005"
+  ],
+  "source_task_videos": {
+    "Knot Tying": 10,
+    "Needle Passing": 9,
+    "Suturing": 15
+  },
+  "test_task_videos": {
+    "Knot Tying": 10,
+    "Needle Passing": 9,
+    "Suturing": 14
+  },
+  "source_distribution": {
+    "Respect for tissue": {
+      "1": {
+        "count": 8,
+        "ratio": 0.235294
+      },
+      "2": {
+        "count": 5,
+        "ratio": 0.147059
+      },
+      "3": {
+        "count": 13,
+        "ratio": 0.382353
+      },
+      "4": {
+        "count": 7,
+        "ratio": 0.205882
+      },
+      "5": {
+        "count": 1,
+        "ratio": 0.029412
+      }
+    },
+    "Suture/needle handling": {
+      "1": {
+        "count": 5,
+        "ratio": 0.147059
+      },
+      "2": {
+        "count": 16,
+        "ratio": 0.470588
+      },
+      "3": {
+        "count": 6,
+        "ratio": 0.176471
+      },
+      "4": {
+        "count": 6,
+        "ratio": 0.176471
+      },
+      "5": {
+        "count": 1,
+        "ratio": 0.029412
+      }
+    },
+    "Time and motion": {
+      "1": {
+        "count": 10,
+        "ratio": 0.294118
+      },
+      "2": {
+        "count": 9,
+        "ratio": 0.264706
+      },
+      "3": {
+        "count": 11,
+        "ratio": 0.323529
+      },
+      "4": {
+        "count": 4,
+        "ratio": 0.117647
+      },
+      "5": {
+        "count": 0,
+        "ratio": 0.0
+      }
+    },
+    "Flow of operation": {
+      "1": {
+        "count": 1,
+        "ratio": 0.029412
+      },
+      "2": {
+        "count": 7,
+        "ratio": 0.205882
+      },
+      "3": {
+        "count": 14,
+        "ratio": 0.411765
+      },
+      "4": {
+        "count": 9,
+        "ratio": 0.264706
+      },
+      "5": {
+        "count": 3,
+        "ratio": 0.088235
+      }
+    },
+    "Overall performance": {
+      "1": {
+        "count": 4,
+        "ratio": 0.117647
+      },
+      "2": {
+        "count": 12,
+        "ratio": 0.352941
+      },
+      "3": {
+        "count": 11,
+        "ratio": 0.323529
+      },
+      "4": {
+        "count": 6,
+        "ratio": 0.176471
+      },
+      "5": {
+        "count": 1,
+        "ratio": 0.029412
+      }
+    },
+    "Quality of final product": {
+      "1": {
+        "count": 2,
+        "ratio": 0.058824
+      },
+      "2": {
+        "count": 6,
+        "ratio": 0.176471
+      },
+      "3": {
+        "count": 13,
+        "ratio": 0.382353
+      },
+      "4": {
+        "count": 11,
+        "ratio": 0.323529
+      },
+      "5": {
+        "count": 2,
+        "ratio": 0.058824
+      }
+    }
+  },
+  "test_distribution": {
+    "Respect for tissue": {
+      "1": {
+        "count": 7,
+        "ratio": 0.212121
+      },
+      "2": {
+        "count": 8,
+        "ratio": 0.242424
+      },
+      "3": {
+        "count": 12,
+        "ratio": 0.363636
+      },
+      "4": {
+        "count": 6,
+        "ratio": 0.181818
+      },
+      "5": {
+        "count": 0,
+        "ratio": 0.0
+      }
+    },
+    "Suture/needle handling": {
+      "1": {
+        "count": 5,
+        "ratio": 0.151515
+      },
+      "2": {
+        "count": 15,
+        "ratio": 0.454545
+      },
+      "3": {
+        "count": 8,
+        "ratio": 0.242424
+      },
+      "4": {
+        "count": 5,
+        "ratio": 0.151515
+      },
+      "5": {
+        "count": 0,
+        "ratio": 0.0
+      }
+    },
+    "Time and motion": {
+      "1": {
+        "count": 12,
+        "ratio": 0.363636
+      },
+      "2": {
+        "count": 8,
+        "ratio": 0.242424
+      },
+      "3": {
+        "count": 10,
+        "ratio": 0.30303
+      },
+      "4": {
+        "count": 3,
+        "ratio": 0.090909
+      },
+      "5": {
+        "count": 0,
+        "ratio": 0.0
+      }
+    },
+    "Flow of operation": {
+      "1": {
+        "count": 2,
+        "ratio": 0.060606
+      },
+      "2": {
+        "count": 7,
+        "ratio": 0.212121
+      },
+      "3": {
+        "count": 12,
+        "ratio": 0.363636
+      },
+      "4": {
+        "count": 10,
+        "ratio": 0.30303
+      },
+      "5": {
+        "count": 2,
+        "ratio": 0.060606
+      }
+    },
+    "Overall performance": {
+      "1": {
+        "count": 6,
+        "ratio": 0.181818
+      },
+      "2": {
+        "count": 11,
+        "ratio": 0.333333
+      },
+      "3": {
+        "count": 10,
+        "ratio": 0.30303
+      },
+      "4": {
+        "count": 6,
+        "ratio": 0.181818
+      },
+      "5": {
+        "count": 0,
+        "ratio": 0.0
+      }
+    },
+    "Quality of final product": {
+      "1": {
+        "count": 2,
+        "ratio": 0.060606
+      },
+      "2": {
+        "count": 7,
+        "ratio": 0.212121
+      },
+      "3": {
+        "count": 12,
+        "ratio": 0.363636
+      },
+      "4": {
+        "count": 11,
+        "ratio": 0.333333
+      },
+      "5": {
+        "count": 1,
+        "ratio": 0.030303
+      }
+    }
+  }
+}

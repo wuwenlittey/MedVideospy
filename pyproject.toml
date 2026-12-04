@@ -13,12 +13,17 @@ dependencies = [
   "litellm",
   "openai",
   "numpy",
+  "nano-vectordb==0.0.4.3",
   "pillow",
   "tqdm",
   "pyyaml",
   "yt-dlp",
   "openai-whisper",
 ]
+
+[project.optional-dependencies]
+priors = ["scipy>=1.9"]
+dev = ["pytest"]
 
 [project.scripts]
 "videoseek-cli" = "videoseek.cli:main"

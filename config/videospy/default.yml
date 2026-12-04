@@ -1,60 +1,153 @@
-# 先定义一个公共 model 作为锚点
-_default_model: &default_model
-  # model_name: "openai/qwen3.6-flash"
-  # api_base: "https://llm-32hlsxjn1h3zqnqm.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
-  # api_key: YOUR_API_KEY
-  # ====== AI Cloud Qwen3.8-27B ======
-  # api_base: "https://member.aicloud.szu.edu.cn:11443/inf-app/a21161560921862144655310/v1"
-  # model_name: "openai/Qwen3.8-27B"
-  # # ====== AI Cloud Qwen3.5-4B ======
-  # api_base: "https://member.aicloud.szu.edu.cn:11443/inf-app/a21068095973355520664329/v1"
-  # model_name: "openai/Qwen3.5-4B"
-  # ====== 本地部署api的配置方法 ======
-  api_base: "http://127.0.0.1:23333/v1"
-  model_name: "openai/Qwen3.5-4B"
-  api_key: "dummy"
-  api_version: "OPENAI_API_VERSION"
+# Inference fields resolve environment variable names; see .env.example.
+_default_model:
+  api_base: OPENAI_API_BASE
+  model_name: VIDEOSPY_MODEL
+  api_key: OPENAI_API_KEY
+  api_version: OPENAI_API_VERSION
   enable_thinking: false
   seed: 42
   temperature: 0.0
   max_retries: 3
   max_completion_tokens: 4096
-
 agent:
+  pr_refinement:
+    enabled: false
+    sample_positions:
+    - 0.1
+    - 0.35
+    - 0.65
+    - 0.9
+    min_comparison_frames: 2
   max_steps: 16
+  pr_single_pass:
+    enabled: false
+    calibration_path: null
+    min_support_videos: 3
+    max_distance: 0.15
+    min_margin: 0.075
+    context_seconds: 30.0
+    context_frames_each: 2
+    core_frames: 12
+  ir_instrument:
+    enabled: false
+    calibration_path: null
+    min_support_videos: 4
+    min_top_ratio: 0.75
+    min_margin: 0.4
+  sd_hierarchical:
+    enabled: false
+    mode: hybrid
+    calibration_path: null
+    video_map_path: null
+    bandwidth: 0.04
+    context_seconds: 30.0
+    context_frames_each: 4
+    core_frames: 12
+  compact_observations: true
+  max_duplicate_rounds: 2
   include_subtitles_in_question: true
+  observation_strategy: null
+  observation_strategy_options:
+    overview_interval_merge_seconds: 0.0
+    overview_point_width_seconds: 0.0
+    overlap_padding_seconds: 0.0
+    overlap_min_seconds: 0.0
+    max_overlap_regions: 4
+    restrict_visual_observations: true
   model:
-    <<: *default_model
+    api_base: OPENAI_API_BASE
+    model_name: VIDEOSPY_MODEL
+    api_key: OPENAI_API_KEY
+    api_version: OPENAI_API_VERSION
+    enable_thinking: false
+    seed: 42
+    temperature: 0.0
+    max_retries: 3
     max_completion_tokens: 1024
-
 tools:
-  # 控制模型可见和实际可执行的视觉工具。空数组表示禁用全部视觉工具
-  enabled: ["overview", "clip_skim", "frame_inspect"]
-  # 设为 full 时在轨迹中保留工具模型调用的完整输入。
+  enabled:
+  - overview
+  - clip_skim
+  - frame_inspect
   model_call_input_mode: compact
   overview:
-    once_per_task: true  # 调用后从该题可用工具中移除。
+    once_per_task: true
     num_frames: 64
     use_subtitles: true
     subtitle_context_seconds: 5
     model:
-      <<: *default_model         # 合并，再覆盖个别字段
+      api_base: OPENAI_API_BASE
+      model_name: VIDEOSPY_MODEL
+      api_key: OPENAI_API_KEY
+      api_version: OPENAI_API_VERSION
+      enable_thinking: false
+      seed: 42
+      temperature: 0.0
+      max_retries: 3
       max_completion_tokens: 4096
+      repetition_penalty: 1.1
+  semantic_overview:
+    top_k: 16
+    num_frames: 64
+    use_subtitles: true
+    subtitle_context_seconds: 5
+    model:
+      api_base: OPENAI_API_BASE
+      model_name: VIDEOSPY_MODEL
+      api_key: OPENAI_API_KEY
+      api_version: OPENAI_API_VERSION
+      enable_thinking: false
+      seed: 42
+      temperature: 0.0
+      max_retries: 3
+      max_completion_tokens: 4096
+      repetition_penalty: 1.1
   clip_skim:
     num_frames: 16
     max_duration: null
     use_subtitles: true
     subtitle_context_seconds: 5
     model:
-      <<: *default_model
+      api_base: OPENAI_API_BASE
+      model_name: VIDEOSPY_MODEL
+      api_key: OPENAI_API_KEY
+      api_version: OPENAI_API_VERSION
+      enable_thinking: false
+      seed: 42
+      temperature: 0.0
+      max_retries: 3
       max_completion_tokens: 2048
+      repetition_penalty: 1.1
   frame_inspect:
     max_frames: 4
     use_subtitles: true
     subtitle_context_seconds: 5
     model:
-      <<: *default_model
+      api_base: OPENAI_API_BASE
+      model_name: VIDEOSPY_MODEL
+      api_key: OPENAI_API_KEY
+      api_version: OPENAI_API_VERSION
+      enable_thinking: false
+      seed: 42
+      temperature: 0.0
+      max_retries: 3
       max_completion_tokens: 2048
+      repetition_penalty: 1.1
+  semantic_search:
+    clip_seconds: 10
+    sample_fps: 1
+    top_k: 16
+    max_regions: 4
+    group_results: true
+    cache_dir: ./output/videospy/index
+    benchmark: custom
+    model_local_path: null
+    model:
+      model_name: wemm-embedding-2b
+      api_base: OPENAI_API_BASE
+      api_key: OPENAI_API_KEY
+      timeout: 300
+      max_retries: 3
   memory_search:
     enabled: false
     database_path: null
@@ -63,31 +156,26 @@ tools:
     similarity_threshold: 0.5
     allow_hash_embedding: false
     embedding_model:
-      model_name: "openai/text-embedding-v4"
-      api_base: "https://llm-32hlsxjn1h3zqnqm.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
-      api_key: YOUR_API_KEY
+      model_name: openai/text-embedding-v4
+      api_base: OPENAI_API_BASE
+      api_key: OPENAI_API_KEY
       dimensions: 1024
-
-# 人工设定的初始任务技巧。进化后由 SQLite 中选定版本完整覆盖。
 TASK_SKILLS: {}
-
 evolving:
   enabled: false
   memory_dedup_threshold: 0.95
   reflector:
     model:
-      max_completion_tokens: 4096  # 保留反思预算，其余模型参数继承 Agent。
+      max_completion_tokens: 4096
     sampling:
-      max_samples: 0  # Skill selection only; Classification and Memory use all mode-selected sources.
-      max_samples_per_task: 32  # Balance score levels within each task type.
+      max_samples: 0
+      max_samples_per_task: 32
       group_size: 4
       seed: 42
   inference:
     skill: true
     memory: true
     hyperparameter: true
-
-# 固定的 Agent 运行骨架。
 SYSTEM_PROMPT: |
   # Role
   You are an efficient video-understanding agent. Answer multiple-choice or open-ended questions using the provided subtitles, partial visual observations, and the temporal or causal structure of the video. Do not invent video content.

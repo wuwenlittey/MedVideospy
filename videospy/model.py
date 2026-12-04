@@ -1,5 +1,7 @@
 import copy
 import json
+import logging
+import math
 import random
 import time
 from contextlib import contextmanager
@@ -9,6 +11,10 @@ from typing import Any
 from litellm import completion
 
 from .metrics import record_llm_response, _usage_value
+
+
+# Agent verbosity controls useful step output, not SDK request chatter.
+logging.getLogger("LiteLLM").setLevel(logging.WARNING)
 
 
 _active_model_calls: ContextVar[list[dict] | None] = ContextVar(
@@ -98,6 +104,14 @@ class ModelClient:
                 "messages": recorded_messages,
             }
         request_extra_body = dict(extra_body or {})
+        penalty = request_extra_body.get("repetition_penalty", self.config.get("repetition_penalty"))
+        if "repetition_penalty" in request_extra_body or "repetition_penalty" in self.config:
+            if (isinstance(penalty, bool) or not isinstance(penalty, (int, float))
+                    or not math.isfinite(penalty) or penalty <= 0):
+                raise ValueError("repetition_penalty must be a finite positive number.")
+            request_extra_body["repetition_penalty"] = penalty
+            if model_input is not None:
+                model_input["repetition_penalty"] = penalty
         enable_thinking = self.config.get("enable_thinking")
         if enable_thinking is not None:
             request_extra_body.setdefault("enable_thinking", enable_thinking)

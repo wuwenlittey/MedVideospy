@@ -6,7 +6,9 @@ def attach_evolution_usage(record, trajectory, config):
     diagnostics = (trajectory or {}).get('diagnostics') or {}
     requested = (config.get('_evolution') or {}).get('components', {}).get('memory')
     if requested is None:
-        requested = config.get('tools', {}).get('memory_search', {}).get('enabled', False)
+        tools = config.get('tools', {})
+        requested = (tools.get('memory_search', {}).get('enabled', False)
+                     if isinstance(tools, dict) else False)
     usage = {'memory_requested': bool(requested), 'skill': None, 'memory': None,
              'finish_reason': (trajectory or {}).get('finish_reason'),
              'visual_calls': diagnostics.get('visual_calls')}

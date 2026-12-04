@@ -10,7 +10,7 @@ from PIL import Image
 
 from videospy.model import ModelClient
 from videospy.utils import parse_video_timestamp
-from .inspection import inspection_prompt, sampling_summary
+from .inspection import inspection_prompt, sampling_summary, strip_answer_lines
 
 
 DEFAULTS = {
@@ -78,11 +78,16 @@ def _detail_frames(frames, short_side):
     return result
 
 
-def _frame_records(indices, raw, submitted, fps):
+def _frame_records(indices, raw, submitted, reader):
+    timestamp_for_index = getattr(reader, "timestamp_for_index", None)
     return [
         {
             "frame_index": int(index),
-            "timestamp": float(index / fps),
+            "timestamp": float(
+                timestamp_for_index(int(index))
+                if callable(timestamp_for_index)
+                else int(index) / reader.get_avg_fps()
+            ),
             "source_size": [int(source.shape[1]), int(source.shape[0])],
             "submitted_size": [int(image.shape[1]), int(image.shape[0])],
             "source_sha256": hashlib.sha256(source.tobytes()).hexdigest(),
@@ -102,7 +107,12 @@ def refine_clip(*, config, parameters):
         return ""
     # Import lazily: the original tool remains byte-for-byte unchanged and can
     # still be snapshotted independently by the existing RSI workflow.
-    from .clip_skim import _frame_content, _resize_frames
+    from .clip_skim import (
+        _frame_content,
+        _resize_frames,
+        _sample_frame_indices,
+        _timestamp_for_index,
+    )
     from videospy.utils import sampled_subtitles_text
 
     reader = parameters["vr"]
@@ -110,12 +120,14 @@ def refine_clip(*, config, parameters):
     duration = getattr(reader, "duration", len(reader) / fps)
     start_time = parse_video_timestamp(parameters["start_time"])
     end_time = min(parse_video_timestamp(parameters["end_time"]), duration)
-    # Match clip_skim._sample_frames exactly, including integer rounding.
-    first = min(max(int(start_time * fps), 0), len(reader) - 1)
-    last = min(max(int(end_time * fps), first), len(reader) - 1)
-    frame_indices = np.linspace(first, last, min(last - first + 1, config["num_frames"])).astype(int)
+    # Match clip_skim._sample_frames exactly for continuous and sparse readers.
+    frame_indices = _sample_frame_indices(
+        reader, start_time, end_time, config["num_frames"]
+    )
     # Preserve the coarse call's float32 timestamp representation for subtitles.
-    base_times = np.asarray([i / fps for i in frame_indices], dtype=np.float32)
+    base_times = np.asarray(
+        [_timestamp_for_index(reader, i) for i in frame_indices], dtype=np.float32
+    )
     subtitles_text = sampled_subtitles_text(
         parameters["subtitles"], base_times,
         enabled=config.get("use_subtitles", True),
@@ -145,12 +157,12 @@ def refine_clip(*, config, parameters):
             selected = [int(frame_indices[i]) for i in positions]
             raw = reader.get_batch(selected).asnumpy()
             submitted = _detail_frames(raw, settings["high_resolution_short_side"])
-            records = _frame_records(selected, raw, submitted, fps)
+            records = _frame_records(selected, raw, submitted, reader)
             # The legacy coarse path always resizes the short side to 256.
             for record in records:
                 record["higher_resolution_than_coarse"] = min(record["submitted_size"]) > 256
             audit["groups"].append({"kind": "high_resolution", "frames": records})
-            times = [i / fps for i in selected]
+            times = [_timestamp_for_index(reader, i) for i in selected]
             content.append({"type": "text", "text": "Previously sampled frames, re-inspected for detail:"})
             content.extend(_frame_content(submitted, times))
             all_timestamps.extend(times)
@@ -160,9 +172,9 @@ def refine_clip(*, config, parameters):
             if selected:
                 raw = reader.get_batch(selected).asnumpy()
                 submitted = _resize_frames(raw)
-                records = _frame_records(selected, raw, submitted, fps)
+                records = _frame_records(selected, raw, submitted, reader)
                 audit["groups"].append({"kind": "temporal_fill", "frames": records})
-                times = [i / fps for i in selected]
+                times = [_timestamp_for_index(reader, i) for i in selected]
                 content.append({"type": "text", "text": "New frames from the gaps between the original samples:"})
                 content.extend(_frame_content(submitted, times))
                 all_timestamps.extend(times)
@@ -185,7 +197,7 @@ def refine_clip(*, config, parameters):
                 "the remaining evidence gap when these observations are insufficient."
             )})
             response = ModelClient(config["model"]).chat(messages=[{"role": "user", "content": content}])
-            observation = response["content"]
+            observation = strip_answer_lines(response["content"])
             audit["status"] = "completed"
     except Exception as error:
         # An optional failed follow-up must not discard the successful coarse observation.

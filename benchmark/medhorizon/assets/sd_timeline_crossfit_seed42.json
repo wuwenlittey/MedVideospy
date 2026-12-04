@@ -1,0 +1,2020 @@
+{
+  "version": 1,
+  "protocol": {
+    "name": "grouped_5_fold_cross_fit",
+    "seed": 42,
+    "folds": 5,
+    "group": "video_id",
+    "training_source": "MedHorizon released test split; development-only"
+  },
+  "samples": 112,
+  "videos": 80,
+  "video_folds": {
+    "multibypass_BBP13": 0,
+    "multibypass_BBP24": 0,
+    "multibypass_BBP34": 0,
+    "multibypass_BBP41": 0,
+    "multibypass_BBP50": 0,
+    "multibypass_BBP52": 0,
+    "multibypass_SBP01": 0,
+    "multibypass_SBP05": 0,
+    "multibypass_SBP08": 0,
+    "multibypass_SBP15": 0,
+    "multibypass_SBP22": 0,
+    "multibypass_SBP23": 0,
+    "multibypass_SBP33": 0,
+    "multibypass_SBP43": 0,
+    "multibypass_SBP47": 0,
+    "multibypass_SBP49": 0,
+    "multibypass_SBP57": 0,
+    "multibypass_BBP40": 1,
+    "multibypass_BBP44": 1,
+    "multibypass_BBP58": 1,
+    "multibypass_BBP60": 1,
+    "multibypass_BBP64": 1,
+    "multibypass_SBP04": 1,
+    "multibypass_SBP09": 1,
+    "multibypass_SBP10": 1,
+    "multibypass_SBP20": 1,
+    "multibypass_SBP25": 1,
+    "multibypass_SBP31": 1,
+    "multibypass_SBP36": 1,
+    "multibypass_SBP52": 1,
+    "multibypass_SBP55": 1,
+    "multibypass_SBP65": 1,
+    "multibypass_SBP70": 1,
+    "multibypass_BBP04": 2,
+    "multibypass_BBP06": 2,
+    "multibypass_BBP21": 2,
+    "multibypass_BBP30": 2,
+    "multibypass_BBP33": 2,
+    "multibypass_BBP45": 2,
+    "multibypass_BBP49": 2,
+    "multibypass_BBP55": 2,
+    "multibypass_BBP59": 2,
+    "multibypass_BBP62": 2,
+    "multibypass_SBP02": 2,
+    "multibypass_SBP19": 2,
+    "multibypass_SBP21": 2,
+    "multibypass_SBP41": 2,
+    "multibypass_SBP45": 2,
+    "multibypass_SBP54": 2,
+    "multibypass_SBP59": 2,
+    "multibypass_BBP01": 3,
+    "multibypass_BBP08": 3,
+    "multibypass_BBP09": 3,
+    "multibypass_BBP11": 3,
+    "multibypass_BBP27": 3,
+    "multibypass_BBP43": 3,
+    "multibypass_BBP61": 3,
+    "multibypass_BBP63": 3,
+    "multibypass_BBP65": 3,
+    "multibypass_BBP66": 3,
+    "multibypass_SBP17": 3,
+    "multibypass_SBP32": 3,
+    "multibypass_SBP37": 3,
+    "multibypass_SBP48": 3,
+    "multibypass_SBP61": 3,
+    "multibypass_SBP62": 3,
+    "multibypass_BBP05": 4,
+    "multibypass_BBP10": 4,
+    "multibypass_BBP14": 4,
+    "multibypass_BBP16": 4,
+    "multibypass_BBP17": 4,
+    "multibypass_BBP22": 4,
+    "multibypass_BBP32": 4,
+    "multibypass_BBP39": 4,
+    "multibypass_BBP70": 4,
+    "multibypass_SBP24": 4,
+    "multibypass_SBP28": 4,
+    "multibypass_SBP58": 4,
+    "multibypass_SBP60": 4,
+    "multibypass_SBP64": 4
+  },
+  "folds": {
+    "0": {
+      "training_video_ids": [
+        "multibypass_BBP01",
+        "multibypass_BBP04",
+        "multibypass_BBP05",
+        "multibypass_BBP06",
+        "multibypass_BBP08",
+        "multibypass_BBP09",
+        "multibypass_BBP10",
+        "multibypass_BBP11",
+        "multibypass_BBP14",
+        "multibypass_BBP16",
+        "multibypass_BBP17",
+        "multibypass_BBP21",
+        "multibypass_BBP22",
+        "multibypass_BBP27",
+        "multibypass_BBP30",
+        "multibypass_BBP32",
+        "multibypass_BBP33",
+        "multibypass_BBP39",
+        "multibypass_BBP40",
+        "multibypass_BBP43",
+        "multibypass_BBP44",
+        "multibypass_BBP45",
+        "multibypass_BBP49",
+        "multibypass_BBP55",
+        "multibypass_BBP58",
+        "multibypass_BBP59",
+        "multibypass_BBP60",
+        "multibypass_BBP61",
+        "multibypass_BBP62",
+        "multibypass_BBP63",
+        "multibypass_BBP64",
+        "multibypass_BBP65",
+        "multibypass_BBP66",
+        "multibypass_BBP70",
+        "multibypass_SBP02",
+        "multibypass_SBP04",
+        "multibypass_SBP09",
+        "multibypass_SBP10",
+        "multibypass_SBP17",
+        "multibypass_SBP19",
+        "multibypass_SBP20",
+        "multibypass_SBP21",
+        "multibypass_SBP24",
+        "multibypass_SBP25",
+        "multibypass_SBP28",
+        "multibypass_SBP31",
+        "multibypass_SBP32",
+        "multibypass_SBP36",
+        "multibypass_SBP37",
+        "multibypass_SBP41",
+        "multibypass_SBP45",
+        "multibypass_SBP48",
+        "multibypass_SBP52",
+        "multibypass_SBP54",
+        "multibypass_SBP55",
+        "multibypass_SBP58",
+        "multibypass_SBP59",
+        "multibypass_SBP60",
+        "multibypass_SBP61",
+        "multibypass_SBP62",
+        "multibypass_SBP64",
+        "multibypass_SBP65",
+        "multibypass_SBP70"
+      ],
+      "evaluation_video_ids": [
+        "multibypass_BBP13",
+        "multibypass_BBP24",
+        "multibypass_BBP34",
+        "multibypass_BBP41",
+        "multibypass_BBP50",
+        "multibypass_BBP52",
+        "multibypass_SBP01",
+        "multibypass_SBP05",
+        "multibypass_SBP08",
+        "multibypass_SBP15",
+        "multibypass_SBP22",
+        "multibypass_SBP23",
+        "multibypass_SBP33",
+        "multibypass_SBP43",
+        "multibypass_SBP47",
+        "multibypass_SBP49",
+        "multibypass_SBP57"
+      ],
+      "training_questions": 89,
+      "evaluation_questions": 23,
+      "steps": {
+        "Additional Pouch Work": {
+          "positions": [
+            0.05120259701933009,
+            0.20451507500371305
+          ],
+          "median_position": 0.12785883601152156,
+          "support_videos": 2
+        },
+        "Anastomosis Leak Test": {
+          "positions": [
+            0.05047681683656692,
+            0.33869716944552153
+          ],
+          "median_position": 0.19458699314104422,
+          "support_videos": 2
+        },
+        "Angle of His Dissection": {
+          "positions": [
+            0.10480997624703088
+          ],
+          "median_position": 0.10480997624703088,
+          "support_videos": 1
+        },
+        "Cleaning and Hemostasis": {
+          "positions": [
+            0.3413288558407292
+          ],
+          "median_position": 0.3413288558407292,
+          "support_videos": 1
+        },
+        "Drain Placement": {
+          "positions": [
+            0.9532097649186256
+          ],
+          "median_position": 0.9532097649186256,
+          "support_videos": 1
+        },
+        "Fascia Closure": {
+          "positions": [
+            0.9962507810872735
+          ],
+          "median_position": 0.9962507810872735,
+          "support_videos": 1
+        },
+        "Gastric Pouch Enterotomy": {
+          "positions": [
+            0.2900670322973796,
+            0.3149410222804718,
+            0.34679186228482,
+            0.37952079566003616
+          ],
+          "median_position": 0.33086644228264595,
+          "support_videos": 4
+        },
+        "Gastrojejunal Anastomosis Stapling": {
+          "positions": [
+            0.17120133947258268
+          ],
+          "median_position": 0.17120133947258268,
+          "support_videos": 1
+        },
+        "Gastrojejunal Stoma Inspection": {
+          "positions": [
+            0.1789363920750782,
+            0.23332491157150076
+          ],
+          "median_position": 0.2061306518232895,
+          "support_videos": 2
+        },
+        "Gastrojejunal Stoma Suturing": {
+          "positions": [
+            0.3612992398064962
+          ],
+          "median_position": 0.3612992398064962,
+          "support_videos": 1
+        },
+        "Hiatal Dissection": {
+          "positions": [
+            0.03378145467080317,
+            0.03557888597258676,
+            0.03977117951511849,
+            0.09338677354709418,
+            0.7878208629164392
+          ],
+          "median_position": 0.03977117951511849,
+          "support_videos": 5
+        },
+        "Instrument Removal": {
+          "positions": [
+            0.15778159931212382,
+            0.36741600193376844,
+            0.5968144909431605
+          ],
+          "median_position": 0.36741600193376844,
+          "support_videos": 3
+        },
+        "Jejunal Mesentery Division": {
+          "positions": [
+            0.500898410504492,
+            0.6118787378840999,
+            0.867565774928145,
+            0.9379334257975035
+          ],
+          "median_position": 0.7397222564061224,
+          "support_videos": 4
+        },
+        "Jejunal Stapling": {
+          "positions": [
+            0.8799469378730931,
+            0.9686988171064604,
+            0.9703759024147374
+          ],
+          "median_position": 0.9686988171064604,
+          "support_videos": 3
+        },
+        "Jejunojejunal Anastomosis Stapling": {
+          "positions": [
+            0.38748696558915535,
+            0.6403749428440787,
+            0.6497644155261386,
+            0.6764307692307693,
+            0.7408553230209282
+          ],
+          "median_position": 0.6497644155261386,
+          "support_videos": 5
+        },
+        "Jejunojejunal Enterotomy": {
+          "positions": [
+            0.5790739627179795,
+            0.6116238463457221,
+            0.6553464892152363,
+            0.6750667061962644
+          ],
+          "median_position": 0.6334851677804791,
+          "support_videos": 4
+        },
+        "Jejunojejunal Mesenteric Defect Suturing": {
+          "positions": [
+            0.8043343653250774,
+            0.8144,
+            0.8898441698011822
+          ],
+          "median_position": 0.8144,
+          "support_videos": 3
+        },
+        "Jejunojejunal Stoma Inspection": {
+          "positions": [
+            0.6736414740787008,
+            0.6841846153846154,
+            0.708492975734355,
+            0.7089112343966713
+          ],
+          "median_position": 0.6963387955594852,
+          "support_videos": 4
+        },
+        "Jejunojejunal Stoma Suturing": {
+          "positions": [
+            0.5283611383709519,
+            0.6506493506493507,
+            0.6907244785949506,
+            0.7104477611940299
+          ],
+          "median_position": 0.6706869146221506,
+          "support_videos": 4
+        },
+        "Liver Retraction": {
+          "positions": [
+            0.016725053678381736
+          ],
+          "median_position": 0.016725053678381736,
+          "support_videos": 1
+        },
+        "Mesenteric Defect Identification": {
+          "positions": [
+            0.8454031274259731
+          ],
+          "median_position": 0.8454031274259731,
+          "support_videos": 1
+        },
+        "Mesenteric Defect Suturing": {
+          "positions": [
+            0.9938472674629026
+          ],
+          "median_position": 0.9938472674629026,
+          "support_videos": 1
+        },
+        "Methylene Blue Test": {
+          "positions": [
+            0.27374169040835705,
+            0.8908204367182532
+          ],
+          "median_position": 0.5822810635633051,
+          "support_videos": 2
+        },
+        "Omentum Cauterization": {
+          "positions": [
+            0.1973495130129331,
+            0.368943151468905
+          ],
+          "median_position": 0.28314633224091906,
+          "support_videos": 2
+        },
+        "Omentum Division Completion": {
+          "positions": [
+            0.05263861055444222,
+            0.23070957735556416,
+            0.30993543011872526
+          ],
+          "median_position": 0.23070957735556416,
+          "support_videos": 3
+        },
+        "Omentum Retraction": {
+          "positions": [
+            0.2758057329570771
+          ],
+          "median_position": 0.2758057329570771,
+          "support_videos": 1
+        },
+        "Omentum Stapling": {
+          "positions": [
+            0.17843971631205674,
+            0.26941946034341785,
+            0.27103390539974886,
+            0.3008039303260384,
+            0.30798752698488846
+          ],
+          "median_position": 0.27103390539974886,
+          "support_videos": 5
+        },
+        "Petersen Space Identification": {
+          "positions": [
+            0.5665034679722563,
+            0.5766884773206166
+          ],
+          "median_position": 0.5715959726464364,
+          "support_videos": 2
+        },
+        "Petersen Space Suturing": {
+          "positions": [
+            0.8485466598674146
+          ],
+          "median_position": 0.8485466598674146,
+          "support_videos": 1
+        },
+        "Pouch Completion Stapling": {
+          "positions": [
+            0.03400138217000691,
+            0.0413926499032882,
+            0.20883421861895443,
+            0.21443370165745856,
+            0.26089534538986064,
+            0.2631578947368421
+          ],
+          "median_position": 0.2116339601382065,
+          "support_videos": 6
+        },
+        "Pouch Horizontal Stapling": {
+          "positions": [
+            0.125129265770424,
+            0.20095693779904306
+          ],
+          "median_position": 0.16304310178473352,
+          "support_videos": 2
+        },
+        "Pouch Marking": {
+          "positions": [
+            0.100689343428636
+          ],
+          "median_position": 0.100689343428636,
+          "support_videos": 1
+        },
+        "Pouch Vertical Stapling": {
+          "positions": [
+            0.11777753132971054,
+            0.15309446254071662,
+            0.15786694825765576,
+            0.16196918451709882,
+            0.1657929226736566,
+            0.21270491803278688,
+            0.2605535364830864,
+            0.43533961808073485
+          ],
+          "median_position": 0.16388105359537772,
+          "support_videos": 8
+        },
+        "Trocar Placement": {
+          "positions": [
+            0.0305940151853506
+          ],
+          "median_position": 0.0305940151853506,
+          "support_videos": 1
+        },
+        "Trocar Removal": {
+          "positions": [
+            0.9530576401085742
+          ],
+          "median_position": 0.9530576401085742,
+          "support_videos": 1
+        }
+      }
+    },
+    "1": {
+      "training_video_ids": [
+        "multibypass_BBP01",
+        "multibypass_BBP04",
+        "multibypass_BBP05",
+        "multibypass_BBP06",
+        "multibypass_BBP08",
+        "multibypass_BBP09",
+        "multibypass_BBP10",
+        "multibypass_BBP11",
+        "multibypass_BBP13",
+        "multibypass_BBP14",
+        "multibypass_BBP16",
+        "multibypass_BBP17",
+        "multibypass_BBP21",
+        "multibypass_BBP22",
+        "multibypass_BBP24",
+        "multibypass_BBP27",
+        "multibypass_BBP30",
+        "multibypass_BBP32",
+        "multibypass_BBP33",
+        "multibypass_BBP34",
+        "multibypass_BBP39",
+        "multibypass_BBP41",
+        "multibypass_BBP43",
+        "multibypass_BBP45",
+        "multibypass_BBP49",
+        "multibypass_BBP50",
+        "multibypass_BBP52",
+        "multibypass_BBP55",
+        "multibypass_BBP59",
+        "multibypass_BBP61",
+        "multibypass_BBP62",
+        "multibypass_BBP63",
+        "multibypass_BBP65",
+        "multibypass_BBP66",
+        "multibypass_BBP70",
+        "multibypass_SBP01",
+        "multibypass_SBP02",
+        "multibypass_SBP05",
+        "multibypass_SBP08",
+        "multibypass_SBP15",
+        "multibypass_SBP17",
+        "multibypass_SBP19",
+        "multibypass_SBP21",
+        "multibypass_SBP22",
+        "multibypass_SBP23",
+        "multibypass_SBP24",
+        "multibypass_SBP28",
+        "multibypass_SBP32",
+        "multibypass_SBP33",
+        "multibypass_SBP37",
+        "multibypass_SBP41",
+        "multibypass_SBP43",
+        "multibypass_SBP45",
+        "multibypass_SBP47",
+        "multibypass_SBP48",
+        "multibypass_SBP49",
+        "multibypass_SBP54",
+        "multibypass_SBP57",
+        "multibypass_SBP58",
+        "multibypass_SBP59",
+        "multibypass_SBP60",
+        "multibypass_SBP61",
+        "multibypass_SBP62",
+        "multibypass_SBP64"
+      ],
+      "evaluation_video_ids": [
+        "multibypass_BBP40",
+        "multibypass_BBP44",
+        "multibypass_BBP58",
+        "multibypass_BBP60",
+        "multibypass_BBP64",
+        "multibypass_SBP04",
+        "multibypass_SBP09",
+        "multibypass_SBP10",
+        "multibypass_SBP20",
+        "multibypass_SBP25",
+        "multibypass_SBP31",
+        "multibypass_SBP36",
+        "multibypass_SBP52",
+        "multibypass_SBP55",
+        "multibypass_SBP65",
+        "multibypass_SBP70"
+      ],
+      "training_questions": 89,
+      "evaluation_questions": 23,
+      "steps": {
+        "Additional Pouch Work": {
+          "positions": [
+            0.05120259701933009,
+            0.19785992217898832,
+            0.20451507500371305
+          ],
+          "median_position": 0.19785992217898832,
+          "support_videos": 3
+        },
+        "Anastomosis Leak Test": {
+          "positions": [
+            0.05047681683656692,
+            0.33869716944552153,
+            0.553008053055424
+          ],
+          "median_position": 0.33869716944552153,
+          "support_videos": 3
+        },
+        "Angle of His Dissection": {
+          "positions": [
+            0.10480997624703088,
+            0.10997004706889174
+          ],
+          "median_position": 0.1073900116579613,
+          "support_videos": 2
+        },
+        "Cleaning and Hemostasis": {
+          "positions": [
+            0.3413288558407292
+          ],
+          "median_position": 0.3413288558407292,
+          "support_videos": 1
+        },
+        "Drain Placement": {
+          "positions": [
+            0.4488075162611419,
+            0.9532097649186256
+          ],
+          "median_position": 0.7010086405898838,
+          "support_videos": 2
+        },
+        "Fascia Closure": {
+          "positions": [
+            0.9962507810872735
+          ],
+          "median_position": 0.9962507810872735,
+          "support_videos": 1
+        },
+        "Gastric Pouch Enterotomy": {
+          "positions": [
+            0.2900670322973796,
+            0.34679186228482,
+            0.37952079566003616
+          ],
+          "median_position": 0.34679186228482,
+          "support_videos": 3
+        },
+        "Gastrojejunal Anastomosis Stapling": {
+          "positions": [
+            0.17120133947258268,
+            0.41495642395276916
+          ],
+          "median_position": 0.29307888171267593,
+          "support_videos": 2
+        },
+        "Gastrojejunal Stoma Inspection": {
+          "positions": [
+            0.1789363920750782,
+            0.23332491157150076
+          ],
+          "median_position": 0.2061306518232895,
+          "support_videos": 2
+        },
+        "Gastrojejunal Stoma Suturing": {
+          "positions": [
+            0.3612992398064962,
+            0.49065543564095815
+          ],
+          "median_position": 0.42597733772372715,
+          "support_videos": 2
+        },
+        "Hiatal Dissection": {
+          "positions": [
+            0.027983539094650206,
+            0.03378145467080317,
+            0.03557888597258676,
+            0.03977117951511849,
+            0.7878208629164392
+          ],
+          "median_position": 0.03557888597258676,
+          "support_videos": 5
+        },
+        "Instrument Removal": {
+          "positions": [
+            0.15778159931212382,
+            0.36741600193376844,
+            0.5968144909431605
+          ],
+          "median_position": 0.36741600193376844,
+          "support_videos": 3
+        },
+        "Jejunal Mesentery Division": {
+          "positions": [
+            0.6118787378840999,
+            0.867565774928145,
+            0.8701513067400275,
+            0.9379334257975035
+          ],
+          "median_position": 0.8688585408340863,
+          "support_videos": 4
+        },
+        "Jejunal Stapling": {
+          "positions": [
+            0.8799469378730931,
+            0.9686988171064604
+          ],
+          "median_position": 0.9243228774897767,
+          "support_videos": 2
+        },
+        "Jejunojejunal Anastomosis Stapling": {
+          "positions": [
+            0.38748696558915535,
+            0.5926090828138914,
+            0.6195488721804512,
+            0.6497644155261386,
+            0.6764307692307693,
+            0.7408553230209282
+          ],
+          "median_position": 0.6346566438532949,
+          "support_videos": 6
+        },
+        "Jejunojejunal Enterotomy": {
+          "positions": [
+            0.602577873254565,
+            0.6116238463457221,
+            0.6553464892152363,
+            0.6750667061962644
+          ],
+          "median_position": 0.6334851677804791,
+          "support_videos": 4
+        },
+        "Jejunojejunal Mesenteric Defect Suturing": {
+          "positions": [
+            0.3535044044427422,
+            0.8144,
+            0.8898441698011822
+          ],
+          "median_position": 0.8144,
+          "support_videos": 3
+        },
+        "Jejunojejunal Stoma Inspection": {
+          "positions": [
+            0.5788966514092989,
+            0.6736414740787008,
+            0.6841846153846154,
+            0.7089112343966713
+          ],
+          "median_position": 0.678913044731658,
+          "support_videos": 4
+        },
+        "Jejunojejunal Stoma Suturing": {
+          "positions": [
+            0.5283611383709519,
+            0.6907244785949506,
+            0.7104477611940299
+          ],
+          "median_position": 0.6907244785949506,
+          "support_videos": 3
+        },
+        "Jejunum Identification": {
+          "positions": [
+            0.24369747899159663
+          ],
+          "median_position": 0.24369747899159663,
+          "support_videos": 1
+        },
+        "Mesenteric Defect Suturing": {
+          "positions": [
+            0.7039448487169667,
+            0.9938472674629026
+          ],
+          "median_position": 0.8488960580899347,
+          "support_videos": 2
+        },
+        "Methylene Blue Test": {
+          "positions": [
+            0.8908204367182532
+          ],
+          "median_position": 0.8908204367182532,
+          "support_videos": 1
+        },
+        "Omentum Cauterization": {
+          "positions": [
+            0.368943151468905
+          ],
+          "median_position": 0.368943151468905,
+          "support_videos": 1
+        },
+        "Omentum Division Completion": {
+          "positions": [
+            0.22777725073522437,
+            0.23070957735556416,
+            0.30993543011872526
+          ],
+          "median_position": 0.23070957735556416,
+          "support_videos": 3
+        },
+        "Omentum Retraction": {
+          "positions": [
+            0.2758057329570771
+          ],
+          "median_position": 0.2758057329570771,
+          "support_videos": 1
+        },
+        "Omentum Stapling": {
+          "positions": [
+            0.17843971631205674,
+            0.27103390539974886,
+            0.3008039303260384,
+            0.30798752698488846,
+            0.3159831756046267
+          ],
+          "median_position": 0.3008039303260384,
+          "support_videos": 5
+        },
+        "Petersen Space Identification": {
+          "positions": [
+            0.5665034679722563
+          ],
+          "median_position": 0.5665034679722563,
+          "support_videos": 1
+        },
+        "Petersen Space Suturing": {
+          "positions": [
+            0.8485466598674146
+          ],
+          "median_position": 0.8485466598674146,
+          "support_videos": 1
+        },
+        "Pouch Completion Stapling": {
+          "positions": [
+            0.03400138217000691,
+            0.0413926499032882,
+            0.16422232601588044,
+            0.20883421861895443,
+            0.26089534538986064,
+            0.2741850683491062
+          ],
+          "median_position": 0.18652827231741742,
+          "support_videos": 6
+        },
+        "Pouch Horizontal Stapling": {
+          "positions": [
+            0.125129265770424
+          ],
+          "median_position": 0.125129265770424,
+          "support_videos": 1
+        },
+        "Pouch Marking": {
+          "positions": [
+            0.11373035566583954
+          ],
+          "median_position": 0.11373035566583954,
+          "support_videos": 1
+        },
+        "Pouch Vertical Stapling": {
+          "positions": [
+            0.1356745831227893,
+            0.15309446254071662,
+            0.153360768175583,
+            0.15786694825765576,
+            0.16196918451709882,
+            0.21270491803278688,
+            0.23072702331961592,
+            0.2605535364830864,
+            0.43533961808073485
+          ],
+          "median_position": 0.16196918451709882,
+          "support_videos": 8
+        },
+        "Trocar Placement": {
+          "positions": [
+            0.0305940151853506
+          ],
+          "median_position": 0.0305940151853506,
+          "support_videos": 1
+        }
+      }
+    },
+    "2": {
+      "training_video_ids": [
+        "multibypass_BBP01",
+        "multibypass_BBP05",
+        "multibypass_BBP08",
+        "multibypass_BBP09",
+        "multibypass_BBP10",
+        "multibypass_BBP11",
+        "multibypass_BBP13",
+        "multibypass_BBP14",
+        "multibypass_BBP16",
+        "multibypass_BBP17",
+        "multibypass_BBP22",
+        "multibypass_BBP24",
+        "multibypass_BBP27",
+        "multibypass_BBP32",
+        "multibypass_BBP34",
+        "multibypass_BBP39",
+        "multibypass_BBP40",
+        "multibypass_BBP41",
+        "multibypass_BBP43",
+        "multibypass_BBP44",
+        "multibypass_BBP50",
+        "multibypass_BBP52",
+        "multibypass_BBP58",
+        "multibypass_BBP60",
+        "multibypass_BBP61",
+        "multibypass_BBP63",
+        "multibypass_BBP64",
+        "multibypass_BBP65",
+        "multibypass_BBP66",
+        "multibypass_BBP70",
+        "multibypass_SBP01",
+        "multibypass_SBP04",
+        "multibypass_SBP05",
+        "multibypass_SBP08",
+        "multibypass_SBP09",
+        "multibypass_SBP10",
+        "multibypass_SBP15",
+        "multibypass_SBP17",
+        "multibypass_SBP20",
+        "multibypass_SBP22",
+        "multibypass_SBP23",
+        "multibypass_SBP24",
+        "multibypass_SBP25",
+        "multibypass_SBP28",
+        "multibypass_SBP31",
+        "multibypass_SBP32",
+        "multibypass_SBP33",
+        "multibypass_SBP36",
+        "multibypass_SBP37",
+        "multibypass_SBP43",
+        "multibypass_SBP47",
+        "multibypass_SBP48",
+        "multibypass_SBP49",
+        "multibypass_SBP52",
+        "multibypass_SBP55",
+        "multibypass_SBP57",
+        "multibypass_SBP58",
+        "multibypass_SBP60",
+        "multibypass_SBP61",
+        "multibypass_SBP62",
+        "multibypass_SBP64",
+        "multibypass_SBP65",
+        "multibypass_SBP70"
+      ],
+      "evaluation_video_ids": [
+        "multibypass_BBP04",
+        "multibypass_BBP06",
+        "multibypass_BBP21",
+        "multibypass_BBP30",
+        "multibypass_BBP33",
+        "multibypass_BBP45",
+        "multibypass_BBP49",
+        "multibypass_BBP55",
+        "multibypass_BBP59",
+        "multibypass_BBP62",
+        "multibypass_SBP02",
+        "multibypass_SBP19",
+        "multibypass_SBP21",
+        "multibypass_SBP41",
+        "multibypass_SBP45",
+        "multibypass_SBP54",
+        "multibypass_SBP59"
+      ],
+      "training_questions": 89,
+      "evaluation_questions": 23,
+      "steps": {
+        "Additional Pouch Work": {
+          "positions": [
+            0.19785992217898832,
+            0.20451507500371305
+          ],
+          "median_position": 0.20118749859135068,
+          "support_videos": 2
+        },
+        "Anastomosis Leak Test": {
+          "positions": [
+            0.05047681683656692,
+            0.553008053055424
+          ],
+          "median_position": 0.30174243494599545,
+          "support_videos": 2
+        },
+        "Angle of His Dissection": {
+          "positions": [
+            0.10480997624703088,
+            0.10997004706889174
+          ],
+          "median_position": 0.1073900116579613,
+          "support_videos": 2
+        },
+        "Cleaning and Hemostasis": {
+          "positions": [
+            0.3413288558407292
+          ],
+          "median_position": 0.3413288558407292,
+          "support_videos": 1
+        },
+        "Drain Placement": {
+          "positions": [
+            0.4488075162611419
+          ],
+          "median_position": 0.4488075162611419,
+          "support_videos": 1
+        },
+        "Fascia Closure": {
+          "positions": [
+            0.9962507810872735
+          ],
+          "median_position": 0.9962507810872735,
+          "support_videos": 1
+        },
+        "Gastric Pouch Enterotomy": {
+          "positions": [
+            0.2900670322973796,
+            0.3149410222804718,
+            0.34679186228482
+          ],
+          "median_position": 0.3149410222804718,
+          "support_videos": 3
+        },
+        "Gastrojejunal Anastomosis Stapling": {
+          "positions": [
+            0.41495642395276916
+          ],
+          "median_position": 0.41495642395276916,
+          "support_videos": 1
+        },
+        "Gastrojejunal Stoma Inspection": {
+          "positions": [
+            0.1789363920750782,
+            0.23332491157150076
+          ],
+          "median_position": 0.2061306518232895,
+          "support_videos": 2
+        },
+        "Gastrojejunal Stoma Suturing": {
+          "positions": [
+            0.49065543564095815
+          ],
+          "median_position": 0.49065543564095815,
+          "support_videos": 1
+        },
+        "Hiatal Dissection": {
+          "positions": [
+            0.027983539094650206,
+            0.03378145467080317,
+            0.03977117951511849,
+            0.09338677354709418,
+            0.7878208629164392
+          ],
+          "median_position": 0.03977117951511849,
+          "support_videos": 5
+        },
+        "Instrument Removal": {
+          "positions": [
+            0.15778159931212382,
+            0.5968144909431605
+          ],
+          "median_position": 0.3772980451276422,
+          "support_videos": 2
+        },
+        "Jejunal Mesentery Division": {
+          "positions": [
+            0.500898410504492,
+            0.867565774928145,
+            0.8701513067400275,
+            0.9379334257975035
+          ],
+          "median_position": 0.8688585408340863,
+          "support_videos": 4
+        },
+        "Jejunal Stapling": {
+          "positions": [
+            0.8799469378730931,
+            0.9703759024147374
+          ],
+          "median_position": 0.9251614201439152,
+          "support_videos": 2
+        },
+        "Jejunojejunal Anastomosis Stapling": {
+          "positions": [
+            0.38748696558915535,
+            0.5926090828138914,
+            0.6195488721804512,
+            0.6403749428440787,
+            0.6497644155261386,
+            0.6764307692307693
+          ],
+          "median_position": 0.6299619075122649,
+          "support_videos": 6
+        },
+        "Jejunojejunal Enterotomy": {
+          "positions": [
+            0.5790739627179795,
+            0.602577873254565,
+            0.6116238463457221,
+            0.6750667061962644
+          ],
+          "median_position": 0.6071008598001435,
+          "support_videos": 4
+        },
+        "Jejunojejunal Mesenteric Defect Suturing": {
+          "positions": [
+            0.3535044044427422,
+            0.8043343653250774,
+            0.8144
+          ],
+          "median_position": 0.8043343653250774,
+          "support_videos": 3
+        },
+        "Jejunojejunal Stoma Inspection": {
+          "positions": [
+            0.5788966514092989,
+            0.6736414740787008,
+            0.6841846153846154,
+            0.708492975734355
+          ],
+          "median_position": 0.678913044731658,
+          "support_videos": 4
+        },
+        "Jejunojejunal Stoma Suturing": {
+          "positions": [
+            0.5283611383709519,
+            0.6506493506493507,
+            0.7104477611940299
+          ],
+          "median_position": 0.6506493506493507,
+          "support_videos": 3
+        },
+        "Jejunum Identification": {
+          "positions": [
+            0.24369747899159663
+          ],
+          "median_position": 0.24369747899159663,
+          "support_videos": 1
+        },
+        "Liver Retraction": {
+          "positions": [
+            0.016725053678381736
+          ],
+          "median_position": 0.016725053678381736,
+          "support_videos": 1
+        },
+        "Mesenteric Defect Identification": {
+          "positions": [
+            0.8454031274259731
+          ],
+          "median_position": 0.8454031274259731,
+          "support_videos": 1
+        },
+        "Mesenteric Defect Suturing": {
+          "positions": [
+            0.7039448487169667,
+            0.9938472674629026
+          ],
+          "median_position": 0.8488960580899347,
+          "support_videos": 2
+        },
+        "Methylene Blue Test": {
+          "positions": [
+            0.27374169040835705,
+            0.8908204367182532
+          ],
+          "median_position": 0.5822810635633051,
+          "support_videos": 2
+        },
+        "Omentum Cauterization": {
+          "positions": [
+            0.1973495130129331
+          ],
+          "median_position": 0.1973495130129331,
+          "support_videos": 1
+        },
+        "Omentum Division Completion": {
+          "positions": [
+            0.05263861055444222,
+            0.22777725073522437,
+            0.30993543011872526
+          ],
+          "median_position": 0.22777725073522437,
+          "support_videos": 3
+        },
+        "Omentum Retraction": {
+          "positions": [
+            0.2758057329570771
+          ],
+          "median_position": 0.2758057329570771,
+          "support_videos": 1
+        },
+        "Omentum Stapling": {
+          "positions": [
+            0.26941946034341785,
+            0.3008039303260384,
+            0.30798752698488846,
+            0.3159831756046267
+          ],
+          "median_position": 0.30439572865546344,
+          "support_videos": 4
+        },
+        "Petersen Space Identification": {
+          "positions": [
+            0.5766884773206166
+          ],
+          "median_position": 0.5766884773206166,
+          "support_videos": 1
+        },
+        "Petersen Space Suturing": {
+          "positions": [
+            0.8485466598674146
+          ],
+          "median_position": 0.8485466598674146,
+          "support_videos": 1
+        },
+        "Pouch Completion Stapling": {
+          "positions": [
+            0.0413926499032882,
+            0.16422232601588044,
+            0.20883421861895443,
+            0.21443370165745856,
+            0.26089534538986064,
+            0.2631578947368421,
+            0.2741850683491062
+          ],
+          "median_position": 0.21443370165745856,
+          "support_videos": 7
+        },
+        "Pouch Horizontal Stapling": {
+          "positions": [
+            0.125129265770424,
+            0.20095693779904306
+          ],
+          "median_position": 0.16304310178473352,
+          "support_videos": 2
+        },
+        "Pouch Marking": {
+          "positions": [
+            0.100689343428636,
+            0.11373035566583954
+          ],
+          "median_position": 0.10720984954723778,
+          "support_videos": 2
+        },
+        "Pouch Vertical Stapling": {
+          "positions": [
+            0.11777753132971054,
+            0.1356745831227893,
+            0.15309446254071662,
+            0.153360768175583,
+            0.15786694825765576,
+            0.16196918451709882,
+            0.1657929226736566,
+            0.23072702331961592,
+            0.2605535364830864
+          ],
+          "median_position": 0.15786694825765576,
+          "support_videos": 8
+        },
+        "Trocar Placement": {
+          "positions": [
+            0.0305940151853506
+          ],
+          "median_position": 0.0305940151853506,
+          "support_videos": 1
+        },
+        "Trocar Removal": {
+          "positions": [
+            0.9530576401085742
+          ],
+          "median_position": 0.9530576401085742,
+          "support_videos": 1
+        }
+      }
+    },
+    "3": {
+      "training_video_ids": [
+        "multibypass_BBP04",
+        "multibypass_BBP05",
+        "multibypass_BBP06",
+        "multibypass_BBP10",
+        "multibypass_BBP13",
+        "multibypass_BBP14",
+        "multibypass_BBP16",
+        "multibypass_BBP17",
+        "multibypass_BBP21",
+        "multibypass_BBP22",
+        "multibypass_BBP24",
+        "multibypass_BBP30",
+        "multibypass_BBP32",
+        "multibypass_BBP33",
+        "multibypass_BBP34",
+        "multibypass_BBP39",
+        "multibypass_BBP40",
+        "multibypass_BBP41",
+        "multibypass_BBP44",
+        "multibypass_BBP45",
+        "multibypass_BBP49",
+        "multibypass_BBP50",
+        "multibypass_BBP52",
+        "multibypass_BBP55",
+        "multibypass_BBP58",
+        "multibypass_BBP59",
+        "multibypass_BBP60",
+        "multibypass_BBP62",
+        "multibypass_BBP64",
+        "multibypass_BBP70",
+        "multibypass_SBP01",
+        "multibypass_SBP02",
+        "multibypass_SBP04",
+        "multibypass_SBP05",
+        "multibypass_SBP08",
+        "multibypass_SBP09",
+        "multibypass_SBP10",
+        "multibypass_SBP15",
+        "multibypass_SBP19",
+        "multibypass_SBP20",
+        "multibypass_SBP21",
+        "multibypass_SBP22",
+        "multibypass_SBP23",
+        "multibypass_SBP24",
+        "multibypass_SBP25",
+        "multibypass_SBP28",
+        "multibypass_SBP31",
+        "multibypass_SBP33",
+        "multibypass_SBP36",
+        "multibypass_SBP41",
+        "multibypass_SBP43",
+        "multibypass_SBP45",
+        "multibypass_SBP47",
+        "multibypass_SBP49",
+        "multibypass_SBP52",
+        "multibypass_SBP54",
+        "multibypass_SBP55",
+        "multibypass_SBP57",
+        "multibypass_SBP58",
+        "multibypass_SBP59",
+        "multibypass_SBP60",
+        "multibypass_SBP64",
+        "multibypass_SBP65",
+        "multibypass_SBP70"
+      ],
+      "evaluation_video_ids": [
+        "multibypass_BBP01",
+        "multibypass_BBP08",
+        "multibypass_BBP09",
+        "multibypass_BBP11",
+        "multibypass_BBP27",
+        "multibypass_BBP43",
+        "multibypass_BBP61",
+        "multibypass_BBP63",
+        "multibypass_BBP65",
+        "multibypass_BBP66",
+        "multibypass_SBP17",
+        "multibypass_SBP32",
+        "multibypass_SBP37",
+        "multibypass_SBP48",
+        "multibypass_SBP61",
+        "multibypass_SBP62"
+      ],
+      "training_questions": 90,
+      "evaluation_questions": 22,
+      "steps": {
+        "Additional Pouch Work": {
+          "positions": [
+            0.05120259701933009,
+            0.19785992217898832,
+            0.20451507500371305
+          ],
+          "median_position": 0.19785992217898832,
+          "support_videos": 3
+        },
+        "Anastomosis Leak Test": {
+          "positions": [
+            0.05047681683656692,
+            0.33869716944552153,
+            0.553008053055424
+          ],
+          "median_position": 0.33869716944552153,
+          "support_videos": 3
+        },
+        "Angle of His Dissection": {
+          "positions": [
+            0.10480997624703088,
+            0.10997004706889174
+          ],
+          "median_position": 0.1073900116579613,
+          "support_videos": 2
+        },
+        "Cleaning and Hemostasis": {
+          "positions": [
+            0.3413288558407292
+          ],
+          "median_position": 0.3413288558407292,
+          "support_videos": 1
+        },
+        "Drain Placement": {
+          "positions": [
+            0.4488075162611419,
+            0.9532097649186256
+          ],
+          "median_position": 0.7010086405898838,
+          "support_videos": 2
+        },
+        "Gastric Pouch Enterotomy": {
+          "positions": [
+            0.3149410222804718,
+            0.34679186228482,
+            0.37952079566003616
+          ],
+          "median_position": 0.34679186228482,
+          "support_videos": 3
+        },
+        "Gastrojejunal Anastomosis Stapling": {
+          "positions": [
+            0.17120133947258268,
+            0.41495642395276916
+          ],
+          "median_position": 0.29307888171267593,
+          "support_videos": 2
+        },
+        "Gastrojejunal Stoma Inspection": {
+          "positions": [
+            0.1789363920750782
+          ],
+          "median_position": 0.1789363920750782,
+          "support_videos": 1
+        },
+        "Gastrojejunal Stoma Suturing": {
+          "positions": [
+            0.3612992398064962,
+            0.49065543564095815
+          ],
+          "median_position": 0.42597733772372715,
+          "support_videos": 2
+        },
+        "Hiatal Dissection": {
+          "positions": [
+            0.027983539094650206,
+            0.03378145467080317,
+            0.03557888597258676,
+            0.09338677354709418,
+            0.7878208629164392
+          ],
+          "median_position": 0.03557888597258676,
+          "support_videos": 5
+        },
+        "Instrument Removal": {
+          "positions": [
+            0.36741600193376844,
+            0.5968144909431605
+          ],
+          "median_position": 0.4821152464384645,
+          "support_videos": 2
+        },
+        "Jejunal Mesentery Division": {
+          "positions": [
+            0.500898410504492,
+            0.6118787378840999,
+            0.8701513067400275,
+            0.9379334257975035
+          ],
+          "median_position": 0.7410150223120637,
+          "support_videos": 4
+        },
+        "Jejunal Stapling": {
+          "positions": [
+            0.9686988171064604,
+            0.9703759024147374
+          ],
+          "median_position": 0.969537359760599,
+          "support_videos": 2
+        },
+        "Jejunojejunal Anastomosis Stapling": {
+          "positions": [
+            0.38748696558915535,
+            0.5926090828138914,
+            0.6195488721804512,
+            0.6403749428440787,
+            0.7408553230209282
+          ],
+          "median_position": 0.6195488721804512,
+          "support_videos": 5
+        },
+        "Jejunojejunal Enterotomy": {
+          "positions": [
+            0.5790739627179795,
+            0.602577873254565,
+            0.6553464892152363,
+            0.6750667061962644
+          ],
+          "median_position": 0.6289621812349007,
+          "support_videos": 4
+        },
+        "Jejunojejunal Mesenteric Defect Suturing": {
+          "positions": [
+            0.3535044044427422,
+            0.8043343653250774,
+            0.8898441698011822
+          ],
+          "median_position": 0.8043343653250774,
+          "support_videos": 3
+        },
+        "Jejunojejunal Stoma Inspection": {
+          "positions": [
+            0.5788966514092989,
+            0.6736414740787008,
+            0.708492975734355,
+            0.7089112343966713
+          ],
+          "median_position": 0.6910672249065279,
+          "support_videos": 4
+        },
+        "Jejunojejunal Stoma Suturing": {
+          "positions": [
+            0.5283611383709519,
+            0.6506493506493507,
+            0.6907244785949506
+          ],
+          "median_position": 0.6506493506493507,
+          "support_videos": 3
+        },
+        "Jejunum Identification": {
+          "positions": [
+            0.24369747899159663
+          ],
+          "median_position": 0.24369747899159663,
+          "support_videos": 1
+        },
+        "Liver Retraction": {
+          "positions": [
+            0.016725053678381736
+          ],
+          "median_position": 0.016725053678381736,
+          "support_videos": 1
+        },
+        "Mesenteric Defect Identification": {
+          "positions": [
+            0.8454031274259731
+          ],
+          "median_position": 0.8454031274259731,
+          "support_videos": 1
+        },
+        "Mesenteric Defect Suturing": {
+          "positions": [
+            0.7039448487169667,
+            0.9938472674629026
+          ],
+          "median_position": 0.8488960580899347,
+          "support_videos": 2
+        },
+        "Methylene Blue Test": {
+          "positions": [
+            0.27374169040835705
+          ],
+          "median_position": 0.27374169040835705,
+          "support_videos": 1
+        },
+        "Omentum Cauterization": {
+          "positions": [
+            0.1973495130129331,
+            0.368943151468905
+          ],
+          "median_position": 0.28314633224091906,
+          "support_videos": 2
+        },
+        "Omentum Division Completion": {
+          "positions": [
+            0.05263861055444222,
+            0.22777725073522437,
+            0.23070957735556416
+          ],
+          "median_position": 0.22777725073522437,
+          "support_videos": 3
+        },
+        "Omentum Retraction": {
+          "positions": [
+            0.2758057329570771
+          ],
+          "median_position": 0.2758057329570771,
+          "support_videos": 1
+        },
+        "Omentum Stapling": {
+          "positions": [
+            0.17843971631205674,
+            0.26941946034341785,
+            0.27103390539974886,
+            0.30798752698488846,
+            0.3159831756046267
+          ],
+          "median_position": 0.27103390539974886,
+          "support_videos": 5
+        },
+        "Petersen Space Identification": {
+          "positions": [
+            0.5665034679722563,
+            0.5766884773206166
+          ],
+          "median_position": 0.5715959726464364,
+          "support_videos": 2
+        },
+        "Pouch Completion Stapling": {
+          "positions": [
+            0.03400138217000691,
+            0.16422232601588044,
+            0.21443370165745856,
+            0.26089534538986064,
+            0.2631578947368421,
+            0.2741850683491062
+          ],
+          "median_position": 0.2376645235236596,
+          "support_videos": 6
+        },
+        "Pouch Horizontal Stapling": {
+          "positions": [
+            0.125129265770424,
+            0.20095693779904306
+          ],
+          "median_position": 0.16304310178473352,
+          "support_videos": 2
+        },
+        "Pouch Marking": {
+          "positions": [
+            0.100689343428636,
+            0.11373035566583954
+          ],
+          "median_position": 0.10720984954723778,
+          "support_videos": 2
+        },
+        "Pouch Vertical Stapling": {
+          "positions": [
+            0.11777753132971054,
+            0.1356745831227893,
+            0.15309446254071662,
+            0.153360768175583,
+            0.16196918451709882,
+            0.1657929226736566,
+            0.21270491803278688,
+            0.23072702331961592,
+            0.43533961808073485
+          ],
+          "median_position": 0.16196918451709882,
+          "support_videos": 8
+        },
+        "Trocar Removal": {
+          "positions": [
+            0.9530576401085742
+          ],
+          "median_position": 0.9530576401085742,
+          "support_videos": 1
+        }
+      }
+    },
+    "4": {
+      "training_video_ids": [
+        "multibypass_BBP01",
+        "multibypass_BBP04",
+        "multibypass_BBP06",
+        "multibypass_BBP08",
+        "multibypass_BBP09",
+        "multibypass_BBP11",
+        "multibypass_BBP13",
+        "multibypass_BBP21",
+        "multibypass_BBP24",
+        "multibypass_BBP27",
+        "multibypass_BBP30",
+        "multibypass_BBP33",
+        "multibypass_BBP34",
+        "multibypass_BBP40",
+        "multibypass_BBP41",
+        "multibypass_BBP43",
+        "multibypass_BBP44",
+        "multibypass_BBP45",
+        "multibypass_BBP49",
+        "multibypass_BBP50",
+        "multibypass_BBP52",
+        "multibypass_BBP55",
+        "multibypass_BBP58",
+        "multibypass_BBP59",
+        "multibypass_BBP60",
+        "multibypass_BBP61",
+        "multibypass_BBP62",
+        "multibypass_BBP63",
+        "multibypass_BBP64",
+        "multibypass_BBP65",
+        "multibypass_BBP66",
+        "multibypass_SBP01",
+        "multibypass_SBP02",
+        "multibypass_SBP04",
+        "multibypass_SBP05",
+        "multibypass_SBP08",
+        "multibypass_SBP09",
+        "multibypass_SBP10",
+        "multibypass_SBP15",
+        "multibypass_SBP17",
+        "multibypass_SBP19",
+        "multibypass_SBP20",
+        "multibypass_SBP21",
+        "multibypass_SBP22",
+        "multibypass_SBP23",
+        "multibypass_SBP25",
+        "multibypass_SBP31",
+        "multibypass_SBP32",
+        "multibypass_SBP33",
+        "multibypass_SBP36",
+        "multibypass_SBP37",
+        "multibypass_SBP41",
+        "multibypass_SBP43",
+        "multibypass_SBP45",
+        "multibypass_SBP47",
+        "multibypass_SBP48",
+        "multibypass_SBP49",
+        "multibypass_SBP52",
+        "multibypass_SBP54",
+        "multibypass_SBP55",
+        "multibypass_SBP57",
+        "multibypass_SBP59",
+        "multibypass_SBP61",
+        "multibypass_SBP62",
+        "multibypass_SBP65",
+        "multibypass_SBP70"
+      ],
+      "evaluation_video_ids": [
+        "multibypass_BBP05",
+        "multibypass_BBP10",
+        "multibypass_BBP14",
+        "multibypass_BBP16",
+        "multibypass_BBP17",
+        "multibypass_BBP22",
+        "multibypass_BBP32",
+        "multibypass_BBP39",
+        "multibypass_BBP70",
+        "multibypass_SBP24",
+        "multibypass_SBP28",
+        "multibypass_SBP58",
+        "multibypass_SBP60",
+        "multibypass_SBP64"
+      ],
+      "training_questions": 91,
+      "evaluation_questions": 21,
+      "steps": {
+        "Additional Pouch Work": {
+          "positions": [
+            0.05120259701933009,
+            0.19785992217898832
+          ],
+          "median_position": 0.1245312595991592,
+          "support_videos": 2
+        },
+        "Anastomosis Leak Test": {
+          "positions": [
+            0.33869716944552153,
+            0.553008053055424
+          ],
+          "median_position": 0.44585261125047276,
+          "support_videos": 2
+        },
+        "Angle of His Dissection": {
+          "positions": [
+            0.10997004706889174
+          ],
+          "median_position": 0.10997004706889174,
+          "support_videos": 1
+        },
+        "Drain Placement": {
+          "positions": [
+            0.4488075162611419,
+            0.9532097649186256
+          ],
+          "median_position": 0.7010086405898838,
+          "support_videos": 2
+        },
+        "Fascia Closure": {
+          "positions": [
+            0.9962507810872735
+          ],
+          "median_position": 0.9962507810872735,
+          "support_videos": 1
+        },
+        "Gastric Pouch Enterotomy": {
+          "positions": [
+            0.2900670322973796,
+            0.3149410222804718,
+            0.37952079566003616
+          ],
+          "median_position": 0.3149410222804718,
+          "support_videos": 3
+        },
+        "Gastrojejunal Anastomosis Stapling": {
+          "positions": [
+            0.17120133947258268,
+            0.41495642395276916
+          ],
+          "median_position": 0.29307888171267593,
+          "support_videos": 2
+        },
+        "Gastrojejunal Stoma Inspection": {
+          "positions": [
+            0.23332491157150076
+          ],
+          "median_position": 0.23332491157150076,
+          "support_videos": 1
+        },
+        "Gastrojejunal Stoma Suturing": {
+          "positions": [
+            0.3612992398064962,
+            0.49065543564095815
+          ],
+          "median_position": 0.42597733772372715,
+          "support_videos": 2
+        },
+        "Hiatal Dissection": {
+          "positions": [
+            0.027983539094650206,
+            0.03557888597258676,
+            0.03977117951511849,
+            0.09338677354709418
+          ],
+          "median_position": 0.03767503274385263,
+          "support_videos": 4
+        },
+        "Instrument Removal": {
+          "positions": [
+            0.15778159931212382,
+            0.36741600193376844
+          ],
+          "median_position": 0.26259880062294616,
+          "support_videos": 2
+        },
+        "Jejunal Mesentery Division": {
+          "positions": [
+            0.500898410504492,
+            0.6118787378840999,
+            0.867565774928145,
+            0.8701513067400275
+          ],
+          "median_position": 0.7397222564061224,
+          "support_videos": 4
+        },
+        "Jejunal Stapling": {
+          "positions": [
+            0.8799469378730931,
+            0.9686988171064604,
+            0.9703759024147374
+          ],
+          "median_position": 0.9686988171064604,
+          "support_videos": 3
+        },
+        "Jejunojejunal Anastomosis Stapling": {
+          "positions": [
+            0.5926090828138914,
+            0.6195488721804512,
+            0.6403749428440787,
+            0.6497644155261386,
+            0.6764307692307693,
+            0.7408553230209282
+          ],
+          "median_position": 0.6450696791851087,
+          "support_videos": 6
+        },
+        "Jejunojejunal Enterotomy": {
+          "positions": [
+            0.5790739627179795,
+            0.602577873254565,
+            0.6116238463457221,
+            0.6553464892152363
+          ],
+          "median_position": 0.6071008598001435,
+          "support_videos": 4
+        },
+        "Jejunojejunal Mesenteric Defect Suturing": {
+          "positions": [
+            0.3535044044427422,
+            0.8043343653250774,
+            0.8144,
+            0.8898441698011822
+          ],
+          "median_position": 0.8093671826625387,
+          "support_videos": 4
+        },
+        "Jejunojejunal Stoma Inspection": {
+          "positions": [
+            0.5788966514092989,
+            0.6841846153846154,
+            0.708492975734355,
+            0.7089112343966713
+          ],
+          "median_position": 0.6963387955594852,
+          "support_videos": 4
+        },
+        "Jejunojejunal Stoma Suturing": {
+          "positions": [
+            0.6506493506493507,
+            0.6907244785949506,
+            0.7104477611940299
+          ],
+          "median_position": 0.6907244785949506,
+          "support_videos": 3
+        },
+        "Jejunum Identification": {
+          "positions": [
+            0.24369747899159663
+          ],
+          "median_position": 0.24369747899159663,
+          "support_videos": 1
+        },
+        "Liver Retraction": {
+          "positions": [
+            0.016725053678381736
+          ],
+          "median_position": 0.016725053678381736,
+          "support_videos": 1
+        },
+        "Mesenteric Defect Identification": {
+          "positions": [
+            0.8454031274259731
+          ],
+          "median_position": 0.8454031274259731,
+          "support_videos": 1
+        },
+        "Mesenteric Defect Suturing": {
+          "positions": [
+            0.7039448487169667
+          ],
+          "median_position": 0.7039448487169667,
+          "support_videos": 1
+        },
+        "Methylene Blue Test": {
+          "positions": [
+            0.27374169040835705,
+            0.8908204367182532
+          ],
+          "median_position": 0.5822810635633051,
+          "support_videos": 2
+        },
+        "Omentum Cauterization": {
+          "positions": [
+            0.1973495130129331,
+            0.368943151468905
+          ],
+          "median_position": 0.28314633224091906,
+          "support_videos": 2
+        },
+        "Omentum Division Completion": {
+          "positions": [
+            0.05263861055444222,
+            0.22777725073522437,
+            0.23070957735556416,
+            0.30993543011872526
+          ],
+          "median_position": 0.22924341404539428,
+          "support_videos": 4
+        },
+        "Omentum Stapling": {
+          "positions": [
+            0.17843971631205674,
+            0.26941946034341785,
+            0.27103390539974886,
+            0.3008039303260384,
+            0.3159831756046267
+          ],
+          "median_position": 0.27103390539974886,
+          "support_videos": 5
+        },
+        "Petersen Space Identification": {
+          "positions": [
+            0.5665034679722563,
+            0.5766884773206166
+          ],
+          "median_position": 0.5715959726464364,
+          "support_videos": 2
+        },
+        "Petersen Space Suturing": {
+          "positions": [
+            0.8485466598674146
+          ],
+          "median_position": 0.8485466598674146,
+          "support_videos": 1
+        },
+        "Pouch Completion Stapling": {
+          "positions": [
+            0.03400138217000691,
+            0.0413926499032882,
+            0.16422232601588044,
+            0.20883421861895443,
+            0.21443370165745856,
+            0.2631578947368421,
+            0.2741850683491062
+          ],
+          "median_position": 0.20883421861895443,
+          "support_videos": 7
+        },
+        "Pouch Horizontal Stapling": {
+          "positions": [
+            0.20095693779904306
+          ],
+          "median_position": 0.20095693779904306,
+          "support_videos": 1
+        },
+        "Pouch Marking": {
+          "positions": [
+            0.100689343428636,
+            0.11373035566583954
+          ],
+          "median_position": 0.10720984954723778,
+          "support_videos": 2
+        },
+        "Pouch Vertical Stapling": {
+          "positions": [
+            0.11777753132971054,
+            0.1356745831227893,
+            0.153360768175583,
+            0.15786694825765576,
+            0.1657929226736566,
+            0.21270491803278688,
+            0.23072702331961592,
+            0.2605535364830864,
+            0.43533961808073485
+          ],
+          "median_position": 0.1657929226736566,
+          "support_videos": 8
+        },
+        "Trocar Placement": {
+          "positions": [
+            0.0305940151853506
+          ],
+          "median_position": 0.0305940151853506,
+          "support_videos": 1
+        },
+        "Trocar Removal": {
+          "positions": [
+            0.9530576401085742
+          ],
+          "median_position": 0.9530576401085742,
+          "support_videos": 1
+        }
+      }
+    }
+  }
+}

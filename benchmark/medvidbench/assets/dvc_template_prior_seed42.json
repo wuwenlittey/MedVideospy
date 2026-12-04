@@ -1,0 +1,5823 @@
+{
+  "version": 1,
+  "protocol": {
+    "name": "dvc_template_prior_seed42",
+    "source_manifest": "experiments/data_splits/main/medvidbench/dvc_template_source_seed42.json",
+    "test_manifest": "experiments/data_splits/main/medvidbench/dvc_template_test_seed42.json",
+    "source_questions": 740,
+    "test_questions": 740,
+    "source_videos": 128,
+    "test_videos": 127,
+    "video_overlap": 0,
+    "reused_existing_source_videos": 46,
+    "policy": "Source-only aggregate event layouts, transitions, and caption slots; held-out answers are never read at inference."
+  },
+  "dvc_templates": {
+    "procedures": {
+      "AVOS::open surgery": {
+        "source": "AVOS",
+        "procedure": "open surgery",
+        "support_videos": 10,
+        "support_questions": 142,
+        "event_count": {
+          "n": 142,
+          "median": 6.0,
+          "q25": 4.0,
+          "q75": 7.0
+        },
+        "event_start": {
+          "n": 805,
+          "median": 0.028887,
+          "q25": 0.010757,
+          "q75": 0.048062
+        },
+        "event_end": {
+          "n": 805,
+          "median": 0.036848,
+          "q25": 0.018313,
+          "q75": 0.054579
+        },
+        "event_duration": {
+          "n": 805,
+          "median": 0.004597,
+          "q25": 0.0028,
+          "q75": 0.008606
+        },
+        "labels": {
+          "cutting": {
+            "support_videos": 7,
+            "start": {
+              "n": 45,
+              "median": 0.01433,
+              "q25": 0.002492,
+              "q75": 0.029811
+            },
+            "end": {
+              "n": 45,
+              "median": 0.020502,
+              "q25": 0.014583,
+              "q75": 0.042424
+            },
+            "duration": {
+              "n": 45,
+              "median": 0.005376,
+              "q25": 0.003115,
+              "q75": 0.012814
+            }
+          },
+          "suturing": {
+            "support_videos": 10,
+            "start": {
+              "n": 373,
+              "median": 0.02932,
+              "q25": 0.011852,
+              "q75": 0.047794
+            },
+            "end": {
+              "n": 373,
+              "median": 0.039067,
+              "q25": 0.019916,
+              "q75": 0.056624
+            },
+            "duration": {
+              "n": 373,
+              "median": 0.005397,
+              "q25": 0.002489,
+              "q75": 0.009557
+            }
+          },
+          "tying": {
+            "support_videos": 10,
+            "start": {
+              "n": 387,
+              "median": 0.029709,
+              "q25": 0.011864,
+              "q75": 0.048918
+            },
+            "end": {
+              "n": 387,
+              "median": 0.03625,
+              "q25": 0.017857,
+              "q75": 0.053595
+            },
+            "duration": {
+              "n": 387,
+              "median": 0.004357,
+              "q25": 0.002825,
+              "q75": 0.006875
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "suturing",
+            "to": "tying",
+            "count": 226
+          },
+          {
+            "from": "tying",
+            "to": "suturing",
+            "count": 217
+          },
+          {
+            "from": "tying",
+            "to": "tying",
+            "count": 95
+          },
+          {
+            "from": "suturing",
+            "to": "suturing",
+            "count": 91
+          },
+          {
+            "from": "cutting",
+            "to": "cutting",
+            "count": 25
+          },
+          {
+            "from": "cutting",
+            "to": "tying",
+            "count": 8
+          },
+          {
+            "from": "tying",
+            "to": "cutting",
+            "count": 4
+          },
+          {
+            "from": "cutting",
+            "to": "suturing",
+            "count": 3
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "CholecT50::laparoscopic cholecystectomy": {
+        "source": "CholecT50",
+        "procedure": "laparoscopic cholecystectomy",
+        "support_videos": 22,
+        "support_questions": 35,
+        "event_count": {
+          "n": 35,
+          "median": 3.0,
+          "q25": 2.0,
+          "q75": 3.0
+        },
+        "event_start": {
+          "n": 100,
+          "median": 0.045382,
+          "q25": 0.0,
+          "q75": 0.085742
+        },
+        "event_end": {
+          "n": 100,
+          "median": 0.099875,
+          "q25": 0.055597,
+          "q75": 0.176196
+        },
+        "event_duration": {
+          "n": 100,
+          "median": 0.038633,
+          "q25": 0.017773,
+          "q75": 0.088576
+        },
+        "labels": {
+          "calot triangle dissection": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.011268,
+              "q25": 0.011268,
+              "q75": 0.011268
+            },
+            "end": {
+              "n": 1,
+              "median": 0.099844,
+              "q25": 0.099844,
+              "q75": 0.099844
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.088576,
+              "q25": 0.088576,
+              "q75": 0.088576
+            }
+          },
+          "carlot triangle dissection": {
+            "support_videos": 3,
+            "start": {
+              "n": 3,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 3,
+              "median": 0.046249,
+              "q25": 0.044154,
+              "q75": 0.046249
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.046249,
+              "q25": 0.044154,
+              "q75": 0.046249
+            }
+          },
+          "cleaning and coagulation": {
+            "support_videos": 5,
+            "start": {
+              "n": 6,
+              "median": 0.036499,
+              "q25": 0.0,
+              "q75": 0.072999
+            },
+            "end": {
+              "n": 6,
+              "median": 0.124046,
+              "q25": 0.099881,
+              "q75": 0.148148
+            },
+            "duration": {
+              "n": 6,
+              "median": 0.047239,
+              "q25": 0.01802,
+              "q75": 0.067596
+            }
+          },
+          "clipping and cutting": {
+            "support_videos": 7,
+            "start": {
+              "n": 7,
+              "median": 0.045398,
+              "q25": 0.0,
+              "q75": 0.046865
+            },
+            "end": {
+              "n": 7,
+              "median": 0.055319,
+              "q25": 0.020669,
+              "q75": 0.055597
+            },
+            "duration": {
+              "n": 7,
+              "median": 0.010199,
+              "q25": 0.006111,
+              "q75": 0.020669
+            }
+          },
+          "gallbladder dissection": {
+            "support_videos": 7,
+            "start": {
+              "n": 9,
+              "median": 0.006631,
+              "q25": 0.0,
+              "q75": 0.025935
+            },
+            "end": {
+              "n": 9,
+              "median": 0.099867,
+              "q25": 0.084658,
+              "q75": 0.139706
+            },
+            "duration": {
+              "n": 9,
+              "median": 0.073988,
+              "q25": 0.041458,
+              "q75": 0.139706
+            }
+          },
+          "gallbladder extraction": {
+            "support_videos": 3,
+            "start": {
+              "n": 3,
+              "median": 0.324916,
+              "q25": 0.07108,
+              "q75": 0.324916
+            },
+            "end": {
+              "n": 3,
+              "median": 0.498316,
+              "q25": 0.199303,
+              "q75": 0.498316
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.173401,
+              "q25": 0.128223,
+              "q75": 0.173401
+            }
+          },
+          "gallbladder packaging": {
+            "support_videos": 6,
+            "start": {
+              "n": 9,
+              "median": 0.141544,
+              "q25": 0.085218,
+              "q75": 0.168837
+            },
+            "end": {
+              "n": 9,
+              "median": 0.199535,
+              "q25": 0.099816,
+              "q75": 0.199778
+            },
+            "duration": {
+              "n": 9,
+              "median": 0.028309,
+              "q25": 0.007288,
+              "q75": 0.058088
+            }
+          },
+          "preparation": {
+            "support_videos": 2,
+            "start": {
+              "n": 2,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 2,
+              "median": 0.010268,
+              "q25": 0.009546,
+              "q75": 0.009546
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.010268,
+              "q25": 0.009546,
+              "q75": 0.009546
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "gallbladder dissection",
+            "to": "gallbladder packaging",
+            "count": 6
+          },
+          {
+            "from": "clipping and cutting",
+            "to": "gallbladder dissection",
+            "count": 5
+          },
+          {
+            "from": "cleaning and coagulation",
+            "to": "gallbladder packaging",
+            "count": 3
+          },
+          {
+            "from": "carlot triangle dissection",
+            "to": "clipping and cutting",
+            "count": 3
+          },
+          {
+            "from": "gallbladder packaging",
+            "to": "gallbladder extraction",
+            "count": 2
+          },
+          {
+            "from": "gallbladder packaging",
+            "to": "cleaning and coagulation",
+            "count": 2
+          },
+          {
+            "from": "gallbladder dissection",
+            "to": "cleaning and coagulation",
+            "count": 1
+          },
+          {
+            "from": "cleaning and coagulation",
+            "to": "gallbladder extraction",
+            "count": 1
+          },
+          {
+            "from": "preparation",
+            "to": "calot triangle dissection",
+            "count": 1
+          },
+          {
+            "from": "preparation",
+            "to": "clipping and cutting",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "CoPESD::endoscopic submucosal dissection": {
+        "source": "CoPESD",
+        "procedure": "endoscopic submucosal dissection",
+        "support_videos": 5,
+        "support_questions": 103,
+        "event_count": {
+          "n": 103,
+          "median": 10.0,
+          "q25": 6.0,
+          "q75": 14.0
+        },
+        "event_start": {
+          "n": 1130,
+          "median": 0.28602,
+          "q25": 0.11215,
+          "q75": 0.489796
+        },
+        "event_end": {
+          "n": 1130,
+          "median": 0.339725,
+          "q25": 0.167442,
+          "q75": 0.518987
+        },
+        "event_duration": {
+          "n": 1130,
+          "median": 0.009091,
+          "q25": 0.0,
+          "q75": 0.050761
+        },
+        "labels": {
+          "dissect flap tissue with knife": {
+            "support_videos": 5,
+            "start": {
+              "n": 800,
+              "median": 0.270718,
+              "q25": 0.104225,
+              "q75": 0.46729
+            },
+            "end": {
+              "n": 800,
+              "median": 0.334751,
+              "q25": 0.167442,
+              "q75": 0.497462
+            },
+            "duration": {
+              "n": 800,
+              "median": 0.014771,
+              "q25": 0.0,
+              "q75": 0.067308
+            }
+          },
+          "lift flap with forceps": {
+            "support_videos": 4,
+            "start": {
+              "n": 14,
+              "median": 4.42029,
+              "q25": 0.935484,
+              "q75": 8.210884
+            },
+            "end": {
+              "n": 14,
+              "median": 1.0,
+              "q25": 0.987097,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 14,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            }
+          },
+          "retract flap edge": {
+            "support_videos": 3,
+            "start": {
+              "n": 89,
+              "median": 0.365385,
+              "q25": 0.215827,
+              "q75": 0.733813
+            },
+            "end": {
+              "n": 89,
+              "median": 0.460317,
+              "q25": 0.255639,
+              "q75": 0.8
+            },
+            "duration": {
+              "n": 89,
+              "median": 0.015873,
+              "q25": 0.0,
+              "q75": 0.071942
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "dissect flap tissue with knife",
+            "to": "dissect flap tissue with knife",
+            "count": 624
+          },
+          {
+            "from": "dissect flap tissue with knife",
+            "to": "retract flap edge",
+            "count": 76
+          },
+          {
+            "from": "retract flap edge",
+            "to": "dissect flap tissue with knife",
+            "count": 74
+          },
+          {
+            "from": "dissect flap tissue with knife",
+            "to": "lift flap with forceps",
+            "count": 11
+          },
+          {
+            "from": "lift flap with forceps",
+            "to": "dissect flap tissue with knife",
+            "count": 11
+          },
+          {
+            "from": "retract flap edge",
+            "to": "retract flap edge",
+            "count": 3
+          },
+          {
+            "from": "retract flap edge",
+            "to": "lift flap with forceps",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "EgoSurgery::open surgery": {
+        "source": "EgoSurgery",
+        "procedure": "open surgery",
+        "support_videos": 9,
+        "support_questions": 177,
+        "event_count": {
+          "n": 177,
+          "median": 4.0,
+          "q25": 3.0,
+          "q75": 5.0
+        },
+        "event_start": {
+          "n": 744,
+          "median": 0.422009,
+          "q25": 0.104167,
+          "q75": 0.72549
+        },
+        "event_end": {
+          "n": 744,
+          "median": 0.653086,
+          "q25": 0.318584,
+          "q75": 0.92381
+        },
+        "event_duration": {
+          "n": 744,
+          "median": 0.118581,
+          "q25": 0.060606,
+          "q75": 0.244898
+        },
+        "labels": {
+          "anesthesia": {
+            "support_videos": 5,
+            "start": {
+              "n": 15,
+              "median": 0.104895,
+              "q25": 0.0,
+              "q75": 0.320755
+            },
+            "end": {
+              "n": 15,
+              "median": 0.461538,
+              "q25": 0.284672,
+              "q75": 0.584906
+            },
+            "duration": {
+              "n": 15,
+              "median": 0.284672,
+              "q25": 0.161905,
+              "q75": 0.313433
+            }
+          },
+          "closure": {
+            "support_videos": 4,
+            "start": {
+              "n": 39,
+              "median": 0.438889,
+              "q25": 0.223776,
+              "q75": 0.579832
+            },
+            "end": {
+              "n": 39,
+              "median": 0.712418,
+              "q25": 0.467626,
+              "q75": 0.862069
+            },
+            "duration": {
+              "n": 39,
+              "median": 0.192593,
+              "q25": 0.144444,
+              "q75": 0.265487
+            }
+          },
+          "design": {
+            "support_videos": 4,
+            "start": {
+              "n": 17,
+              "median": 0.483871,
+              "q25": 0.102564,
+              "q75": 0.603352
+            },
+            "end": {
+              "n": 17,
+              "median": 0.505376,
+              "q25": 0.177419,
+              "q75": 0.77305
+            },
+            "duration": {
+              "n": 17,
+              "median": 0.053571,
+              "q25": 0.025641,
+              "q75": 0.124183
+            }
+          },
+          "dissection": {
+            "support_videos": 8,
+            "start": {
+              "n": 304,
+              "median": 0.356401,
+              "q25": 0.061947,
+              "q75": 0.676647
+            },
+            "end": {
+              "n": 304,
+              "median": 0.700215,
+              "q25": 0.363636,
+              "q75": 0.932099
+            },
+            "duration": {
+              "n": 304,
+              "median": 0.173549,
+              "q25": 0.070968,
+              "q75": 0.329897
+            }
+          },
+          "hemostasis": {
+            "support_videos": 7,
+            "start": {
+              "n": 188,
+              "median": 0.55955,
+              "q25": 0.163399,
+              "q75": 0.828947
+            },
+            "end": {
+              "n": 188,
+              "median": 0.699067,
+              "q25": 0.309091,
+              "q75": 0.969231
+            },
+            "duration": {
+              "n": 188,
+              "median": 0.072596,
+              "q25": 0.030769,
+              "q75": 0.162162
+            }
+          },
+          "incision": {
+            "support_videos": 8,
+            "start": {
+              "n": 178,
+              "median": 0.433686,
+              "q25": 0.1,
+              "q75": 0.686567
+            },
+            "end": {
+              "n": 178,
+              "median": 0.582727,
+              "q25": 0.274809,
+              "q75": 0.851852
+            },
+            "duration": {
+              "n": 178,
+              "median": 0.101773,
+              "q25": 0.070312,
+              "q75": 0.143885
+            }
+          },
+          "irrigation": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.538462,
+              "q25": 0.0,
+              "q75": 0.538462
+            },
+            "end": {
+              "n": 3,
+              "median": 0.788462,
+              "q25": 0.092199,
+              "q75": 0.788462
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.092199,
+              "q25": 0.072626,
+              "q75": 0.092199
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "dissection",
+            "to": "hemostasis",
+            "count": 131
+          },
+          {
+            "from": "incision",
+            "to": "dissection",
+            "count": 117
+          },
+          {
+            "from": "hemostasis",
+            "to": "dissection",
+            "count": 91
+          },
+          {
+            "from": "dissection",
+            "to": "incision",
+            "count": 90
+          },
+          {
+            "from": "incision",
+            "to": "hemostasis",
+            "count": 27
+          },
+          {
+            "from": "closure",
+            "to": "dissection",
+            "count": 27
+          },
+          {
+            "from": "hemostasis",
+            "to": "closure",
+            "count": 22
+          },
+          {
+            "from": "hemostasis",
+            "to": "incision",
+            "count": 20
+          },
+          {
+            "from": "anesthesia",
+            "to": "incision",
+            "count": 12
+          },
+          {
+            "from": "dissection",
+            "to": "closure",
+            "count": 10
+          },
+          {
+            "from": "design",
+            "to": "incision",
+            "count": 8
+          },
+          {
+            "from": "dissection",
+            "to": "design",
+            "count": 7
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::administering oral medications": {
+        "source": "NurViD",
+        "procedure": "administering oral medications",
+        "support_videos": 3,
+        "support_questions": 13,
+        "event_count": {
+          "n": 13,
+          "median": 2.0,
+          "q25": 2.0,
+          "q75": 3.0
+        },
+        "event_start": {
+          "n": 33,
+          "median": 0.421687,
+          "q25": 0.022989,
+          "q75": 0.68595
+        },
+        "event_end": {
+          "n": 33,
+          "median": 0.698795,
+          "q25": 0.389313,
+          "q75": 0.975904
+        },
+        "event_duration": {
+          "n": 33,
+          "median": 0.186131,
+          "q25": 0.132486,
+          "q75": 0.31405
+        },
+        "labels": {
+          "assist patient taking medicine": {
+            "support_videos": 3,
+            "start": {
+              "n": 6,
+              "median": 0.440728,
+              "q25": 0.078431,
+              "q75": 0.45977
+            },
+            "end": {
+              "n": 6,
+              "median": 0.883806,
+              "q25": 0.777979,
+              "q75": 0.987952
+            },
+            "duration": {
+              "n": 6,
+              "median": 0.340604,
+              "q25": 0.062893,
+              "q75": 0.566265
+            }
+          },
+          "check": {
+            "support_videos": 3,
+            "start": {
+              "n": 16,
+              "median": 0.272608,
+              "q25": 0.022989,
+              "q75": 0.68595
+            },
+            "end": {
+              "n": 16,
+              "median": 0.6546,
+              "q25": 0.373494,
+              "q75": 0.975904
+            },
+            "duration": {
+              "n": 16,
+              "median": 0.186439,
+              "q25": 0.137405,
+              "q75": 0.31405
+            }
+          },
+          "handwashing": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.672414,
+              "q25": 0.672414,
+              "q75": 0.672414
+            },
+            "end": {
+              "n": 1,
+              "median": 0.948276,
+              "q25": 0.948276,
+              "q75": 0.948276
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.275862,
+              "q25": 0.275862,
+              "q75": 0.275862
+            }
+          },
+          "organize the bed unit": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.49284,
+              "q25": 0.155172,
+              "q75": 0.155172
+            },
+            "end": {
+              "n": 2,
+              "median": 0.813316,
+              "q25": 0.637931,
+              "q75": 0.637931
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.320475,
+              "q25": 0.158192,
+              "q75": 0.158192
+            }
+          },
+          "position the patient": {
+            "support_videos": 2,
+            "start": {
+              "n": 4,
+              "median": 0.558864,
+              "q25": 0.016529,
+              "q75": 0.660377
+            },
+            "end": {
+              "n": 4,
+              "median": 0.581727,
+              "q25": 0.171488,
+              "q75": 0.685535
+            },
+            "duration": {
+              "n": 4,
+              "median": 0.027846,
+              "q25": 0.020569,
+              "q75": 0.030534
+            }
+          },
+          "prepare medications": {
+            "support_videos": 1,
+            "start": {
+              "n": 4,
+              "median": 0.020884,
+              "q25": 0.0,
+              "q75": 0.022901
+            },
+            "end": {
+              "n": 4,
+              "median": 0.23864,
+              "q25": 0.18239,
+              "q75": 0.255906
+            },
+            "duration": {
+              "n": 4,
+              "median": 0.227189,
+              "q25": 0.163522,
+              "q75": 0.255906
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "prepare medications",
+            "to": "check",
+            "count": 4
+          },
+          {
+            "from": "check",
+            "to": "assist patient taking medicine",
+            "count": 4
+          },
+          {
+            "from": "position the patient",
+            "to": "check",
+            "count": 4
+          },
+          {
+            "from": "check",
+            "to": "position the patient",
+            "count": 3
+          },
+          {
+            "from": "check",
+            "to": "check",
+            "count": 2
+          },
+          {
+            "from": "check",
+            "to": "prepare medications",
+            "count": 1
+          },
+          {
+            "from": "assist patient taking medicine",
+            "to": "organize the bed unit",
+            "count": 1
+          },
+          {
+            "from": "organize the bed unit",
+            "to": "handwashing",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::bed rubbing": {
+        "source": "NurViD",
+        "procedure": "bed rubbing",
+        "support_videos": 6,
+        "support_questions": 23,
+        "event_count": {
+          "n": 23,
+          "median": 2.0,
+          "q25": 1.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 39,
+          "median": 0.117371,
+          "q25": 0.0,
+          "q75": 0.428805
+        },
+        "event_end": {
+          "n": 39,
+          "median": 0.652695,
+          "q25": 0.297297,
+          "q75": 1.0
+        },
+        "event_duration": {
+          "n": 39,
+          "median": 0.383721,
+          "q25": 0.157092,
+          "q75": 0.490385
+        },
+        "labels": {
+          "change upper clothing": {
+            "support_videos": 2,
+            "start": {
+              "n": 7,
+              "median": 0.037313,
+              "q25": 0.0,
+              "q75": 0.306748
+            },
+            "end": {
+              "n": 7,
+              "median": 0.417178,
+              "q25": 0.159292,
+              "q75": 0.726212
+            },
+            "duration": {
+              "n": 7,
+              "median": 0.157092,
+              "q25": 0.134328,
+              "q75": 0.159292
+            }
+          },
+          "cleanse back": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 3,
+              "median": 0.490385,
+              "q25": 0.404494,
+              "q75": 0.490385
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.404494,
+              "q25": 0.244898,
+              "q75": 0.404494
+            }
+          },
+          "cleanse chest and abdomen": {
+            "support_videos": 5,
+            "start": {
+              "n": 7,
+              "median": 0.428805,
+              "q25": 0.118492,
+              "q75": 0.489604
+            },
+            "end": {
+              "n": 7,
+              "median": 1.0,
+              "q25": 0.524237,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 7,
+              "median": 0.276074,
+              "q25": 0.182659,
+              "q75": 0.405745
+            }
+          },
+          "cleanse perineum": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.41573,
+              "q25": 0.0,
+              "q75": 0.41573
+            },
+            "end": {
+              "n": 3,
+              "median": 0.820225,
+              "q25": 0.69863,
+              "q75": 0.820225
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.490385,
+              "q25": 0.404494,
+              "q75": 0.490385
+            }
+          },
+          "handwashing": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.278443,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 2,
+              "median": 0.379332,
+              "q25": 0.105969,
+              "q75": 0.105969
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.100889,
+              "q25": 0.095808,
+              "q75": 0.095808
+            }
+          },
+          "rub lower limbs": {
+            "support_videos": 2,
+            "start": {
+              "n": 6,
+              "median": 0.391415,
+              "q25": 0.210884,
+              "q75": 0.402985
+            },
+            "end": {
+              "n": 6,
+              "median": 0.878283,
+              "q25": 0.646259,
+              "q75": 0.880597
+            },
+            "duration": {
+              "n": 6,
+              "median": 0.456493,
+              "q25": 0.392638,
+              "q75": 0.477612
+            }
+          },
+          "rub upper limbs": {
+            "support_videos": 4,
+            "start": {
+              "n": 8,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.023224
+            },
+            "end": {
+              "n": 8,
+              "median": 0.575094,
+              "q25": 0.248634,
+              "q75": 0.774194
+            },
+            "duration": {
+              "n": 8,
+              "median": 0.340509,
+              "q25": 0.110664,
+              "q75": 0.774194
+            }
+          },
+          "soak feet": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.098117,
+              "q25": 0.098117,
+              "q75": 0.098117
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.098117,
+              "q25": 0.098117,
+              "q75": 0.098117
+            }
+          },
+          "wash face": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 2,
+              "median": 0.326444,
+              "q25": 0.233533,
+              "q75": 0.233533
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.326444,
+              "q25": 0.233533,
+              "q75": 0.233533
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "change upper clothing",
+            "to": "rub lower limbs",
+            "count": 4
+          },
+          {
+            "from": "handwashing",
+            "to": "rub upper limbs",
+            "count": 2
+          },
+          {
+            "from": "rub upper limbs",
+            "to": "cleanse chest and abdomen",
+            "count": 2
+          },
+          {
+            "from": "cleanse back",
+            "to": "cleanse perineum",
+            "count": 2
+          },
+          {
+            "from": "cleanse chest and abdomen",
+            "to": "change upper clothing",
+            "count": 2
+          },
+          {
+            "from": "wash face",
+            "to": "handwashing",
+            "count": 1
+          },
+          {
+            "from": "soak feet",
+            "to": "rub lower limbs",
+            "count": 1
+          },
+          {
+            "from": "rub lower limbs",
+            "to": "cleanse back",
+            "count": 1
+          },
+          {
+            "from": "rub upper limbs",
+            "to": "change upper clothing",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::bed shampoo": {
+        "source": "NurViD",
+        "procedure": "bed shampoo",
+        "support_videos": 3,
+        "support_questions": 15,
+        "event_count": {
+          "n": 15,
+          "median": 3.0,
+          "q25": 2.0,
+          "q75": 4.0
+        },
+        "event_start": {
+          "n": 54,
+          "median": 0.353359,
+          "q25": 0.209375,
+          "q75": 0.587719
+        },
+        "event_end": {
+          "n": 54,
+          "median": 0.548483,
+          "q25": 0.338983,
+          "q75": 0.80086
+        },
+        "event_duration": {
+          "n": 54,
+          "median": 0.157779,
+          "q25": 0.092233,
+          "q75": 0.226562
+        },
+        "labels": {
+          "apply shampoo": {
+            "support_videos": 3,
+            "start": {
+              "n": 23,
+              "median": 0.33875,
+              "q25": 0.1025,
+              "q75": 0.557143
+            },
+            "end": {
+              "n": 23,
+              "median": 0.52625,
+              "q25": 0.284211,
+              "q75": 0.703883
+            },
+            "duration": {
+              "n": 23,
+              "median": 0.164442,
+              "q25": 0.140351,
+              "q75": 0.236842
+            }
+          },
+          "dry hair": {
+            "support_videos": 2,
+            "start": {
+              "n": 5,
+              "median": 0.736842,
+              "q25": 0.46875,
+              "q75": 0.821143
+            },
+            "end": {
+              "n": 5,
+              "median": 1.0,
+              "q25": 0.695312,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 5,
+              "median": 0.226562,
+              "q25": 0.178857,
+              "q75": 0.263158
+            }
+          },
+          "moisten hair": {
+            "support_videos": 2,
+            "start": {
+              "n": 4,
+              "median": 0.191875,
+              "q25": 0.0,
+              "q75": 0.316141
+            },
+            "end": {
+              "n": 4,
+              "median": 0.233167,
+              "q25": 0.04386,
+              "q75": 0.346481
+            },
+            "duration": {
+              "n": 4,
+              "median": 0.046682,
+              "q25": 0.03034,
+              "q75": 0.049505
+            }
+          },
+          "place an underpad": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.100121,
+              "q25": 0.100121,
+              "q75": 0.100121
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.100121,
+              "q25": 0.100121,
+              "q75": 0.100121
+            }
+          },
+          "rinse shampoo": {
+            "support_videos": 3,
+            "start": {
+              "n": 21,
+              "median": 0.467742,
+              "q25": 0.257143,
+              "q75": 0.587719
+            },
+            "end": {
+              "n": 21,
+              "median": 0.614583,
+              "q25": 0.423729,
+              "q75": 0.80086
+            },
+            "duration": {
+              "n": 21,
+              "median": 0.135417,
+              "q25": 0.084375,
+              "q75": 0.2
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "apply shampoo",
+            "to": "rinse shampoo",
+            "count": 17
+          },
+          {
+            "from": "rinse shampoo",
+            "to": "apply shampoo",
+            "count": 13
+          },
+          {
+            "from": "moisten hair",
+            "to": "apply shampoo",
+            "count": 4
+          },
+          {
+            "from": "rinse shampoo",
+            "to": "dry hair",
+            "count": 4
+          },
+          {
+            "from": "place an underpad",
+            "to": "moisten hair",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::blood glucose monitoring": {
+        "source": "NurViD",
+        "procedure": "blood glucose monitoring",
+        "support_videos": 2,
+        "support_questions": 3,
+        "event_count": {
+          "n": 3,
+          "median": 2.0,
+          "q25": 1.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 5,
+          "median": 0.018727,
+          "q25": 0.0,
+          "q75": 0.088639
+        },
+        "event_end": {
+          "n": 5,
+          "median": 1.0,
+          "q25": 0.394737,
+          "q75": 1.0
+        },
+        "event_duration": {
+          "n": 5,
+          "median": 0.578947,
+          "q25": 0.394737,
+          "q75": 0.911361
+        },
+        "labels": {
+          "disinfect skin": {
+            "support_videos": 2,
+            "start": {
+              "n": 2,
+              "median": 0.009363,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 2,
+              "median": 0.241064,
+              "q25": 0.087391,
+              "q75": 0.087391
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.231701,
+              "q25": 0.068664,
+              "q75": 0.068664
+            }
+          },
+          "measure blood glucose level": {
+            "support_videos": 2,
+            "start": {
+              "n": 2,
+              "median": 0.254846,
+              "q25": 0.088639,
+              "q75": 0.088639
+            },
+            "end": {
+              "n": 2,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.745154,
+              "q25": 0.578947,
+              "q75": 0.578947
+            }
+          },
+          "prepare glucometer": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 1,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "disinfect skin",
+            "to": "measure blood glucose level",
+            "count": 2
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::cardiopulmonary resuscitation with manual resuscitation bag": {
+        "source": "NurViD",
+        "procedure": "cardiopulmonary resuscitation with manual resuscitation bag",
+        "support_videos": 4,
+        "support_questions": 7,
+        "event_count": {
+          "n": 7,
+          "median": 2.0,
+          "q25": 2.0,
+          "q75": 3.0
+        },
+        "event_start": {
+          "n": 17,
+          "median": 0.234637,
+          "q25": 0.005587,
+          "q75": 0.559524
+        },
+        "event_end": {
+          "n": 17,
+          "median": 0.559524,
+          "q25": 0.223464,
+          "q75": 0.866667
+        },
+        "event_duration": {
+          "n": 17,
+          "median": 0.147727,
+          "q25": 0.09322,
+          "q75": 0.345249
+        },
+        "labels": {
+          "administer oxygen": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.607137,
+              "q25": 0.559524,
+              "q75": 0.559524
+            },
+            "end": {
+              "n": 2,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.392863,
+              "q25": 0.345249,
+              "q75": 0.345249
+            }
+          },
+          "assist with ventilation using a simple respirator": {
+            "support_videos": 3,
+            "start": {
+              "n": 5,
+              "median": 0.215428,
+              "q25": 0.156425,
+              "q75": 0.35
+            },
+            "end": {
+              "n": 5,
+              "median": 0.654751,
+              "q25": 0.559524,
+              "q75": 0.866667
+            },
+            "duration": {
+              "n": 5,
+              "median": 0.439323,
+              "q25": 0.15201,
+              "q75": 0.516667
+            }
+          },
+          "defibrillate": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.743933,
+              "q25": 0.635593,
+              "q75": 0.635593
+            },
+            "end": {
+              "n": 2,
+              "median": 0.872881,
+              "q25": 0.745763,
+              "q75": 0.745763
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.128948,
+              "q25": 0.110169,
+              "q75": 0.110169
+            }
+          },
+          "identify cardiac arrest": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.438442,
+              "q25": 0.438442,
+              "q75": 0.438442
+            },
+            "end": {
+              "n": 1,
+              "median": 0.51005,
+              "q25": 0.51005,
+              "q75": 0.51005
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.071608,
+              "q25": 0.071608,
+              "q75": 0.071608
+            }
+          },
+          "open airway": {
+            "support_videos": 3,
+            "start": {
+              "n": 4,
+              "median": 0.11946,
+              "q25": 0.0,
+              "q75": 0.233333
+            },
+            "end": {
+              "n": 4,
+              "median": 0.263225,
+              "q25": 0.139665,
+              "q75": 0.316667
+            },
+            "duration": {
+              "n": 4,
+              "median": 0.171931,
+              "q25": 0.083333,
+              "q75": 0.209784
+            }
+          },
+          "perform chest compressions": {
+            "support_videos": 2,
+            "start": {
+              "n": 3,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 3,
+              "median": 0.125,
+              "q25": 0.09322,
+              "q75": 0.125
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.09322,
+              "q25": 0.039106,
+              "q75": 0.09322
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "open airway",
+            "to": "assist with ventilation using a simple respirator",
+            "count": 4
+          },
+          {
+            "from": "assist with ventilation using a simple respirator",
+            "to": "administer oxygen",
+            "count": 2
+          },
+          {
+            "from": "perform chest compressions",
+            "to": "defibrillate",
+            "count": 2
+          },
+          {
+            "from": "identify cardiac arrest",
+            "to": "open airway",
+            "count": 1
+          },
+          {
+            "from": "assist with ventilation using a simple respirator",
+            "to": "perform chest compressions",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::change a one piece pouching system": {
+        "source": "NurViD",
+        "procedure": "change a one piece pouching system",
+        "support_videos": 2,
+        "support_questions": 10,
+        "event_count": {
+          "n": 10,
+          "median": 2.0,
+          "q25": 2.0,
+          "q75": 3.0
+        },
+        "event_start": {
+          "n": 26,
+          "median": 0.429093,
+          "q25": 0.0,
+          "q75": 0.586089
+        },
+        "event_end": {
+          "n": 26,
+          "median": 0.53973,
+          "q25": 0.217391,
+          "q75": 0.812098
+        },
+        "event_duration": {
+          "n": 26,
+          "median": 0.144561,
+          "q25": 0.04668,
+          "q75": 0.183099
+        },
+        "labels": {
+          "apply leak prevention ointment": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.54386,
+              "q25": 0.21831,
+              "q75": 0.54386
+            },
+            "end": {
+              "n": 3,
+              "median": 0.985536,
+              "q25": 0.401408,
+              "q75": 0.985536
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.183099,
+              "q25": 0.16831,
+              "q75": 0.183099
+            }
+          },
+          "apply skin protection film": {
+            "support_videos": 1,
+            "start": {
+              "n": 4,
+              "median": 0.675397,
+              "q25": 0.516765,
+              "q75": 0.764706
+            },
+            "end": {
+              "n": 4,
+              "median": 0.739572,
+              "q25": 0.563445,
+              "q75": 0.812098
+            },
+            "duration": {
+              "n": 4,
+              "median": 0.063819,
+              "q25": 0.045689,
+              "q75": 0.080958
+            }
+          },
+          "cleanse skin": {
+            "support_videos": 2,
+            "start": {
+              "n": 6,
+              "median": 0.30724,
+              "q25": 0.0,
+              "q75": 0.43565
+            },
+            "end": {
+              "n": 6,
+              "median": 0.328055,
+              "q25": 0.044118,
+              "q75": 0.456242
+            },
+            "duration": {
+              "n": 6,
+              "median": 0.030744,
+              "q25": 0.021039,
+              "q75": 0.036488
+            }
+          },
+          "remove ostomy bag": {
+            "support_videos": 2,
+            "start": {
+              "n": 4,
+              "median": 0.130309,
+              "q25": 0.0,
+              "q75": 0.260618
+            },
+            "end": {
+              "n": 4,
+              "median": 0.301385,
+              "q25": 0.171233,
+              "q75": 0.429858
+            },
+            "duration": {
+              "n": 4,
+              "median": 0.172073,
+              "q25": 0.169241,
+              "q75": 0.172913
+            }
+          },
+          "secure ostomy bag": {
+            "support_videos": 2,
+            "start": {
+              "n": 3,
+              "median": 0.422535,
+              "q25": 0.0,
+              "q75": 0.422535
+            },
+            "end": {
+              "n": 3,
+              "median": 0.521127,
+              "q25": 0.217391,
+              "q75": 0.521127
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.141235,
+              "q25": 0.098592,
+              "q75": 0.141235
+            }
+          },
+          "trim ostomy bag baseplate": {
+            "support_videos": 2,
+            "start": {
+              "n": 6,
+              "median": 0.309665,
+              "q25": 0.0,
+              "q75": 0.619329
+            },
+            "end": {
+              "n": 6,
+              "median": 0.607662,
+              "q25": 0.368421,
+              "q75": 0.755424
+            },
+            "duration": {
+              "n": 6,
+              "median": 0.19196,
+              "q25": 0.136095,
+              "q75": 0.236032
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "cleanse skin",
+            "to": "apply skin protection film",
+            "count": 4
+          },
+          {
+            "from": "remove ostomy bag",
+            "to": "cleanse skin",
+            "count": 4
+          },
+          {
+            "from": "apply skin protection film",
+            "to": "trim ostomy bag baseplate",
+            "count": 3
+          },
+          {
+            "from": "trim ostomy bag baseplate",
+            "to": "apply leak prevention ointment",
+            "count": 3
+          },
+          {
+            "from": "apply leak prevention ointment",
+            "to": "secure ostomy bag",
+            "count": 1
+          },
+          {
+            "from": "trim ostomy bag baseplate",
+            "to": "secure ostomy bag",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::change a two piece pouching system": {
+        "source": "NurViD",
+        "procedure": "change a two piece pouching system",
+        "support_videos": 5,
+        "support_questions": 10,
+        "event_count": {
+          "n": 10,
+          "median": 2.5,
+          "q25": 1.0,
+          "q75": 3.0
+        },
+        "event_start": {
+          "n": 24,
+          "median": 0.259171,
+          "q25": 0.068182,
+          "q75": 0.537534
+        },
+        "event_end": {
+          "n": 24,
+          "median": 0.540215,
+          "q25": 0.205227,
+          "q75": 1.0
+        },
+        "event_duration": {
+          "n": 24,
+          "median": 0.173559,
+          "q25": 0.105871,
+          "q75": 0.25
+        },
+        "labels": {
+          "apply leak prevention ointment": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.721444,
+              "q25": 0.721444,
+              "q75": 0.721444
+            },
+            "end": {
+              "n": 1,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.278556,
+              "q25": 0.278556,
+              "q75": 0.278556
+            }
+          },
+          "cleanse skin": {
+            "support_videos": 3,
+            "start": {
+              "n": 12,
+              "median": 0.315422,
+              "q25": 0.068182,
+              "q75": 0.705882
+            },
+            "end": {
+              "n": 12,
+              "median": 0.446968,
+              "q25": 0.210759,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 12,
+              "median": 0.173559,
+              "q25": 0.120789,
+              "q75": 0.210759
+            }
+          },
+          "remove ostomy bag": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.09971,
+              "q25": 0.0,
+              "q75": 0.09971
+            },
+            "end": {
+              "n": 3,
+              "median": 0.205227,
+              "q25": 0.093673,
+              "q75": 0.205227
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.093673,
+              "q25": 0.089565,
+              "q75": 0.093673
+            }
+          },
+          "remove the base plate": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.235841,
+              "q25": 0.099134,
+              "q75": 0.099134
+            },
+            "end": {
+              "n": 2,
+              "median": 0.39662,
+              "q25": 0.205005,
+              "q75": 0.205005
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.160779,
+              "q25": 0.105871,
+              "q75": 0.105871
+            }
+          },
+          "secure ostomy bag": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.268767,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 2,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.731233,
+              "q25": 0.462466,
+              "q75": 0.462466
+            }
+          },
+          "secure the base": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.24965,
+              "q25": 0.188679,
+              "q75": 0.188679
+            },
+            "end": {
+              "n": 2,
+              "median": 0.924528,
+              "q25": 0.849057,
+              "q75": 0.849057
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.674878,
+              "q25": 0.660377,
+              "q75": 0.660377
+            }
+          },
+          "trim ostomy bag baseplate": {
+            "support_videos": 2,
+            "start": {
+              "n": 2,
+              "median": 0.227708,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 2,
+              "median": 0.369892,
+              "q25": 0.122244,
+              "q75": 0.122244
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.142183,
+              "q25": 0.122244,
+              "q75": 0.122244
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "cleanse skin",
+            "to": "cleanse skin",
+            "count": 4
+          },
+          {
+            "from": "remove ostomy bag",
+            "to": "cleanse skin",
+            "count": 3
+          },
+          {
+            "from": "remove the base plate",
+            "to": "cleanse skin",
+            "count": 2
+          },
+          {
+            "from": "cleanse skin",
+            "to": "remove the base plate",
+            "count": 1
+          },
+          {
+            "from": "cleanse skin",
+            "to": "remove ostomy bag",
+            "count": 1
+          },
+          {
+            "from": "trim ostomy bag baseplate",
+            "to": "secure the base",
+            "count": 1
+          },
+          {
+            "from": "cleanse skin",
+            "to": "trim ostomy bag baseplate",
+            "count": 1
+          },
+          {
+            "from": "trim ostomy bag baseplate",
+            "to": "apply leak prevention ointment",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::change sheets of an occupied bed": {
+        "source": "NurViD",
+        "procedure": "change sheets of an occupied bed",
+        "support_videos": 2,
+        "support_questions": 6,
+        "event_count": {
+          "n": 6,
+          "median": 2.5,
+          "q25": 2.0,
+          "q75": 3.0
+        },
+        "event_start": {
+          "n": 14,
+          "median": 0.385842,
+          "q25": 0.146853,
+          "q75": 0.559211
+        },
+        "event_end": {
+          "n": 14,
+          "median": 0.650235,
+          "q25": 0.296664,
+          "q75": 0.744352
+        },
+        "event_duration": {
+          "n": 14,
+          "median": 0.233759,
+          "q25": 0.118421,
+          "q75": 0.286713
+        },
+        "labels": {
+          "change pillowcase": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.713287,
+              "q25": 0.713287,
+              "q75": 0.713287
+            },
+            "end": {
+              "n": 1,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.286713,
+              "q25": 0.286713,
+              "q75": 0.286713
+            }
+          },
+          "prepare operating space": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.174651,
+              "q25": 0.174651,
+              "q75": 0.174651
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.174651,
+              "q25": 0.174651,
+              "q75": 0.174651
+            }
+          },
+          "remove proximal bedsheet": {
+            "support_videos": 2,
+            "start": {
+              "n": 5,
+              "median": 0.296053,
+              "q25": 0.291971,
+              "q75": 0.415403
+            },
+            "end": {
+              "n": 5,
+              "median": 0.59854,
+              "q25": 0.414474,
+              "q75": 0.66889
+            },
+            "duration": {
+              "n": 5,
+              "median": 0.253487,
+              "q25": 0.214031,
+              "q75": 0.296664
+            }
+          },
+          "replace clean bedsheet": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.048951,
+              "q25": 0.048951,
+              "q75": 0.048951
+            },
+            "end": {
+              "n": 1,
+              "median": 0.146853,
+              "q25": 0.146853,
+              "q75": 0.146853
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.097902,
+              "q25": 0.097902,
+              "q75": 0.097902
+            }
+          },
+          "spread the proximal bedshee": {
+            "support_videos": 2,
+            "start": {
+              "n": 4,
+              "median": 0.611722,
+              "q25": 0.356281,
+              "q75": 0.664234
+            },
+            "end": {
+              "n": 4,
+              "median": 0.842087,
+              "q25": 0.631579,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 4,
+              "median": 0.304031,
+              "q25": 0.072368,
+              "q75": 0.327892
+            }
+          },
+          "withdraw contaminated bed shee": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.146853,
+              "q25": 0.146853,
+              "q75": 0.146853
+            },
+            "end": {
+              "n": 1,
+              "median": 0.237762,
+              "q25": 0.237762,
+              "q75": 0.237762
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.090909,
+              "q25": 0.090909,
+              "q75": 0.090909
+            }
+          },
+          "withdraw the opposite side bed sheet": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.821859,
+              "q25": 0.821859,
+              "q75": 0.821859
+            },
+            "end": {
+              "n": 1,
+              "median": 0.944642,
+              "q25": 0.944642,
+              "q75": 0.944642
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.122782,
+              "q25": 0.122782,
+              "q75": 0.122782
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "remove proximal bedsheet",
+            "to": "spread the proximal bedshee",
+            "count": 4
+          },
+          {
+            "from": "spread the proximal bedshee",
+            "to": "withdraw the opposite side bed sheet",
+            "count": 1
+          },
+          {
+            "from": "prepare operating space",
+            "to": "remove proximal bedsheet",
+            "count": 1
+          },
+          {
+            "from": "replace clean bedsheet",
+            "to": "withdraw contaminated bed shee",
+            "count": 1
+          },
+          {
+            "from": "withdraw contaminated bed shee",
+            "to": "change pillowcase",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::closed bed making": {
+        "source": "NurViD",
+        "procedure": "closed bed making",
+        "support_videos": 1,
+        "support_questions": 3,
+        "event_count": {
+          "n": 3,
+          "median": 2.0,
+          "q25": 1.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 5,
+          "median": 0.086659,
+          "q25": 0.008247,
+          "q75": 0.799316
+        },
+        "event_end": {
+          "n": 5,
+          "median": 0.790194,
+          "q25": 0.189691,
+          "q75": 1.0
+        },
+        "event_duration": {
+          "n": 5,
+          "median": 0.181443,
+          "q25": 0.154522,
+          "q75": 0.200684
+        },
+        "labels": {
+          "cover pillow with pillowcase": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.851624,
+              "q25": 0.851624,
+              "q75": 0.851624
+            },
+            "end": {
+              "n": 1,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.148376,
+              "q25": 0.148376,
+              "q75": 0.148376
+            }
+          },
+          "prepare operating space": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.086659,
+              "q25": 0.086659,
+              "q75": 0.086659
+            },
+            "end": {
+              "n": 1,
+              "median": 0.790194,
+              "q25": 0.790194,
+              "q75": 0.790194
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.703535,
+              "q25": 0.703535,
+              "q75": 0.703535
+            }
+          },
+          "spread the large sheet": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.008247,
+              "q25": 0.007024,
+              "q75": 0.008247
+            },
+            "end": {
+              "n": 3,
+              "median": 0.189691,
+              "q25": 0.161545,
+              "q75": 0.189691
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.181443,
+              "q25": 0.154522,
+              "q75": 0.181443
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "prepare operating space",
+            "to": "spread the large sheet",
+            "count": 1
+          },
+          {
+            "from": "spread the large sheet",
+            "to": "cover pillow with pillowcase",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::closed intravenous infusion": {
+        "source": "NurViD",
+        "procedure": "closed intravenous infusion",
+        "support_videos": 1,
+        "support_questions": 1,
+        "event_count": {
+          "n": 1,
+          "median": 2.0,
+          "q25": 2.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 2,
+          "median": 0.174157,
+          "q25": 0.0,
+          "q75": 0.0
+        },
+        "event_end": {
+          "n": 2,
+          "median": 0.275281,
+          "q25": 0.078652,
+          "q75": 0.078652
+        },
+        "event_duration": {
+          "n": 2,
+          "median": 0.101124,
+          "q25": 0.078652,
+          "q75": 0.078652
+        },
+        "labels": {
+          "disinfect skin": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.348315,
+              "q25": 0.348315,
+              "q75": 0.348315
+            },
+            "end": {
+              "n": 1,
+              "median": 0.47191,
+              "q25": 0.47191,
+              "q75": 0.47191
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.123596,
+              "q25": 0.123596,
+              "q75": 0.123596
+            }
+          },
+          "select a vein": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.078652,
+              "q25": 0.078652,
+              "q75": 0.078652
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.078652,
+              "q25": 0.078652,
+              "q75": 0.078652
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "select a vein",
+            "to": "disinfect skin",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::closed system blood transfusion": {
+        "source": "NurViD",
+        "procedure": "closed system blood transfusion",
+        "support_videos": 1,
+        "support_questions": 3,
+        "event_count": {
+          "n": 3,
+          "median": 1.0,
+          "q25": 1.0,
+          "q75": 1.0
+        },
+        "event_start": {
+          "n": 5,
+          "median": 0.790648,
+          "q25": 0.311688,
+          "q75": 0.841286
+        },
+        "event_end": {
+          "n": 5,
+          "median": 0.840595,
+          "q25": 0.395722,
+          "q75": 1.0
+        },
+        "event_duration": {
+          "n": 5,
+          "median": 0.084034,
+          "q25": 0.049947,
+          "q75": 0.116883
+        },
+        "labels": {
+          "check": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.420643,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 2,
+              "median": 0.558442,
+              "q25": 0.116883,
+              "q75": 0.116883
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.137798,
+              "q25": 0.116883,
+              "q75": 0.116883
+            }
+          },
+          "handwashing": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.877371,
+              "q25": 0.790648,
+              "q75": 0.790648
+            },
+            "end": {
+              "n": 2,
+              "median": 0.920298,
+              "q25": 0.840595,
+              "q75": 0.840595
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.042926,
+              "q25": 0.035905,
+              "q75": 0.035905
+            }
+          },
+          "transfuse blood": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.311688,
+              "q25": 0.311688,
+              "q75": 0.311688
+            },
+            "end": {
+              "n": 1,
+              "median": 0.395722,
+              "q25": 0.395722,
+              "q75": 0.395722
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.084034,
+              "q25": 0.084034,
+              "q75": 0.084034
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "check",
+            "to": "transfuse blood",
+            "count": 1
+          },
+          {
+            "from": "transfuse blood",
+            "to": "handwashing",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::defibrillation": {
+        "source": "NurViD",
+        "procedure": "defibrillation",
+        "support_videos": 2,
+        "support_questions": 2,
+        "event_count": {
+          "n": 2,
+          "median": 2.0,
+          "q25": 2.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 4,
+          "median": 0.776332,
+          "q25": 0.245669,
+          "q75": 0.823529
+        },
+        "event_end": {
+          "n": 4,
+          "median": 0.856847,
+          "q25": 0.64252,
+          "q75": 0.921569
+        },
+        "event_duration": {
+          "n": 4,
+          "median": 0.084967,
+          "q25": 0.062992,
+          "q75": 0.098039
+        },
+        "labels": {
+          "defibrillate": {
+            "support_videos": 2,
+            "start": {
+              "n": 2,
+              "median": 0.828619,
+              "q25": 0.729134,
+              "q75": 0.729134
+            },
+            "end": {
+              "n": 2,
+              "median": 0.896063,
+              "q25": 0.792126,
+              "q75": 0.792126
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.067444,
+              "q25": 0.062992,
+              "q75": 0.062992
+            }
+          },
+          "prepare defibrillation device": {
+            "support_videos": 2,
+            "start": {
+              "n": 2,
+              "median": 0.534599,
+              "q25": 0.245669,
+              "q75": 0.245669
+            },
+            "end": {
+              "n": 2,
+              "median": 0.782044,
+              "q25": 0.64252,
+              "q75": 0.64252
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.247445,
+              "q25": 0.098039,
+              "q75": 0.098039
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "prepare defibrillation device",
+            "to": "defibrillate",
+            "count": 2
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::female retention catheterization": {
+        "source": "NurViD",
+        "procedure": "female retention catheterization",
+        "support_videos": 2,
+        "support_questions": 4,
+        "event_count": {
+          "n": 4,
+          "median": 1.5,
+          "q25": 1.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 6,
+          "median": 0.387228,
+          "q25": 0.0,
+          "q75": 0.42682
+        },
+        "event_end": {
+          "n": 6,
+          "median": 0.600807,
+          "q25": 0.29661,
+          "q75": 0.645977
+        },
+        "event_duration": {
+          "n": 6,
+          "median": 0.213579,
+          "q25": 0.065455,
+          "q75": 0.219157
+        },
+        "labels": {
+          "disinfect skin": {
+            "support_videos": 2,
+            "start": {
+              "n": 3,
+              "median": 0.42682,
+              "q25": 0.347636,
+              "q75": 0.42682
+            },
+            "end": {
+              "n": 3,
+              "median": 0.645977,
+              "q25": 0.555636,
+              "q75": 0.645977
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.219157,
+              "q25": 0.208,
+              "q75": 0.219157
+            }
+          },
+          "establish a sterile zone": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.060536,
+              "q25": 0.060536,
+              "q75": 0.060536
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.060536,
+              "q25": 0.060536,
+              "q75": 0.060536
+            }
+          },
+          "insert urinary catheter": {
+            "support_videos": 2,
+            "start": {
+              "n": 2,
+              "median": 0.445818,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 2,
+              "median": 0.626851,
+              "q25": 0.29661,
+              "q75": 0.29661
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.181032,
+              "q25": 0.065455,
+              "q75": 0.065455
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "establish a sterile zone",
+            "to": "disinfect skin",
+            "count": 1
+          },
+          {
+            "from": "disinfect skin",
+            "to": "insert urinary catheter",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::high volume colonic enemas": {
+        "source": "NurViD",
+        "procedure": "high volume colonic enemas",
+        "support_videos": 4,
+        "support_questions": 5,
+        "event_count": {
+          "n": 5,
+          "median": 2.0,
+          "q25": 1.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 8,
+          "median": 0.478656,
+          "q25": 0.0,
+          "q75": 0.553957
+        },
+        "event_end": {
+          "n": 8,
+          "median": 0.661172,
+          "q25": 0.396382,
+          "q75": 1.0
+        },
+        "event_duration": {
+          "n": 8,
+          "median": 0.267386,
+          "q25": 0.175627,
+          "q75": 0.396382
+        },
+        "labels": {
+          "check": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.533333,
+              "q25": 0.533333,
+              "q75": 0.533333
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.533333,
+              "q25": 0.533333,
+              "q75": 0.533333
+            }
+          },
+          "inject medication": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.671485,
+              "q25": 0.544408,
+              "q75": 0.544408
+            },
+            "end": {
+              "n": 2,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.328515,
+              "q25": 0.201439,
+              "q75": 0.201439
+            }
+          },
+          "insert rectal tube": {
+            "support_videos": 2,
+            "start": {
+              "n": 3,
+              "median": 0.412903,
+              "q25": 0.0,
+              "q75": 0.412903
+            },
+            "end": {
+              "n": 3,
+              "median": 0.58853,
+              "q25": 0.396382,
+              "q75": 0.58853
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.179856,
+              "q25": 0.175627,
+              "q75": 0.179856
+            }
+          },
+          "position the patient": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.666667,
+              "q25": 0.666667,
+              "q75": 0.666667
+            },
+            "end": {
+              "n": 1,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.333333,
+              "q25": 0.333333,
+              "q75": 0.333333
+            }
+          },
+          "remove rectal tube": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.045375,
+              "q25": 0.045375,
+              "q75": 0.045375
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.045375,
+              "q25": 0.045375,
+              "q75": 0.045375
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "insert rectal tube",
+            "to": "inject medication",
+            "count": 2
+          },
+          {
+            "from": "check",
+            "to": "position the patient",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::intramuscular injection": {
+        "source": "NurViD",
+        "procedure": "intramuscular injection",
+        "support_videos": 2,
+        "support_questions": 2,
+        "event_count": {
+          "n": 2,
+          "median": 2.5,
+          "q25": 2.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 5,
+          "median": 0.648708,
+          "q25": 0.602041,
+          "q75": 0.673063
+        },
+        "event_end": {
+          "n": 5,
+          "median": 0.75941,
+          "q25": 0.673063,
+          "q75": 1.0
+        },
+        "event_duration": {
+          "n": 5,
+          "median": 0.214022,
+          "q25": 0.086347,
+          "q75": 0.397959
+        },
+        "labels": {
+          "check": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.673063,
+              "q25": 0.673063,
+              "q75": 0.673063
+            },
+            "end": {
+              "n": 1,
+              "median": 0.75941,
+              "q25": 0.75941,
+              "q75": 0.75941
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.086347,
+              "q25": 0.086347,
+              "q75": 0.086347
+            }
+          },
+          "handwashing": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.648708,
+              "q25": 0.648708,
+              "q75": 0.648708
+            },
+            "end": {
+              "n": 1,
+              "median": 0.673063,
+              "q25": 0.673063,
+              "q75": 0.673063
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.024354,
+              "q25": 0.024354,
+              "q75": 0.024354
+            }
+          },
+          "inject medication": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.602041,
+              "q25": 0.602041,
+              "q75": 0.602041
+            },
+            "end": {
+              "n": 1,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.397959,
+              "q25": 0.397959,
+              "q75": 0.397959
+            }
+          },
+          "position the patient": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.071429,
+              "q25": 0.071429,
+              "q75": 0.071429
+            },
+            "end": {
+              "n": 1,
+              "median": 0.55102,
+              "q25": 0.55102,
+              "q75": 0.55102
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.479592,
+              "q25": 0.479592,
+              "q75": 0.479592
+            }
+          },
+          "prepare medication solution": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.785978,
+              "q25": 0.785978,
+              "q75": 0.785978
+            },
+            "end": {
+              "n": 1,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.214022,
+              "q25": 0.214022,
+              "q75": 0.214022
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "handwashing",
+            "to": "check",
+            "count": 1
+          },
+          {
+            "from": "check",
+            "to": "prepare medication solution",
+            "count": 1
+          },
+          {
+            "from": "position the patient",
+            "to": "inject medication",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::intravenous blood sampling": {
+        "source": "NurViD",
+        "procedure": "intravenous blood sampling",
+        "support_videos": 3,
+        "support_questions": 14,
+        "event_count": {
+          "n": 14,
+          "median": 3.0,
+          "q25": 2.0,
+          "q75": 4.0
+        },
+        "event_start": {
+          "n": 47,
+          "median": 0.419847,
+          "q25": 0.163934,
+          "q75": 0.749315
+        },
+        "event_end": {
+          "n": 47,
+          "median": 0.579268,
+          "q25": 0.278689,
+          "q75": 0.831984
+        },
+        "event_duration": {
+          "n": 47,
+          "median": 0.081081,
+          "q25": 0.040634,
+          "q75": 0.114754
+        },
+        "labels": {
+          "blood collection": {
+            "support_videos": 3,
+            "start": {
+              "n": 12,
+              "median": 0.393424,
+              "q25": 0.008876,
+              "q75": 0.729435
+            },
+            "end": {
+              "n": 12,
+              "median": 0.467465,
+              "q25": 0.113905,
+              "q75": 0.770069
+            },
+            "duration": {
+              "n": 12,
+              "median": 0.077693,
+              "q25": 0.042683,
+              "q75": 0.10503
+            }
+          },
+          "check": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.36545,
+              "q25": 0.0,
+              "q75": 0.36545
+            },
+            "end": {
+              "n": 3,
+              "median": 0.718358,
+              "q25": 0.148233,
+              "q75": 0.718358
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.352908,
+              "q25": 0.148233,
+              "q75": 0.352908
+            }
+          },
+          "disinfect skin": {
+            "support_videos": 3,
+            "start": {
+              "n": 14,
+              "median": 0.537644,
+              "q25": 0.204898,
+              "q75": 0.749315
+            },
+            "end": {
+              "n": 14,
+              "median": 0.631818,
+              "q25": 0.293878,
+              "q75": 0.865753
+            },
+            "duration": {
+              "n": 14,
+              "median": 0.084106,
+              "q25": 0.060403,
+              "q75": 0.093117
+            }
+          },
+          "handwashing": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.163934,
+              "q25": 0.163934,
+              "q75": 0.163934
+            },
+            "end": {
+              "n": 1,
+              "median": 0.278689,
+              "q25": 0.278689,
+              "q75": 0.278689
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.114754,
+              "q25": 0.114754,
+              "q75": 0.114754
+            }
+          },
+          "mix blood sample": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.790148,
+              "q25": 0.790148,
+              "q75": 0.790148
+            },
+            "end": {
+              "n": 1,
+              "median": 0.831984,
+              "q25": 0.831984,
+              "q75": 0.831984
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.041835,
+              "q25": 0.041835,
+              "q75": 0.041835
+            }
+          },
+          "select a vein": {
+            "support_videos": 3,
+            "start": {
+              "n": 5,
+              "median": 0.21374,
+              "q25": 0.0,
+              "q75": 0.271251
+            },
+            "end": {
+              "n": 5,
+              "median": 0.287488,
+              "q25": 0.229008,
+              "q75": 0.29878
+            },
+            "duration": {
+              "n": 5,
+              "median": 0.022805,
+              "q25": 0.016237,
+              "q75": 0.026991
+            }
+          },
+          "venipuncture": {
+            "support_videos": 3,
+            "start": {
+              "n": 11,
+              "median": 0.542683,
+              "q25": 0.324324,
+              "q75": 0.66997
+            },
+            "end": {
+              "n": 11,
+              "median": 0.677618,
+              "q25": 0.378378,
+              "q75": 0.743673
+            },
+            "duration": {
+              "n": 11,
+              "median": 0.054054,
+              "q25": 0.040268,
+              "q75": 0.08595
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "disinfect skin",
+            "to": "venipuncture",
+            "count": 9
+          },
+          {
+            "from": "venipuncture",
+            "to": "blood collection",
+            "count": 9
+          },
+          {
+            "from": "blood collection",
+            "to": "disinfect skin",
+            "count": 6
+          },
+          {
+            "from": "select a vein",
+            "to": "disinfect skin",
+            "count": 5
+          },
+          {
+            "from": "blood collection",
+            "to": "mix blood sample",
+            "count": 1
+          },
+          {
+            "from": "check",
+            "to": "check",
+            "count": 1
+          },
+          {
+            "from": "check",
+            "to": "select a vein",
+            "count": 1
+          },
+          {
+            "from": "handwashing",
+            "to": "check",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::intravenous injection": {
+        "source": "NurViD",
+        "procedure": "intravenous injection",
+        "support_videos": 4,
+        "support_questions": 14,
+        "event_count": {
+          "n": 14,
+          "median": 4.0,
+          "q25": 3.0,
+          "q75": 4.0
+        },
+        "event_start": {
+          "n": 52,
+          "median": 0.37968,
+          "q25": 0.144737,
+          "q75": 0.542553
+        },
+        "event_end": {
+          "n": 52,
+          "median": 0.550509,
+          "q25": 0.317308,
+          "q75": 0.757184
+        },
+        "event_duration": {
+          "n": 52,
+          "median": 0.169578,
+          "q25": 0.119253,
+          "q75": 0.230769
+        },
+        "labels": {
+          "check": {
+            "support_videos": 2,
+            "start": {
+              "n": 6,
+              "median": 0.345605,
+              "q25": 0.159664,
+              "q75": 0.414894
+            },
+            "end": {
+              "n": 6,
+              "median": 0.488382,
+              "q25": 0.260504,
+              "q75": 0.542553
+            },
+            "duration": {
+              "n": 6,
+              "median": 0.143463,
+              "q25": 0.12766,
+              "q75": 0.157895
+            }
+          },
+          "disinfect skin": {
+            "support_videos": 4,
+            "start": {
+              "n": 15,
+              "median": 0.326923,
+              "q25": 0.226429,
+              "q75": 0.542553
+            },
+            "end": {
+              "n": 15,
+              "median": 0.552632,
+              "q25": 0.336134,
+              "q75": 0.645161
+            },
+            "duration": {
+              "n": 15,
+              "median": 0.118421,
+              "q25": 0.095745,
+              "q75": 0.126984
+            }
+          },
+          "document": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.972784,
+              "q25": 0.972784,
+              "q75": 0.972784
+            },
+            "end": {
+              "n": 1,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.027216,
+              "q25": 0.027216,
+              "q75": 0.027216
+            }
+          },
+          "handwashing": {
+            "support_videos": 2,
+            "start": {
+              "n": 3,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 3,
+              "median": 0.193548,
+              "q25": 0.191489,
+              "q75": 0.193548
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.191489,
+              "q25": 0.095694,
+              "q75": 0.191489
+            }
+          },
+          "inject medication": {
+            "support_videos": 2,
+            "start": {
+              "n": 3,
+              "median": 0.769231,
+              "q25": 0.67619,
+              "q75": 0.769231
+            },
+            "end": {
+              "n": 3,
+              "median": 1.0,
+              "q25": 0.904762,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.228571,
+              "q25": 0.214115,
+              "q75": 0.228571
+            }
+          },
+          "prepare medication solution": {
+            "support_videos": 2,
+            "start": {
+              "n": 5,
+              "median": 0.026316,
+              "q25": 0.0,
+              "q75": 0.212766
+            },
+            "end": {
+              "n": 5,
+              "median": 0.351064,
+              "q25": 0.197368,
+              "q75": 0.352891
+            },
+            "duration": {
+              "n": 5,
+              "median": 0.139785,
+              "q25": 0.138298,
+              "q75": 0.171053
+            }
+          },
+          "select a vein": {
+            "support_videos": 3,
+            "start": {
+              "n": 12,
+              "median": 0.237235,
+              "q25": 0.0,
+              "q75": 0.42517
+            },
+            "end": {
+              "n": 12,
+              "median": 0.556723,
+              "q25": 0.206349,
+              "q75": 0.757184
+            },
+            "duration": {
+              "n": 12,
+              "median": 0.22967,
+              "q25": 0.199844,
+              "q75": 0.27957
+            }
+          },
+          "venipuncture": {
+            "support_videos": 3,
+            "start": {
+              "n": 7,
+              "median": 0.461538,
+              "q25": 0.402799,
+              "q75": 0.500855
+            },
+            "end": {
+              "n": 7,
+              "median": 0.75,
+              "q25": 0.571429,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 7,
+              "median": 0.24915,
+              "q25": 0.15873,
+              "q75": 0.285714
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "select a vein",
+            "to": "disinfect skin",
+            "count": 9
+          },
+          {
+            "from": "disinfect skin",
+            "to": "venipuncture",
+            "count": 6
+          },
+          {
+            "from": "check",
+            "to": "disinfect skin",
+            "count": 5
+          },
+          {
+            "from": "disinfect skin",
+            "to": "select a vein",
+            "count": 5
+          },
+          {
+            "from": "prepare medication solution",
+            "to": "check",
+            "count": 4
+          },
+          {
+            "from": "venipuncture",
+            "to": "inject medication",
+            "count": 2
+          },
+          {
+            "from": "handwashing",
+            "to": "prepare medication solution",
+            "count": 2
+          },
+          {
+            "from": "prepare medication solution",
+            "to": "select a vein",
+            "count": 1
+          },
+          {
+            "from": "handwashing",
+            "to": "disinfect skin",
+            "count": 1
+          },
+          {
+            "from": "disinfect skin",
+            "to": "check",
+            "count": 1
+          },
+          {
+            "from": "check",
+            "to": "inject medication",
+            "count": 1
+          },
+          {
+            "from": "venipuncture",
+            "to": "document",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::logrolling with draw sheet": {
+        "source": "NurViD",
+        "procedure": "logrolling with draw sheet",
+        "support_videos": 1,
+        "support_questions": 3,
+        "event_count": {
+          "n": 3,
+          "median": 2.0,
+          "q25": 1.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 5,
+          "median": 0.012658,
+          "q25": 0.0,
+          "q75": 0.320513
+        },
+        "event_end": {
+          "n": 5,
+          "median": 0.849057,
+          "q25": 0.316456,
+          "q75": 0.897436
+        },
+        "event_duration": {
+          "n": 5,
+          "median": 0.56962,
+          "q25": 0.307692,
+          "q75": 0.576923
+        },
+        "labels": {
+          "check and secure the tubing": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.006329,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 2,
+              "median": 0.312074,
+              "q25": 0.307692,
+              "q75": 0.307692
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.305745,
+              "q25": 0.303797,
+              "q75": 0.303797
+            }
+          },
+          "turn patient to left lateral position": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.320513,
+              "q25": 0.0,
+              "q75": 0.320513
+            },
+            "end": {
+              "n": 3,
+              "median": 0.897436,
+              "q25": 0.849057,
+              "q75": 0.897436
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.576923,
+              "q25": 0.56962,
+              "q75": 0.576923
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "check and secure the tubing",
+            "to": "turn patient to left lateral position",
+            "count": 2
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::male retention catheterization": {
+        "source": "NurViD",
+        "procedure": "male retention catheterization",
+        "support_videos": 1,
+        "support_questions": 3,
+        "event_count": {
+          "n": 3,
+          "median": 2.0,
+          "q25": 1.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 5,
+          "median": 0.180716,
+          "q25": 0.159714,
+          "q75": 0.233553
+        },
+        "event_end": {
+          "n": 5,
+          "median": 0.514251,
+          "q25": 0.302632,
+          "q75": 0.565554
+        },
+        "event_duration": {
+          "n": 5,
+          "median": 0.333535,
+          "q25": 0.144219,
+          "q75": 0.40584
+        },
+        "labels": {
+          "disinfect skin": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.144219,
+              "q25": 0.144219,
+              "q75": 0.144219
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.144219,
+              "q25": 0.144219,
+              "q75": 0.144219
+            }
+          },
+          "establish a sterile zone": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.364206,
+              "q25": 0.180716,
+              "q75": 0.180716
+            },
+            "end": {
+              "n": 2,
+              "median": 0.757126,
+              "q25": 0.514251,
+              "q75": 0.514251
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.392919,
+              "q25": 0.333535,
+              "q75": 0.333535
+            }
+          },
+          "insert urinary catheter": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.159714,
+              "q25": 0.159714,
+              "q75": 0.159714
+            },
+            "end": {
+              "n": 1,
+              "median": 0.565554,
+              "q25": 0.565554,
+              "q75": 0.565554
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.40584,
+              "q25": 0.40584,
+              "q75": 0.40584
+            }
+          },
+          "position the patient": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.233553,
+              "q25": 0.233553,
+              "q75": 0.233553
+            },
+            "end": {
+              "n": 1,
+              "median": 0.302632,
+              "q25": 0.302632,
+              "q75": 0.302632
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.069079,
+              "q25": 0.069079,
+              "q75": 0.069079
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "disinfect skin",
+            "to": "insert urinary catheter",
+            "count": 1
+          },
+          {
+            "from": "position the patient",
+            "to": "establish a sterile zone",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::modified seldinger technique with ultrasound for picc placement": {
+        "source": "NurViD",
+        "procedure": "modified seldinger technique with ultrasound for picc placement",
+        "support_videos": 1,
+        "support_questions": 2,
+        "event_count": {
+          "n": 2,
+          "median": 1.0,
+          "q25": 1.0,
+          "q75": 1.0
+        },
+        "event_start": {
+          "n": 2,
+          "median": 0.283333,
+          "q25": 0.0,
+          "q75": 0.0
+        },
+        "event_end": {
+          "n": 2,
+          "median": 0.630234,
+          "q25": 0.460468,
+          "q75": 0.460468
+        },
+        "event_duration": {
+          "n": 2,
+          "median": 0.346901,
+          "q25": 0.233333,
+          "q75": 0.233333
+        },
+        "labels": {
+          "picc insertion": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.460468,
+              "q25": 0.460468,
+              "q75": 0.460468
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.460468,
+              "q25": 0.460468,
+              "q75": 0.460468
+            }
+          },
+          "withdraw the introducer sheath": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.566667,
+              "q25": 0.566667,
+              "q75": 0.566667
+            },
+            "end": {
+              "n": 1,
+              "median": 0.8,
+              "q25": 0.8,
+              "q75": 0.8
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.233333,
+              "q25": 0.233333,
+              "q75": 0.233333
+            }
+          }
+        },
+        "common_transitions": [],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::nasogastric gavage": {
+        "source": "NurViD",
+        "procedure": "nasogastric gavage",
+        "support_videos": 3,
+        "support_questions": 11,
+        "event_count": {
+          "n": 11,
+          "median": 1.0,
+          "q25": 1.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 16,
+          "median": 0.060172,
+          "q25": 0.0,
+          "q75": 0.384146
+        },
+        "event_end": {
+          "n": 16,
+          "median": 0.547735,
+          "q25": 0.255937,
+          "q75": 1.0
+        },
+        "event_duration": {
+          "n": 16,
+          "median": 0.270102,
+          "q25": 0.158416,
+          "q75": 0.485714
+        },
+        "labels": {
+          "confirm the position of the gastric tube in the stomach": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.000731,
+              "q25": 0.000731,
+              "q75": 0.000731
+            },
+            "end": {
+              "n": 1,
+              "median": 0.271199,
+              "q25": 0.271199,
+              "q75": 0.271199
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.270468,
+              "q25": 0.270468,
+              "q75": 0.270468
+            }
+          },
+          "insert gastric tube": {
+            "support_videos": 2,
+            "start": {
+              "n": 5,
+              "median": 0.326733,
+              "q25": 0.0,
+              "q75": 0.404573
+            },
+            "end": {
+              "n": 5,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 5,
+              "median": 0.595427,
+              "q25": 0.485714,
+              "q75": 0.673267
+            }
+          },
+          "measure the length of the gastric tube": {
+            "support_videos": 2,
+            "start": {
+              "n": 5,
+              "median": 0.119613,
+              "q25": 0.0,
+              "q75": 0.342001
+            },
+            "end": {
+              "n": 5,
+              "median": 0.255937,
+              "q25": 0.230081,
+              "q75": 0.401357
+            },
+            "duration": {
+              "n": 5,
+              "median": 0.136324,
+              "q25": 0.078571,
+              "q75": 0.158416
+            }
+          },
+          "nasogastric feeding": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.72973,
+              "q25": 0.72973,
+              "q75": 0.72973
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.72973,
+              "q25": 0.72973,
+              "q75": 0.72973
+            }
+          },
+          "secure gastric tube": {
+            "support_videos": 2,
+            "start": {
+              "n": 4,
+              "median": 0.192073,
+              "q25": 0.0,
+              "q75": 0.384146
+            },
+            "end": {
+              "n": 4,
+              "median": 0.487914,
+              "q25": 0.179331,
+              "q75": 0.609756
+            },
+            "duration": {
+              "n": 4,
+              "median": 0.247673,
+              "q25": 0.179331,
+              "q75": 0.269737
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "measure the length of the gastric tube",
+            "to": "insert gastric tube",
+            "count": 3
+          },
+          {
+            "from": "insert gastric tube",
+            "to": "measure the length of the gastric tube",
+            "count": 1
+          },
+          {
+            "from": "confirm the position of the gastric tube in the stomach",
+            "to": "secure gastric tube",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::nasogastric tube": {
+        "source": "NurViD",
+        "procedure": "nasogastric tube",
+        "support_videos": 1,
+        "support_questions": 1,
+        "event_count": {
+          "n": 1,
+          "median": 2.0,
+          "q25": 2.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 2,
+          "median": 0.148062,
+          "q25": 0.0,
+          "q75": 0.0
+        },
+        "event_end": {
+          "n": 2,
+          "median": 0.646512,
+          "q25": 0.296124,
+          "q75": 0.296124
+        },
+        "event_duration": {
+          "n": 2,
+          "median": 0.49845,
+          "q25": 0.296124,
+          "q75": 0.296124
+        },
+        "labels": {
+          "check the pressure reducer": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.296124,
+              "q25": 0.296124,
+              "q75": 0.296124
+            },
+            "end": {
+              "n": 1,
+              "median": 0.996899,
+              "q25": 0.996899,
+              "q75": 0.996899
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.700775,
+              "q25": 0.700775,
+              "q75": 0.700775
+            }
+          },
+          "insert gastric tube": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.296124,
+              "q25": 0.296124,
+              "q75": 0.296124
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.296124,
+              "q25": 0.296124,
+              "q75": 0.296124
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "insert gastric tube",
+            "to": "check the pressure reducer",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::oral care for unconscious patients": {
+        "source": "NurViD",
+        "procedure": "oral care for unconscious patients",
+        "support_videos": 4,
+        "support_questions": 12,
+        "event_count": {
+          "n": 12,
+          "median": 3.0,
+          "q25": 2.0,
+          "q75": 3.0
+        },
+        "event_start": {
+          "n": 33,
+          "median": 0.503876,
+          "q25": 0.011628,
+          "q75": 0.724138
+        },
+        "event_end": {
+          "n": 33,
+          "median": 0.716286,
+          "q25": 0.24031,
+          "q75": 0.965662
+        },
+        "event_duration": {
+          "n": 33,
+          "median": 0.12069,
+          "q25": 0.088297,
+          "q75": 0.275862
+        },
+        "labels": {
+          "check": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.023529,
+              "q25": 0.023529,
+              "q75": 0.023529
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.023529,
+              "q25": 0.023529,
+              "q75": 0.023529
+            }
+          },
+          "cleanse inner surfaces of teeth": {
+            "support_videos": 2,
+            "start": {
+              "n": 11,
+              "median": 0.655738,
+              "q25": 0.486667,
+              "q75": 0.760501
+            },
+            "end": {
+              "n": 11,
+              "median": 0.83493,
+              "q25": 0.553333,
+              "q75": 0.965662
+            },
+            "duration": {
+              "n": 11,
+              "median": 0.113027,
+              "q25": 0.082691,
+              "q75": 0.196721
+            }
+          },
+          "cleanse lips": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.90566,
+              "q25": 0.64,
+              "q75": 0.90566
+            },
+            "end": {
+              "n": 3,
+              "median": 1.0,
+              "q25": 0.706667,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.072955,
+              "q25": 0.066667,
+              "q75": 0.072955
+            }
+          },
+          "cleanse outer surfaces of teeth": {
+            "support_videos": 2,
+            "start": {
+              "n": 8,
+              "median": 0.443901,
+              "q25": 0.193333,
+              "q75": 0.53799
+            },
+            "end": {
+              "n": 8,
+              "median": 0.677344,
+              "q25": 0.446667,
+              "q75": 0.83521
+            },
+            "duration": {
+              "n": 8,
+              "median": 0.265576,
+              "q25": 0.12069,
+              "q75": 0.358491
+            }
+          },
+          "handwashing": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.396552,
+              "q25": 0.396552,
+              "q75": 0.396552
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.396552,
+              "q25": 0.396552,
+              "q75": 0.396552
+            }
+          },
+          "place an underpad": {
+            "support_videos": 2,
+            "start": {
+              "n": 5,
+              "median": 0.006127,
+              "q25": 0.005118,
+              "q75": 0.008621
+            },
+            "end": {
+              "n": 5,
+              "median": 0.154555,
+              "q25": 0.101533,
+              "q75": 0.185049
+            },
+            "duration": {
+              "n": 5,
+              "median": 0.10759,
+              "q25": 0.092912,
+              "q75": 0.149437
+            }
+          },
+          "position the patient": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.724138,
+              "q25": 0.0,
+              "q75": 0.724138
+            },
+            "end": {
+              "n": 3,
+              "median": 0.846667,
+              "q25": 0.114959,
+              "q75": 0.846667
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.114959,
+              "q25": 0.086667,
+              "q75": 0.114959
+            }
+          },
+          "prepare cotton balls": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.575163,
+              "q25": 0.575163,
+              "q75": 0.575163
+            },
+            "end": {
+              "n": 1,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.424837,
+              "q25": 0.424837,
+              "q75": 0.424837
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "cleanse outer surfaces of teeth",
+            "to": "cleanse inner surfaces of teeth",
+            "count": 7
+          },
+          {
+            "from": "place an underpad",
+            "to": "cleanse outer surfaces of teeth",
+            "count": 5
+          },
+          {
+            "from": "cleanse inner surfaces of teeth",
+            "to": "cleanse lips",
+            "count": 3
+          },
+          {
+            "from": "cleanse inner surfaces of teeth",
+            "to": "cleanse inner surfaces of teeth",
+            "count": 3
+          },
+          {
+            "from": "position the patient",
+            "to": "place an underpad",
+            "count": 1
+          },
+          {
+            "from": "handwashing",
+            "to": "position the patient",
+            "count": 1
+          },
+          {
+            "from": "cleanse lips",
+            "to": "position the patient",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::oxygen nebulization": {
+        "source": "NurViD",
+        "procedure": "oxygen nebulization",
+        "support_videos": 2,
+        "support_questions": 4,
+        "event_count": {
+          "n": 4,
+          "median": 1.0,
+          "q25": 1.0,
+          "q75": 1.0
+        },
+        "event_start": {
+          "n": 5,
+          "median": 0.421525,
+          "q25": 0.038431,
+          "q75": 0.5875
+        },
+        "event_end": {
+          "n": 5,
+          "median": 0.714798,
+          "q25": 0.28549,
+          "q75": 1.0
+        },
+        "event_duration": {
+          "n": 5,
+          "median": 0.278027,
+          "q25": 0.256933,
+          "q75": 0.293274
+        },
+        "labels": {
+          "adjust oxygen flow rate": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.721973,
+              "q25": 0.721973,
+              "q75": 0.721973
+            },
+            "end": {
+              "n": 1,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.278027,
+              "q25": 0.278027,
+              "q75": 0.278027
+            }
+          },
+          "guide nebulization": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.019216,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 2,
+              "median": 0.271212,
+              "q25": 0.256933,
+              "q75": 0.256933
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.251996,
+              "q25": 0.247059,
+              "q75": 0.247059
+            }
+          },
+          "install nebulizer": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.504512,
+              "q25": 0.421525,
+              "q75": 0.421525
+            },
+            "end": {
+              "n": 2,
+              "median": 0.857399,
+              "q25": 0.714798,
+              "q75": 0.714798
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.352887,
+              "q25": 0.293274,
+              "q75": 0.293274
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "install nebulizer",
+            "to": "adjust oxygen flow rate",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::oxygen therapy with central oxygen supply": {
+        "source": "NurViD",
+        "procedure": "oxygen therapy with central oxygen supply",
+        "support_videos": 1,
+        "support_questions": 4,
+        "event_count": {
+          "n": 4,
+          "median": 2.0,
+          "q25": 1.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 8,
+          "median": 0.30848,
+          "q25": 0.069767,
+          "q75": 0.856744
+        },
+        "event_end": {
+          "n": 8,
+          "median": 0.433038,
+          "q25": 0.157845,
+          "q75": 0.997164
+        },
+        "event_duration": {
+          "n": 8,
+          "median": 0.085825,
+          "q25": 0.046314,
+          "q75": 0.143256
+        },
+        "labels": {
+          "adjust oxygen flow rate": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.12184,
+              "q25": 0.069767,
+              "q75": 0.069767
+            },
+            "end": {
+              "n": 2,
+              "median": 0.267794,
+              "q25": 0.255814,
+              "q75": 0.255814
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.145953,
+              "q25": 0.10586,
+              "q75": 0.10586
+            }
+          },
+          "administer oxygen": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.649895,
+              "q25": 0.443047,
+              "q75": 0.443047
+            },
+            "end": {
+              "n": 2,
+              "median": 0.793152,
+              "q25": 0.586303,
+              "q75": 0.586303
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.143256,
+              "q25": 0.143256,
+              "q75": 0.143256
+            }
+          },
+          "handwashing": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.134216,
+              "q25": 0.134216,
+              "q75": 0.134216
+            },
+            "end": {
+              "n": 1,
+              "median": 0.157845,
+              "q25": 0.157845,
+              "q75": 0.157845
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.023629,
+              "q25": 0.023629,
+              "q75": 0.023629
+            }
+          },
+          "install oxygen inhalation device": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.934211,
+              "q25": 0.0,
+              "q75": 0.934211
+            },
+            "end": {
+              "n": 3,
+              "median": 0.997164,
+              "q25": 0.05814,
+              "q75": 0.997164
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.05814,
+              "q25": 0.046314,
+              "q75": 0.05814
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "administer oxygen",
+            "to": "administer oxygen",
+            "count": 1
+          },
+          {
+            "from": "handwashing",
+            "to": "adjust oxygen flow rate",
+            "count": 1
+          },
+          {
+            "from": "adjust oxygen flow rate",
+            "to": "install oxygen inhalation device",
+            "count": 1
+          },
+          {
+            "from": "install oxygen inhalation device",
+            "to": "adjust oxygen flow rate",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::penicillin skin testing": {
+        "source": "NurViD",
+        "procedure": "penicillin skin testing",
+        "support_videos": 2,
+        "support_questions": 6,
+        "event_count": {
+          "n": 6,
+          "median": 2.0,
+          "q25": 2.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 12,
+          "median": 0.283654,
+          "q25": 0.0,
+          "q75": 0.48062
+        },
+        "event_end": {
+          "n": 12,
+          "median": 0.484869,
+          "q25": 0.170455,
+          "q75": 1.0
+        },
+        "event_duration": {
+          "n": 12,
+          "median": 0.122741,
+          "q25": 0.085271,
+          "q75": 0.155039
+        },
+        "labels": {
+          "check": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 3,
+              "median": 0.307692,
+              "q25": 0.056818,
+              "q75": 0.307692
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.056818,
+              "q25": 0.048077,
+              "q75": 0.056818
+            }
+          },
+          "disinfect skin": {
+            "support_videos": 2,
+            "start": {
+              "n": 4,
+              "median": 0.674045,
+              "q25": 0.0,
+              "q75": 0.86747
+            },
+            "end": {
+              "n": 4,
+              "median": 0.782946,
+              "q25": 0.262295,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 4,
+              "median": 0.128765,
+              "q25": 0.085271,
+              "q75": 0.13253
+            }
+          },
+          "handwashing": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.056818,
+              "q25": 0.0,
+              "q75": 0.056818
+            },
+            "end": {
+              "n": 3,
+              "median": 0.170455,
+              "q25": 0.120482,
+              "q75": 0.170455
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.113636,
+              "q25": 0.096154,
+              "q75": 0.113636
+            }
+          },
+          "perform intradermal puncture": {
+            "support_videos": 2,
+            "start": {
+              "n": 2,
+              "median": 0.627399,
+              "q25": 0.409836,
+              "q75": 0.409836
+            },
+            "end": {
+              "n": 2,
+              "median": 0.909836,
+              "q25": 0.819672,
+              "q75": 0.819672
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.282437,
+              "q25": 0.155039,
+              "q75": 0.155039
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "check",
+            "to": "handwashing",
+            "count": 2
+          },
+          {
+            "from": "handwashing",
+            "to": "disinfect skin",
+            "count": 2
+          },
+          {
+            "from": "disinfect skin",
+            "to": "perform intradermal puncture",
+            "count": 2
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::perineal care": {
+        "source": "NurViD",
+        "procedure": "perineal care",
+        "support_videos": 6,
+        "support_questions": 76,
+        "event_count": {
+          "n": 76,
+          "median": 4.0,
+          "q25": 3.0,
+          "q75": 6.0
+        },
+        "event_start": {
+          "n": 327,
+          "median": 0.463415,
+          "q25": 0.169032,
+          "q75": 0.725686
+        },
+        "event_end": {
+          "n": 327,
+          "median": 0.575949,
+          "q25": 0.317647,
+          "q75": 0.820099
+        },
+        "event_duration": {
+          "n": 327,
+          "median": 0.068387,
+          "q25": 0.037543,
+          "q75": 0.117647
+        },
+        "labels": {
+          "clean and scrub the perineum": {
+            "support_videos": 6,
+            "start": {
+              "n": 241,
+              "median": 0.509143,
+              "q25": 0.20339,
+              "q75": 0.730769
+            },
+            "end": {
+              "n": 241,
+              "median": 0.589189,
+              "q25": 0.325869,
+              "q75": 0.812256
+            },
+            "duration": {
+              "n": 241,
+              "median": 0.06332,
+              "q25": 0.037736,
+              "q75": 0.104334
+            }
+          },
+          "draw bed curtains": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.679966,
+              "q25": 0.384058,
+              "q75": 0.384058
+            },
+            "end": {
+              "n": 2,
+              "median": 0.706522,
+              "q25": 0.413043,
+              "q75": 0.413043
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.026555,
+              "q25": 0.024125,
+              "q75": 0.024125
+            }
+          },
+          "place an underpad": {
+            "support_videos": 4,
+            "start": {
+              "n": 23,
+              "median": 0.44489,
+              "q25": 0.033333,
+              "q75": 0.702599
+            },
+            "end": {
+              "n": 23,
+              "median": 0.703125,
+              "q25": 0.347973,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 23,
+              "median": 0.180233,
+              "q25": 0.056962,
+              "q75": 0.320231
+            }
+          },
+          "position the patient": {
+            "support_videos": 5,
+            "start": {
+              "n": 61,
+              "median": 0.30394,
+              "q25": 0.106771,
+              "q75": 0.588235
+            },
+            "end": {
+              "n": 61,
+              "median": 0.455696,
+              "q25": 0.233377,
+              "q75": 0.659091
+            },
+            "duration": {
+              "n": 61,
+              "median": 0.073171,
+              "q25": 0.035398,
+              "q75": 0.18755
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "clean and scrub the perineum",
+            "to": "clean and scrub the perineum",
+            "count": 161
+          },
+          {
+            "from": "position the patient",
+            "to": "clean and scrub the perineum",
+            "count": 27
+          },
+          {
+            "from": "clean and scrub the perineum",
+            "to": "position the patient",
+            "count": 23
+          },
+          {
+            "from": "clean and scrub the perineum",
+            "to": "place an underpad",
+            "count": 14
+          },
+          {
+            "from": "place an underpad",
+            "to": "position the patient",
+            "count": 13
+          },
+          {
+            "from": "position the patient",
+            "to": "position the patient",
+            "count": 8
+          },
+          {
+            "from": "place an underpad",
+            "to": "clean and scrub the perineum",
+            "count": 2
+          },
+          {
+            "from": "position the patient",
+            "to": "place an underpad",
+            "count": 2
+          },
+          {
+            "from": "position the patient",
+            "to": "draw bed curtains",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::peripheral venous indwelled needle infusion and maintaince": {
+        "source": "NurViD",
+        "procedure": "peripheral venous indwelled needle infusion and maintaince",
+        "support_videos": 1,
+        "support_questions": 2,
+        "event_count": {
+          "n": 2,
+          "median": 1.5,
+          "q25": 1.0,
+          "q75": 1.0
+        },
+        "event_start": {
+          "n": 3,
+          "median": 0.020134,
+          "q25": 0.0,
+          "q75": 0.020134
+        },
+        "event_end": {
+          "n": 3,
+          "median": 0.677966,
+          "q25": 0.127517,
+          "q75": 0.677966
+        },
+        "event_duration": {
+          "n": 3,
+          "median": 0.271186,
+          "q25": 0.107383,
+          "q75": 0.271186
+        },
+        "labels": {
+          "secure the indwelling needle": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.374474,
+              "q25": 0.020134,
+              "q75": 0.020134
+            },
+            "end": {
+              "n": 2,
+              "median": 0.563758,
+              "q25": 0.127517,
+              "q75": 0.127517
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.189284,
+              "q25": 0.107383,
+              "q75": 0.107383
+            }
+          },
+          "venipuncture": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.677966,
+              "q25": 0.677966,
+              "q75": 0.677966
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.677966,
+              "q25": 0.677966,
+              "q75": 0.677966
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "venipuncture",
+            "to": "secure the indwelling needle",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::sputum specimen collection": {
+        "source": "NurViD",
+        "procedure": "sputum specimen collection",
+        "support_videos": 1,
+        "support_questions": 2,
+        "event_count": {
+          "n": 2,
+          "median": 2.0,
+          "q25": 1.0,
+          "q75": 1.0
+        },
+        "event_start": {
+          "n": 4,
+          "median": 0.422481,
+          "q25": 0.066225,
+          "q75": 0.699267
+        },
+        "event_end": {
+          "n": 4,
+          "median": 0.482232,
+          "q25": 0.139073,
+          "q75": 0.785656
+        },
+        "event_duration": {
+          "n": 4,
+          "median": 0.072848,
+          "q25": 0.033113,
+          "q75": 0.072848
+        },
+        "labels": {
+          "collect sputum specimen": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.723805,
+              "q25": 0.699267,
+              "q75": 0.699267
+            },
+            "end": {
+              "n": 2,
+              "median": 0.803424,
+              "q25": 0.785656,
+              "q75": 0.785656
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.079619,
+              "q25": 0.072848,
+              "q75": 0.072848
+            }
+          },
+          "handwashing": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.066225,
+              "q25": 0.066225,
+              "q75": 0.066225
+            },
+            "end": {
+              "n": 1,
+              "median": 0.139073,
+              "q25": 0.139073,
+              "q75": 0.139073
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.072848,
+              "q25": 0.072848,
+              "q75": 0.072848
+            }
+          },
+          "wear gloves": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.145695,
+              "q25": 0.145695,
+              "q75": 0.145695
+            },
+            "end": {
+              "n": 1,
+              "median": 0.178808,
+              "q25": 0.178808,
+              "q75": 0.178808
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.033113,
+              "q25": 0.033113,
+              "q75": 0.033113
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "handwashing",
+            "to": "wear gloves",
+            "count": 1
+          },
+          {
+            "from": "wear gloves",
+            "to": "collect sputum specimen",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::subcutaneous injection": {
+        "source": "NurViD",
+        "procedure": "subcutaneous injection",
+        "support_videos": 2,
+        "support_questions": 7,
+        "event_count": {
+          "n": 7,
+          "median": 2.0,
+          "q25": 1.0,
+          "q75": 3.0
+        },
+        "event_start": {
+          "n": 17,
+          "median": 0.69588,
+          "q25": 0.017241,
+          "q75": 0.888756
+        },
+        "event_end": {
+          "n": 17,
+          "median": 0.856459,
+          "q25": 0.688995,
+          "q75": 0.980645
+        },
+        "event_duration": {
+          "n": 17,
+          "median": 0.076923,
+          "q25": 0.034483,
+          "q75": 0.100478
+        },
+        "labels": {
+          "aspirate medication": {
+            "support_videos": 2,
+            "start": {
+              "n": 4,
+              "median": 0.254839,
+              "q25": 0.0,
+              "q75": 0.509677
+            },
+            "end": {
+              "n": 4,
+              "median": 0.868602,
+              "q25": 0.688995,
+              "q75": 0.883871
+            },
+            "duration": {
+              "n": 4,
+              "median": 0.531594,
+              "q25": 0.296926,
+              "q75": 0.688995
+            }
+          },
+          "disinfect skin": {
+            "support_videos": 2,
+            "start": {
+              "n": 4,
+              "median": 0.82326,
+              "q25": 0.645299,
+              "q75": 0.909677
+            },
+            "end": {
+              "n": 4,
+              "median": 0.877902,
+              "q25": 0.722222,
+              "q75": 0.948387
+            },
+            "duration": {
+              "n": 4,
+              "median": 0.073749,
+              "q25": 0.03871,
+              "q75": 0.076923
+            }
+          },
+          "handwashing": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.025806,
+              "q25": 0.025806,
+              "q75": 0.025806
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.025806,
+              "q25": 0.025806,
+              "q75": 0.025806
+            }
+          },
+          "inject medication": {
+            "support_videos": 2,
+            "start": {
+              "n": 3,
+              "median": 0.888756,
+              "q25": 0.017241,
+              "q75": 0.888756
+            },
+            "end": {
+              "n": 3,
+              "median": 0.989234,
+              "q25": 0.051724,
+              "q75": 0.989234
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.036325,
+              "q25": 0.034483,
+              "q75": 0.036325
+            }
+          },
+          "perform subcutaneous puncture": {
+            "support_videos": 2,
+            "start": {
+              "n": 3,
+              "median": 0.867521,
+              "q25": 0.824163,
+              "q75": 0.867521
+            },
+            "end": {
+              "n": 3,
+              "median": 0.957265,
+              "q25": 0.856459,
+              "q75": 0.957265
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.032297,
+              "q25": 0.019355,
+              "q75": 0.032297
+            }
+          },
+          "remove needle": {
+            "support_videos": 2,
+            "start": {
+              "n": 2,
+              "median": 0.034483,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 2,
+              "median": 0.091958,
+              "q25": 0.028744,
+              "q75": 0.028744
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.057476,
+              "q25": 0.028744,
+              "q75": 0.028744
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "aspirate medication",
+            "to": "disinfect skin",
+            "count": 3
+          },
+          {
+            "from": "disinfect skin",
+            "to": "perform subcutaneous puncture",
+            "count": 3
+          },
+          {
+            "from": "perform subcutaneous puncture",
+            "to": "inject medication",
+            "count": 2
+          },
+          {
+            "from": "handwashing",
+            "to": "aspirate medication",
+            "count": 1
+          },
+          {
+            "from": "inject medication",
+            "to": "remove needle",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::subcutaneous injection insulin": {
+        "source": "NurViD",
+        "procedure": "subcutaneous injection insulin",
+        "support_videos": 1,
+        "support_questions": 2,
+        "event_count": {
+          "n": 2,
+          "median": 1.5,
+          "q25": 1.0,
+          "q75": 1.0
+        },
+        "event_start": {
+          "n": 3,
+          "median": 0.242105,
+          "q25": 0.0,
+          "q75": 0.242105
+        },
+        "event_end": {
+          "n": 3,
+          "median": 0.905263,
+          "q25": 0.142857,
+          "q75": 0.905263
+        },
+        "event_duration": {
+          "n": 3,
+          "median": 0.142857,
+          "q25": 0.063158,
+          "q75": 0.142857
+        },
+        "labels": {
+          "disinfect skin": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.936842,
+              "q25": 0.936842,
+              "q75": 0.936842
+            },
+            "end": {
+              "n": 1,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.063158,
+              "q25": 0.063158,
+              "q75": 0.063158
+            }
+          },
+          "inject medication": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.142857,
+              "q25": 0.142857,
+              "q75": 0.142857
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.142857,
+              "q25": 0.142857,
+              "q75": 0.142857
+            }
+          },
+          "prepare medication solution": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.242105,
+              "q25": 0.242105,
+              "q75": 0.242105
+            },
+            "end": {
+              "n": 1,
+              "median": 0.905263,
+              "q25": 0.905263,
+              "q75": 0.905263
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.663158,
+              "q25": 0.663158,
+              "q75": 0.663158
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "prepare medication solution",
+            "to": "disinfect skin",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::surgical hand scrub": {
+        "source": "NurViD",
+        "procedure": "surgical hand scrub",
+        "support_videos": 1,
+        "support_questions": 2,
+        "event_count": {
+          "n": 2,
+          "median": 2.5,
+          "q25": 2.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 5,
+          "median": 0.163146,
+          "q25": 0.0,
+          "q75": 0.668539
+        },
+        "event_end": {
+          "n": 5,
+          "median": 0.808989,
+          "q25": 0.662921,
+          "q75": 0.8527
+        },
+        "event_duration": {
+          "n": 5,
+          "median": 0.142019,
+          "q25": 0.140449,
+          "q75": 0.662921
+        },
+        "labels": {
+          "perform surgical hand scrub": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 3,
+              "median": 0.662921,
+              "q25": 0.106808,
+              "q75": 0.662921
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.662921,
+              "q25": 0.106808,
+              "q75": 0.662921
+            }
+          },
+          "rinse with running water": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.76326,
+              "q25": 0.668539,
+              "q75": 0.668539
+            },
+            "end": {
+              "n": 2,
+              "median": 0.904494,
+              "q25": 0.808989,
+              "q75": 0.808989
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.141234,
+              "q25": 0.140449,
+              "q75": 0.140449
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "perform surgical hand scrub",
+            "to": "rinse with running water",
+            "count": 2
+          },
+          {
+            "from": "perform surgical hand scrub",
+            "to": "perform surgical hand scrub",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::transfer with stretcher": {
+        "source": "NurViD",
+        "procedure": "transfer with stretcher",
+        "support_videos": 1,
+        "support_questions": 2,
+        "event_count": {
+          "n": 2,
+          "median": 2.0,
+          "q25": 2.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 4,
+          "median": 0.391811,
+          "q25": 0.0,
+          "q75": 0.499585
+        },
+        "event_end": {
+          "n": 4,
+          "median": 0.514339,
+          "q25": 0.053991,
+          "q75": 0.556846
+        },
+        "event_duration": {
+          "n": 4,
+          "median": 0.122527,
+          "q25": 0.053991,
+          "q75": 0.187793
+        },
+        "labels": {
+          "move and transfer": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.249793,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 2,
+              "median": 0.305419,
+              "q25": 0.053991,
+              "q75": 0.053991
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.055626,
+              "q25": 0.053991,
+              "q75": 0.053991
+            }
+          },
+          "perform four person transfer": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.542434,
+              "q25": 0.284038,
+              "q75": 0.284038
+            },
+            "end": {
+              "n": 2,
+              "median": 0.735915,
+              "q25": 0.471831,
+              "q75": 0.471831
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.193482,
+              "q25": 0.187793,
+              "q75": 0.187793
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "move and transfer",
+            "to": "perform four person transfer",
+            "count": 2
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::use of restraints": {
+        "source": "NurViD",
+        "procedure": "use of restraints",
+        "support_videos": 1,
+        "support_questions": 2,
+        "event_count": {
+          "n": 2,
+          "median": 1.0,
+          "q25": 1.0,
+          "q75": 1.0
+        },
+        "event_start": {
+          "n": 2,
+          "median": 0.014706,
+          "q25": 0.0,
+          "q75": 0.0
+        },
+        "event_end": {
+          "n": 2,
+          "median": 0.701342,
+          "q25": 0.402685,
+          "q75": 0.402685
+        },
+        "event_duration": {
+          "n": 2,
+          "median": 0.686636,
+          "q25": 0.402685,
+          "q75": 0.402685
+        },
+        "labels": {
+          "immobilize the shoulder": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.014706,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 2,
+              "median": 0.701342,
+              "q25": 0.402685,
+              "q75": 0.402685
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.686636,
+              "q25": 0.402685,
+              "q75": 0.402685
+            }
+          }
+        },
+        "common_transitions": [],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::vital sign assessment": {
+        "source": "NurViD",
+        "procedure": "vital sign assessment",
+        "support_videos": 4,
+        "support_questions": 5,
+        "event_count": {
+          "n": 5,
+          "median": 1.0,
+          "q25": 1.0,
+          "q75": 2.0
+        },
+        "event_start": {
+          "n": 7,
+          "median": 0.171429,
+          "q25": 0.0,
+          "q75": 0.385135
+        },
+        "event_end": {
+          "n": 7,
+          "median": 0.797297,
+          "q25": 0.285714,
+          "q75": 0.922642
+        },
+        "event_duration": {
+          "n": 7,
+          "median": 0.412162,
+          "q25": 0.114286,
+          "q75": 0.516949
+        },
+        "labels": {
+          "document": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.939189,
+              "q25": 0.939189,
+              "q75": 0.939189
+            },
+            "end": {
+              "n": 1,
+              "median": 1.0,
+              "q25": 1.0,
+              "q75": 1.0
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.060811,
+              "q25": 0.060811,
+              "q75": 0.060811
+            }
+          },
+          "measure blood pressure": {
+            "support_videos": 2,
+            "start": {
+              "n": 2,
+              "median": 0.085714,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 2,
+              "median": 0.504243,
+              "q25": 0.285714,
+              "q75": 0.285714
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.418529,
+              "q25": 0.114286,
+              "q75": 0.114286
+            }
+          },
+          "measure body temperature": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.922642,
+              "q25": 0.922642,
+              "q75": 0.922642
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.922642,
+              "q25": 0.922642,
+              "q75": 0.922642
+            }
+          },
+          "measure pulse": {
+            "support_videos": 1,
+            "start": {
+              "n": 2,
+              "median": 0.434093,
+              "q25": 0.385135,
+              "q75": 0.385135
+            },
+            "end": {
+              "n": 2,
+              "median": 0.898649,
+              "q25": 0.797297,
+              "q75": 0.797297
+            },
+            "duration": {
+              "n": 2,
+              "median": 0.464556,
+              "q25": 0.412162,
+              "q75": 0.412162
+            }
+          },
+          "measure respiration": {
+            "support_videos": 1,
+            "start": {
+              "n": 1,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 1,
+              "median": 0.114286,
+              "q25": 0.114286,
+              "q75": 0.114286
+            },
+            "duration": {
+              "n": 1,
+              "median": 0.114286,
+              "q25": 0.114286,
+              "q75": 0.114286
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "measure respiration",
+            "to": "measure blood pressure",
+            "count": 1
+          },
+          {
+            "from": "measure pulse",
+            "to": "document",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      },
+      "NurViD::wheelchair transfer technique": {
+        "source": "NurViD",
+        "procedure": "wheelchair transfer technique",
+        "support_videos": 1,
+        "support_questions": 2,
+        "event_count": {
+          "n": 2,
+          "median": 1.5,
+          "q25": 1.0,
+          "q75": 1.0
+        },
+        "event_start": {
+          "n": 3,
+          "median": 0.0,
+          "q25": 0.0,
+          "q75": 0.0
+        },
+        "event_end": {
+          "n": 3,
+          "median": 0.833333,
+          "q25": 0.551724,
+          "q75": 0.833333
+        },
+        "event_duration": {
+          "n": 3,
+          "median": 0.551724,
+          "q25": 0.296552,
+          "q75": 0.551724
+        },
+        "labels": {
+          "assist with bed rest": {
+            "support_videos": 1,
+            "start": {
+              "n": 3,
+              "median": 0.0,
+              "q25": 0.0,
+              "q75": 0.0
+            },
+            "end": {
+              "n": 3,
+              "median": 0.833333,
+              "q25": 0.551724,
+              "q75": 0.833333
+            },
+            "duration": {
+              "n": 3,
+              "median": 0.551724,
+              "q25": 0.296552,
+              "q75": 0.551724
+            }
+          }
+        },
+        "common_transitions": [
+          {
+            "from": "assist with bed rest",
+            "to": "assist with bed rest",
+            "count": 1
+          }
+        ],
+        "caption_rule": "For every visually verified event, name the requested action/phase, visible instrument or actor, target anatomy/object, and immediate result. Do not copy a source caption or infer an unobserved standard step."
+      }
+    }
+  }
+}

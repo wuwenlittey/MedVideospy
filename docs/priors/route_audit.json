@@ -1,0 +1,26 @@
+{
+  "mode": "offline configuration and gate evaluation; no model calls",
+  "metadata_filename": "medvidu_eccv2026_trainval.json",
+  "metadata_sha256": "cee45807f26d8ceeb5d4b3969cd0327dbe4e97e41bff7ed4ed8b5e6be0ba706f",
+  "selected_questions": 3267,
+  "routes": {
+    "tal_time_weak": 165,
+    "base": 881,
+    "stg_spatial_partial": 288,
+    "stg_visual_track": 139,
+    "stg_spatial_high": 129,
+    "rc_template_full": 146,
+    "rc_template_partial": 9,
+    "dvc_template_full": 505,
+    "dvc_template_partial": 160,
+    "prior_direct": 165,
+    "next_action_prior": 16,
+    "vs_template_full": 70,
+    "vs_template_partial": 220,
+    "cvs_score_prior": 299,
+    "skill_score_prior": 75
+  },
+  "taskwise_source_video_union": 216,
+  "taskwise_test_video_union": 271,
+  "cross_task_video_overlap": 42
+}

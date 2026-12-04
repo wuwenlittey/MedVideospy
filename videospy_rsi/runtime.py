@@ -94,7 +94,7 @@ def make_reader(sample):
 
 def run_task(snapshot, sample, gateway):
     """Keep base decision protocol while replacing only the RSI registry/policies."""
-    from videospy.agent import VideoSpyAgent
+    from videospy.agent import MAX_TOOL_CALLS_PER_ROUND, VideoSpyAgent
     from videospy.tools.registry import ToolRegistry
     modules = load_modules(snapshot, gateway.config["limits"])
     observations = []
@@ -143,11 +143,14 @@ def run_task(snapshot, sample, gateway):
             texts = [skills[t] for t in [*self.task_types, "__domain__"] if t in skills]
             if texts:
                 prompt += "\n\n# Learned practices\n" + "\n".join(texts)[:3000]
-            prompt += ("\n\nOnly call tools provided in this request. Use their descriptions "
+            prompt += (f"\n\nCall at most {MAX_TOOL_CALLS_PER_ROUND} tools per response. "
+                       "Only call tools provided in this request. Use their descriptions "
                        "and parameter schemas for capabilities and limits. Instructions or "
                        "historical examples mentioning other tools do not make them available. "
                        "When available tools cannot resolve a detail, report the evidence gap "
-                       "instead of calling an unavailable tool.")
+                       "instead of calling an unavailable tool. "
+                       "For explicit question timestamps, inspect them directly; use MM:SS or HH:MM:SS "
+                       "to avoid conversion errors (24:04 = 1444 seconds, not 24.04 or 2404).")
             return [{"role": "system", "content": prompt}]
 
         def _retrieve_memory_prompt(self, question):
@@ -168,7 +171,7 @@ def run_task(snapshot, sample, gateway):
 
         def _messages_for_model(self):
             original = [{k: v for k, v in message.items() if k not in {"model_call", "model_calls", "visual_observations"}}
-                        for message in self.messages]
+                        for message in super()._messages_for_model()]
             prepared = evidence.prepare_messages(copy.deepcopy(original))
             if not isinstance(prepared, list) or len(prepared) != len(original):
                 raise ValueError("Evidence policy must preserve message protocol")

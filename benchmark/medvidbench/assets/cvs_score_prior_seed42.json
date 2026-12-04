@@ -1,0 +1,2803 @@
+{
+  "version": 1,
+  "protocol": {
+    "name": "cvs_score_calibration_seed42",
+    "source_manifest": "experiments/data_splits/main/medvidbench/cvs_score_source_seed42.json",
+    "test_manifest": "experiments/data_splits/main/medvidbench/cvs_score_test_seed42.json",
+    "source_questions": 301,
+    "test_questions": 299,
+    "source_videos": 34,
+    "test_videos": 34,
+    "video_overlap": 0,
+    "policy": "Fixed 34/34 video-disjoint stratified split; source labels build the prior, while test video duration is input-only metadata."
+  },
+  "cvs_score_calibration": {
+    "bandwidth": 0.08,
+    "support_radius": 0.12,
+    "minimum_support_videos": 6,
+    "criterion_top_probability": 0.65,
+    "criterion_margin": 0.25,
+    "minimum_reliable_criteria": 2,
+    "video_max_frames": {
+      "video02": 23033,
+      "video03": 111113,
+      "video04": 19438,
+      "video06": 28101,
+      "video07": 13048,
+      "video08": 16363,
+      "video09": 21359,
+      "video10": 22438,
+      "video12": 11513,
+      "video14": 13109,
+      "video15": 10639,
+      "video16": 30744,
+      "video17": 10504,
+      "video18": 15829,
+      "video20": 11513,
+      "video21": 13983,
+      "video22": 9443,
+      "video24": 16976,
+      "video25": 21178,
+      "video26": 10228,
+      "video27": 22669,
+      "video28": 16369,
+      "video30": 17428,
+      "video33": 3833,
+      "video35": 29158,
+      "video36": 26669,
+      "video37": 16234,
+      "video38": 48919,
+      "video39": 15318,
+      "video40": 33228,
+      "video41": 34553,
+      "video42": 41728,
+      "video43": 23663,
+      "video44": 29188,
+      "video45": 17854,
+      "video46": 14434,
+      "video47": 18384,
+      "video48": 25309,
+      "video49": 5899,
+      "video51": 30903,
+      "video52": 8629,
+      "video53": 24213,
+      "video54": 29753,
+      "video55": 4834,
+      "video56": 23579,
+      "video57": 25626,
+      "video58": 86476,
+      "video59": 11628,
+      "video60": 51001,
+      "video61": 35109,
+      "video62": 27349,
+      "video63": 3953,
+      "video64": 27914,
+      "video65": 26694,
+      "video66": 15976,
+      "video67": 24613,
+      "video68": 18233,
+      "video69": 41269,
+      "video70": 28651,
+      "video72": 32558,
+      "video73": 15738,
+      "video74": 10976,
+      "video75": 9001,
+      "video76": 22669,
+      "video77": 15909,
+      "video78": 8348,
+      "video79": 38639,
+      "video80": 24128
+    },
+    "observations": [
+      {
+        "video_id": "video73",
+        "position": 0.248666,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video44",
+        "position": 0.674147,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video02",
+        "position": 0.60422,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video72",
+        "position": 0.044137,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video25",
+        "position": 0.429219,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.805921,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video18",
+        "position": 0.591004,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video57",
+        "position": 0.459767,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video59",
+        "position": 0.837805,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.239784,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video25",
+        "position": 0.79762,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video74",
+        "position": 0.910031,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video65",
+        "position": 0.367873,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video44",
+        "position": 0.073832,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.324657,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video64",
+        "position": 0.965895,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video67",
+        "position": 0.68346,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video64",
+        "position": 0.483216,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.606949,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video44",
+        "position": 0.983692,
+        "scores": {
+          "two_structures": 2,
+          "cystic_plate": 1,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.70581,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video39",
+        "position": 0.15756,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video54",
+        "position": 0.822673,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.881865,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video45",
+        "position": 0.140137,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video64",
+        "position": 0.893996,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video51",
+        "position": 0.691195,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.943672,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video51",
+        "position": 0.984597,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video65",
+        "position": 0.538773,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video57",
+        "position": 0.197534,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video73",
+        "position": 0.291015,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.009353,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video76",
+        "position": 0.698619,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video65",
+        "position": 0.79501,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 1,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video64",
+        "position": 0.79942,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video67",
+        "position": 0.56072,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video04",
+        "position": 0.519704,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.771509,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.676355,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video59",
+        "position": 0.959064,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video16",
+        "position": 0.234094,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.794722,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video47",
+        "position": 0.363359,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.235231,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.468205,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.684891,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video72",
+        "position": 0.132594,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.277052,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video51",
+        "position": 0.905155,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 1,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video45",
+        "position": 0.476084,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video16",
+        "position": 0.140418,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video65",
+        "position": 0.832209,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video72",
+        "position": 0.552706,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.238644,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video35",
+        "position": 0.29227,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video76",
+        "position": 0.571574,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video67",
+        "position": 0.744322,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.760408,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video35",
+        "position": 0.687359,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video67",
+        "position": 0.622171,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.716225,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.987135,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video39",
+        "position": 0.530226,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video18",
+        "position": 0.852138,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video28",
+        "position": 0.963834,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video45",
+        "position": 0.892909,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video22",
+        "position": 0.94938,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video51",
+        "position": 0.577776,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video57",
+        "position": 0.572153,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video44",
+        "position": 0.359343,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video25",
+        "position": 0.349986,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video54",
+        "position": 0.508016,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.582361,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.521035,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video64",
+        "position": 0.983019,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video18",
+        "position": 0.04517,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video04",
+        "position": 0.386537,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video28",
+        "position": 0.26373,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.558587,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.64934,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.573908,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video04",
+        "position": 0.419642,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.305252,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video76",
+        "position": 0.976444,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video67",
+        "position": 0.254418,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video18",
+        "position": 0.662613,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.856395,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video54",
+        "position": 0.467751,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.766338,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.549482,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.84319,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.72109,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video16",
+        "position": 0.421448,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video04",
+        "position": 0.822538,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video17",
+        "position": 0.932026,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.593887,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.649394,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.221201,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video72",
+        "position": 0.899963,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video51",
+        "position": 0.555804,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video33",
+        "position": 0.186538,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.374613,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.618103,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video70",
+        "position": 0.184182,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video04",
+        "position": 0.731865,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video57",
+        "position": 0.225552,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video39",
+        "position": 0.353408,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.426124,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video59",
+        "position": 0.331183,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video72",
+        "position": 0.221052,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video47",
+        "position": 0.324304,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video04",
+        "position": 0.569091,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video65",
+        "position": 0.607384,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.591089,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.571685,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video72",
+        "position": 0.51591,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video45",
+        "position": 0.960009,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.345428,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.360759,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video57",
+        "position": 0.849274,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video39",
+        "position": 0.577099,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video02",
+        "position": 0.812617,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video18",
+        "position": 0.094036,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video22",
+        "position": 0.975008,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video02",
+        "position": 0.531194,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video70",
+        "position": 0.948082,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video25",
+        "position": 0.485976,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video44",
+        "position": 0.892953,
+        "scores": {
+          "two_structures": 2,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video76",
+        "position": 0.892232,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video67",
+        "position": 0.985455,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video59",
+        "position": 0.893275,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video16",
+        "position": 0.487119,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video72",
+        "position": 0.641163,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video18",
+        "position": 0.090783,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video70",
+        "position": 0.051953,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video04",
+        "position": 0.975512,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video47",
+        "position": 0.791558,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.963123,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video74",
+        "position": 0.918094,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.990838,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video54",
+        "position": 0.532282,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video18",
+        "position": 0.697265,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video28",
+        "position": 0.04368,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video72",
+        "position": 0.604368,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video72",
+        "position": 0.992751,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.852699,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video54",
+        "position": 0.984002,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video33",
+        "position": 0.875815,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video76",
+        "position": 0.857338,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video67",
+        "position": 0.728822,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.357961,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video22",
+        "position": 0.228211,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video45",
+        "position": 0.36482,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video76",
+        "position": 0.529225,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video76",
+        "position": 0.285632,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.578714,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video04",
+        "position": 0.539587,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video22",
+        "position": 0.533199,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.793877,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video35",
+        "position": 0.919593,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video04",
+        "position": 0.025826,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.352836,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video12",
+        "position": 0.625119,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video04",
+        "position": 0.518418,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video47",
+        "position": 0.533181,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video54",
+        "position": 0.169227,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.385816,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.993873,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 2,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video54",
+        "position": 0.338689,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video65",
+        "position": 0.529707,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.166745,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video72",
+        "position": 0.946419,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video10",
+        "position": 0.54996,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.146665,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.57781,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video17",
+        "position": 0.722439,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video57",
+        "position": 0.770253,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video47",
+        "position": 0.804504,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video35",
+        "position": 0.753207,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video51",
+        "position": 0.946025,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 1,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.270892,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.457873,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video65",
+        "position": 0.430883,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video16",
+        "position": 0.438736,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.893716,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video73",
+        "position": 0.733384,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video73",
+        "position": 0.97738,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video04",
+        "position": 0.223377,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video18",
+        "position": 0.151431,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video44",
+        "position": 0.826607,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video74",
+        "position": 0.480776,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video64",
+        "position": 0.321559,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.724633,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.942579,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video21",
+        "position": 0.489058,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video70",
+        "position": 0.925343,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video02",
+        "position": 0.979334,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video17",
+        "position": 0.559025,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.183138,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video67",
+        "position": 0.985536,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video47",
+        "position": 0.441688,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video12",
+        "position": 0.062104,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.053443,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video73",
+        "position": 0.550388,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video21",
+        "position": 0.41672,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.660495,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video64",
+        "position": 0.851007,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video28",
+        "position": 0.901399,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video57",
+        "position": 0.796925,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.485599,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video51",
+        "position": 0.725722,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 1,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video72",
+        "position": 0.941151,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.907616,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.271948,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.183428,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video64",
+        "position": 0.88624,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video02",
+        "position": 0.593713,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.612464,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video12",
+        "position": 0.958655,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video64",
+        "position": 0.644659,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video57",
+        "position": 0.956587,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video25",
+        "position": 0.977524,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.83397,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.974224,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video21",
+        "position": 0.965959,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video35",
+        "position": 0.860141,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video45",
+        "position": 0.78537,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video28",
+        "position": 0.640754,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video12",
+        "position": 0.312256,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.329438,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video10",
+        "position": 0.560745,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.102925,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video02",
+        "position": 0.104068,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video57",
+        "position": 0.347382,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video54",
+        "position": 0.503344,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video25",
+        "position": 0.901336,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video35",
+        "position": 0.983675,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video63",
+        "position": 0.879585,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video18",
+        "position": 0.954893,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video70",
+        "position": 0.724303,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video73",
+        "position": 0.834096,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video65",
+        "position": 0.68049,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 2,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video64",
+        "position": 0.429784,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video57",
+        "position": 0.56271,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.197584,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.78043,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video16",
+        "position": 0.982631,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video72",
+        "position": 0.690721,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video10",
+        "position": 0.984134,
+        "scores": {
+          "two_structures": 2,
+          "cystic_plate": 1,
+          "hepatocystic_triangle": 2
+        }
+      },
+      {
+        "video_id": "video39",
+        "position": 0.968925,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video76",
+        "position": 0.613922,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video28",
+        "position": 0.967377,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video65",
+        "position": 0.979996,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.122292,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video65",
+        "position": 0.28896,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video70",
+        "position": 0.891836,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video67",
+        "position": 0.500284,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video65",
+        "position": 0.322994,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video70",
+        "position": 0.824823,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video57",
+        "position": 0.969211,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video02",
+        "position": 0.843789,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video70",
+        "position": 0.657289,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video47",
+        "position": 0.961162,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video74",
+        "position": 0.458728,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video47",
+        "position": 0.520017,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video64",
+        "position": 0.335136,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video44",
+        "position": 0.419179,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video59",
+        "position": 0.136739,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.551442,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video44",
+        "position": 0.246574,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video72",
+        "position": 0.375791,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video35",
+        "position": 0.193497,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video28",
+        "position": 0.274207,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.89772,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video74",
+        "position": 0.655703,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.38212,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.76318,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video02",
+        "position": 0.520861,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video51",
+        "position": 0.733424,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 1,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.799762,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 1
+        }
+      },
+      {
+        "video_id": "video58",
+        "position": 0.918717,
+        "scores": {
+          "two_structures": 1,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video64",
+        "position": 0.26827,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video79",
+        "position": 0.072129,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video38",
+        "position": 0.989084,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.2917,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video17",
+        "position": 0.673077,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video35",
+        "position": 0.786131,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video10",
+        "position": 0.224396,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video70",
+        "position": 0.326516,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video04",
+        "position": 0.733152,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.668163,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video73",
+        "position": 0.184394,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video02",
+        "position": 0.437503,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video28",
+        "position": 0.824027,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video57",
+        "position": 0.722001,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video72",
+        "position": 0.137862,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video04",
+        "position": 0.703519,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video70",
+        "position": 0.251195,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video28",
+        "position": 0.747449,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      },
+      {
+        "video_id": "video60",
+        "position": 0.479932,
+        "scores": {
+          "two_structures": 0,
+          "cystic_plate": 0,
+          "hepatocystic_triangle": 0
+        }
+      }
+    ]
+  }
+}

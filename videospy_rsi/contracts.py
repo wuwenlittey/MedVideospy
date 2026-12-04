@@ -18,7 +18,7 @@ PARAMETERS = {
     "tools.clip_skim.max_duration": (0.000001, None),
 }
 ALLOWED_IMPORTS = {"copy", "math", "json", "base64", "io", "numpy", "PIL",
-                   "videospy.tools.inspection", "videospy.utils", "videospy_rsi.runtime"}
+                   "videospy.tools.inspection", "videospy.tools.images", "videospy.utils", "videospy_rsi.runtime"}
 FORBIDDEN_NAMES = {"eval", "exec", "compile", "open", "input", "globals", "locals",
                    "setattr", "delattr", "vars", "__import__", "breakpoint"}
 FORBIDDEN_ATTRS = {"read", "read_text", "read_bytes", "write_text", "write_bytes",
@@ -45,8 +45,12 @@ def check_source(name, source, layer, limits):
         if isinstance(node, ast.ImportFrom) and node.module == "videospy_rsi.runtime" and any(alias.name != "ModelClient" for alias in node.names):
             raise ValueError("Candidates may only import the fixed ModelClient capability")
         if isinstance(node, ast.ImportFrom) and node.module == "videospy.utils" and any(alias.name not in {
-            "parse_video_timestamp", "sampled_subtitles_text", "validate_time_range"} for alias in node.names):
+            "parse_video_timestamp", "sampled_subtitles_text", "validate_time_range", "resolve_clip_range"} for alias in node.names):
             raise ValueError("Candidates may only import video timestamp/subtitle helpers")
+        if isinstance(node, ast.ImportFrom) and node.module == "videospy.tools.images" and any(
+            alias.name != "frame_grid_content" for alias in node.names
+        ):
+            raise ValueError("Candidates may only import the frame grid formatter")
         if isinstance(node, ast.Attribute) and (node.attr.startswith("_")
                                                or node.attr in FORBIDDEN_ATTRS):
             raise ValueError(f"Disallowed attribute: {node.attr}")

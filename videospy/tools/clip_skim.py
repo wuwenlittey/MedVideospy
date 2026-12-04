@@ -8,8 +8,8 @@ from videospy.model import ModelClient
 from .inspection import inspection_prompt, sampling_summary
 from videospy.utils import (
     parse_video_timestamp,
+    resolve_clip_range,
     sampled_subtitles_text,
-    validate_time_range,
 )
 
 
@@ -36,19 +36,20 @@ clip_skim_tool = {
                     ),
                 },
                 "start_time": {
-                    "type": "number",
+                    "type": ["number", "string"],
                     "minimum": 0,
                     "description": (
                         "The clip start time in seconds from the beginning of "
-                        "the video."
+                        "the video, or MM:SS / HH:MM:SS (24:04 = 1444 seconds)."
                     ),
                 },
                 "end_time": {
-                    "type": "number",
+                    "type": ["number", "string"],
                     "exclusiveMinimum": 0,
                     "description": (
                         "The clip end time in seconds from the beginning of the "
-                        "video. It must be greater than start_time. A value past "
+                        "video, or MM:SS / HH:MM:SS (24:04 = 1444 seconds). "
+                        "It must be greater than start_time. A value past "
                         "the video end is clipped."
                     ),
                 },
@@ -60,18 +61,88 @@ clip_skim_tool = {
 }
 
 
-def _sample_frames(video_reader, start_time, end_time, num_frames):
+def _timestamp_for_index(video_reader, index):
+    resolver = getattr(video_reader, "timestamp_for_index", None)
+    return float(resolver(int(index))) if callable(resolver) else int(index) / video_reader.get_avg_fps()
+
+
+def _index_for_timestamp(video_reader, timestamp):
+    resolver = getattr(video_reader, "index_for_timestamp", None)
+    if callable(resolver):
+        return int(resolver(float(timestamp)))
+    fps = video_reader.get_avg_fps()
+    return min(max(int(float(timestamp) * fps), 0), len(video_reader) - 1)
+
+
+def _sample_frame_indices(video_reader, start_time, end_time, num_frames):
+    sampler = getattr(video_reader, "sample_indices", None)
+    if callable(sampler):
+        return np.asarray(sampler(start_time, end_time, num_frames), dtype=int)
     fps = video_reader.get_avg_fps()
     start_frame = min(max(int(start_time * fps), 0), len(video_reader) - 1)
     end_frame = min(max(int(end_time * fps), start_frame), len(video_reader) - 1)
     sample_count = min(end_frame - start_frame + 1, num_frames)
-    frame_indices = np.linspace(start_frame, end_frame, sample_count).astype(int)
-    timestamps = np.array(
-        [index / fps for index in frame_indices],
-        dtype=np.float32,
+    return np.linspace(start_frame, end_frame, sample_count).astype(int)
+
+
+def _sample_frames(video_reader, start_time, end_time, num_frames):
+    frame_indices = _sample_frame_indices(video_reader, start_time, end_time, num_frames)
+    timestamps = np.asarray(
+        [_timestamp_for_index(video_reader, index) for index in frame_indices],
+        dtype=float,
     )
     frames = video_reader.get_batch(frame_indices).asnumpy()
     return frames, timestamps
+
+
+def _sample_multiscale_frames(
+    video_reader, start_time, end_time, *, core_frames,
+    context_frames_each, context_seconds,
+):
+    """Use one batch with labelled before/core/after samples for phase recognition."""
+    video_end = getattr(
+        video_reader,
+        "duration",
+        (len(video_reader) - 1) / video_reader.get_avg_fps(),
+    )
+    before_start = max(0.0, start_time - context_seconds)
+    after_end = min(video_end, end_time + context_seconds)
+    requested = []
+    if context_frames_each and before_start < start_time:
+        requested.extend(
+            (float(value), "before context")
+            for value in np.linspace(
+                before_start, start_time, context_frames_each + 1
+            )[:-1]
+        )
+    requested.extend(
+        (float(value), "core interval")
+        for value in np.linspace(start_time, end_time, core_frames)
+    )
+    if context_frames_each and end_time < after_end:
+        requested.extend(
+            (float(value), "after context")
+            for value in np.linspace(
+                end_time, after_end, context_frames_each + 1
+            )[1:]
+        )
+
+    unique = []
+    seen = set()
+    for timestamp, label in requested:
+        frame_index = _index_for_timestamp(video_reader, timestamp)
+        if frame_index in seen:
+            continue
+        seen.add(frame_index)
+        unique.append((frame_index, label))
+    indices = [frame_index for frame_index, _ in unique]
+    frames = video_reader.get_batch(indices).asnumpy()
+    timestamps = np.array(
+        [_timestamp_for_index(video_reader, frame_index) for frame_index in indices],
+        dtype=float,
+    )
+    labels = [label for _, label in unique]
+    return frames, timestamps, labels
 
 
 def _resize_frames(frames):
@@ -89,15 +160,19 @@ def _resize_frames(frames):
     ]
 
 
-def _frame_content(frames, timestamps):
+def _frame_content(frames, timestamps, labels=None):
     content = []
-    for frame, timestamp in zip(frames, timestamps):
+    labels = labels or [None] * len(timestamps)
+    for frame, timestamp, label in zip(frames, timestamps, labels):
         image_buffer = BytesIO()
         Image.fromarray(frame).save(image_buffer, format="jpeg")
         image_data = base64.b64encode(image_buffer.getvalue()).decode("utf-8")
         content.extend(
             [
-                {"type": "text", "text": f"{timestamp:.1f}s"},
+                {
+                    "type": "text",
+                    "text": f"{timestamp:.1f}s" + (f" [{label}]" if label else ""),
+                },
                 {
                     "type": "image_url",
                     "image_url": {"url": f"data:image/jpeg;base64,{image_data}"},
@@ -122,16 +197,9 @@ def execute_clip_skim(config: dict, parameters: dict) -> str:
         )
     subtitle_context_seconds = config.get("subtitle_context_seconds", 0)
 
-    start_time = parse_video_timestamp(parameters["start_time"])
     requested_end_time = parse_video_timestamp(parameters["end_time"])
     video_reader = parameters["vr"]
-    video_duration = getattr(
-        video_reader,
-        "duration",
-        len(video_reader) / video_reader.get_avg_fps(),
-    )
-    end_time = min(requested_end_time, video_duration)
-    validate_time_range(start_time, end_time, video_duration)
+    start_time, end_time = resolve_clip_range(video_reader, parameters["start_time"], requested_end_time)
     clip_duration = end_time - start_time
     if max_duration is not None and clip_duration > max_duration:
         raise ValueError(
@@ -140,12 +208,33 @@ def execute_clip_skim(config: dict, parameters: dict) -> str:
             "intervals."
         )
 
-    frames, timestamps = _sample_frames(
-        video_reader,
-        start_time,
-        end_time,
-        num_frames,
+    multiscale = (
+        parameters.get("_pr_multiscale") or parameters.get("_sd_multiscale")
     )
+    labels = None
+    if multiscale:
+        core_frames = int(multiscale["core_frames"])
+        context_frames_each = int(multiscale["context_frames_each"])
+        context_seconds = float(multiscale["context_seconds"])
+        if core_frames + 2 * context_frames_each != num_frames:
+            raise ValueError(
+                "Multiscale frame allocation must equal clip_skim.num_frames."
+            )
+        frames, timestamps, labels = _sample_multiscale_frames(
+            video_reader,
+            start_time,
+            end_time,
+            core_frames=core_frames,
+            context_frames_each=context_frames_each,
+            context_seconds=context_seconds,
+        )
+    else:
+        frames, timestamps = _sample_frames(
+            video_reader,
+            start_time,
+            end_time,
+            num_frames,
+        )
     subtitles = sampled_subtitles_text(
         parameters["subtitles"],
         timestamps,
@@ -153,10 +242,11 @@ def execute_clip_skim(config: dict, parameters: dict) -> str:
         context_seconds=subtitle_context_seconds,
         start_time=start_time,
         end_time=end_time,
+        reader=video_reader,
     )
     memory_frames = frames
     frames = _resize_frames(frames)
-    coverage = sampling_summary(timestamps)
+    coverage = sampling_summary(timestamps, reader=video_reader)
     content = [
         {
             "type": "text",
@@ -164,7 +254,14 @@ def execute_clip_skim(config: dict, parameters: dict) -> str:
         }
     ]
     # Image.fromarray(frames[0]).show()
-    content.extend(_frame_content(frames, timestamps))
+    content.extend(_frame_content(frames, timestamps, labels))
+    sampling_instruction = (
+        "Frames labelled [core interval] are the only frames that determine the "
+        "answer. Frames labelled [before context] or [after context] may only "
+        "clarify entry and exit transitions; do not classify an adjacent phase "
+        "as the target. "
+        if multiscale else ""
+    )
     content.append(
         {
             "type": "text",
@@ -173,6 +270,7 @@ def execute_clip_skim(config: dict, parameters: dict) -> str:
                 f"(within ±{subtitle_context_seconds:g}s):\n{subtitles}\n\n"
                 f"{inspection_prompt(parameters)}"
                 "Treat the question only as an inspection goal, not as evidence. "
+                f"{sampling_instruction}"
                 "Do not accept any claim or suggested interpretation in the question "
                 "unless the frames or provided subtitles directly support it. "
                 "For dialogue claims, quote the subtitle, speaker, and timestamp; "
@@ -199,7 +297,6 @@ def execute_clip_skim(config: dict, parameters: dict) -> str:
     response = ModelClient(config["model"]).chat(
         messages=[{"role": "user", "content": content}]
     )
-    observation = response["content"]
     if end_time < requested_end_time:
         interval_status = (
             f"Interval adjusted to video bounds: requested {start_time:.1f}s - "
@@ -212,5 +309,5 @@ def execute_clip_skim(config: dict, parameters: dict) -> str:
         "Inspection mode: clip_skim\n"
         f"{interval_status}Evidence status: coarse clip inspection.\n"
         f"{coverage}"
-        f"{observation}"
+        f"{response['content']}"
     )

@@ -1,0 +1,4 @@
+medvidbench:
+  routing:
+    enabled: true
+    prior_path: benchmark/medvidbench/assets/final_routed_prior_seed42.json

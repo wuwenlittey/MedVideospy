@@ -18,10 +18,10 @@ def test_document_skill_does_not_force_early_stopping(monkeypatch):
     client.chat.side_effect = responses + [{'role': 'assistant', 'content': 'A'}]
     monkeypatch.setattr('videospy.agent.ModelClient', Mock(return_value=client))
     config['agent']['include_subtitles_in_question'] = False
-    agent = VideoSpyAgent(config, 'video', None, '/tmp', [], video_reader=FakeVideoReader())
+    agent = VideoSpyAgent(config, 'video', None, '/tmp', ['frame_inspect'], video_reader=FakeVideoReader())
     agent.tools = [{'type': 'function', 'function': {'name': 'frame_inspect'}}]
     agent._execute_tool_call = Mock(side_effect=[
-        ({'role': 'tool', 'tool_call_id': str(i), 'content': 'The label is visible.' if i == 0 else 'Duplicate `frame_inspect` request.'}, True)
+        ({'role': 'tool', 'name': 'frame_inspect', 'status': 'ok', 'tool_call_id': str(i), 'content': 'The label is visible.' if i == 0 else 'Duplicate `frame_inspect` request.'}, True)
         for i in range(4)])
     result = agent.run('Read the label?')
     assert result.finish_reason == 'reach_max_steps'

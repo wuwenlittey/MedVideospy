@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "protocol": {
+    "name": "fixed_video_holdout",
+    "seed": 42,
+    "source_video_ids": [
+      "001",
+      "002",
+      "004",
+      "007",
+      "011",
+      "013",
+      "015",
+      "016",
+      "018",
+      "023",
+      "027",
+      "031",
+      "043",
+      "047",
+      "063",
+      "074",
+      "086",
+      "autolaparo_04",
+      "autolaparo_07",
+      "autolaparo_09",
+      "autolaparo_12",
+      "autolaparo_17",
+      "autolaparo_21",
+      "grasp_CASE003",
+      "grasp_CASE050",
+      "grasp_CASE053",
+      "multibypass_BBP01",
+      "multibypass_BBP02",
+      "multibypass_BBP03",
+      "multibypass_BBP04",
+      "multibypass_BBP06",
+      "multibypass_BBP07",
+      "multibypass_BBP12",
+      "multibypass_BBP16",
+      "multibypass_BBP17",
+      "multibypass_BBP18",
+      "multibypass_BBP20",
+      "multibypass_BBP21",
+      "multibypass_BBP22",
+      "multibypass_BBP23",
+      "multibypass_BBP26",
+      "multibypass_BBP28",
+      "multibypass_BBP29",
+      "multibypass_BBP30",
+      "multibypass_BBP31",
+      "multibypass_BBP32",
+      "multibypass_BBP34",
+      "multibypass_BBP39",
+      "multibypass_BBP52",
+      "multibypass_BBP55",
+      "multibypass_BBP59",
+      "multibypass_BBP65",
+      "multibypass_BBP66",
+      "multibypass_SBP01",
+      "multibypass_SBP02",
+      "multibypass_SBP04",
+      "multibypass_SBP08",
+      "multibypass_SBP15",
+      "multibypass_SBP20",
+      "multibypass_SBP22",
+      "multibypass_SBP32",
+      "multibypass_SBP45",
+      "multibypass_SBP57",
+      "multibypass_SBP59",
+      "multibypass_SBP64",
+      "pitvqa_video_07",
+      "pitvqa_video_23",
+      "pitvqa_video_25"
+    ],
+    "total_medhorizon_videos": 340,
+    "source_union_videos": 68,
+    "source_ir_videos": 20,
+    "source_ir_questions": 69,
+    "test_ir_videos": 48,
+    "test_ir_questions": 166
+  },
+  "datasets": {
+    "tmvp": {
+      "perfusionneedlespacersuturing": {
+        "phase": "Perfusion Needle Spacer Suturing",
+        "support_questions": 6,
+        "support_videos": 6,
+        "instrument_questions": {
+          "Aspirator": 3,
+          "Small Needle Holder": 3
+        }
+      },
+      "leftatriumsuturing": {
+        "phase": "Left Atrium Suturing",
+        "support_questions": 12,
+        "support_videos": 12,
+        "instrument_questions": {
+          "Endotherm Knife": 1,
+          "Needle Holder": 10,
+          "Small Needle Holder": 1
+        }
+      },
+      "veindissection": {
+        "phase": "Vein Dissection",
+        "support_questions": 8,
+        "support_videos": 8,
+        "instrument_questions": {
+          "Aspirator": 8
+        }
+      },
+      "leftheartdrainplacement": {
+        "phase": "Left Heart Drain Placement",
+        "support_questions": 8,
+        "support_videos": 8,
+        "instrument_questions": {
+          "Knife": 5,
+          "Occlusion Forceps": 3
+        }
+      },
+      "pericardialsuspension": {
+        "phase": "Pericardial Suspension",
+        "support_questions": 8,
+        "support_videos": 8,
+        "instrument_questions": {
+          "Endotherm Knife": 4,
+          "Needle Holder": 4
+        }
+      },
+      "aorticclamping": {
+        "phase": "Aortic Clamping",
+        "support_questions": 6,
+        "support_videos": 6,
+        "instrument_questions": {
+          "Aspirator": 3,
+          "Occlusion Forceps": 3
+        }
+      },
+      "leftatriumdissection": {
+        "phase": "Left Atrium Dissection",
+        "support_questions": 4,
+        "support_videos": 4,
+        "instrument_questions": {
+          "Knife": 3,
+          "Scissor": 1
+        }
+      },
+      "pericardialhemostasissuturing": {
+        "phase": "Pericardial Hemostasis Suturing",
+        "support_questions": 1,
+        "support_videos": 1,
+        "instrument_questions": {
+          "Endotherm Knife": 1
+        }
+      },
+      "mitralvalverepairmitralvalvuloplasty": {
+        "phase": "Mitral Valve Repair (Mitral Valvuloplasty)",
+        "support_questions": 6,
+        "support_videos": 6,
+        "instrument_questions": {
+          "Atrial Retractor": 6
+        }
+      },
+      "preparation": {
+        "phase": "Preparation",
+        "support_questions": 4,
+        "support_videos": 4,
+        "instrument_questions": {
+          "Aspirator": 3,
+          "Endotherm Knife": 1
+        }
+      }
+    },
+    "grasp": {
+      "pediclecontrol": {
+        "phase": "Pedicle Control",
+        "support_questions": 1,
+        "support_videos": 1,
+        "instrument_questions": {
+          "Bipolar Forceps": 1
+        }
+      },
+      "dorsalvenouscomplex": {
+        "phase": "Dorsal Venous Complex",
+        "support_questions": 1,
+        "support_videos": 1,
+        "instrument_questions": {
+          "Large Needle Driver": 1
+        }
+      },
+      "idle": {
+        "phase": "Idle",
+        "support_questions": 1,
+        "support_videos": 1,
+        "instrument_questions": {
+          "Prograsp Forceps": 1
+        }
+      },
+      "rightpelvicandiliaclymphnodedissection": {
+        "phase": "Right Pelvic and Iliac Lymph Node Dissection",
+        "support_questions": 1,
+        "support_videos": 1,
+        "instrument_questions": {
+          "Prograsp Forceps": 1
+        }
+      },
+      "retziusspace": {
+        "phase": "Retzius Space",
+        "support_questions": 1,
+        "support_videos": 1,
+        "instrument_questions": {
+          "Monopolar Curved Scissors": 1
+        }
+      },
+      "bladderneckreconstruction": {
+        "phase": "Bladder Neck Reconstruction",
+        "support_questions": 1,
+        "support_videos": 1,
+        "instrument_questions": {
+          "Large Needle Driver": 1
+        }
+      }
+    }
+  }
+}

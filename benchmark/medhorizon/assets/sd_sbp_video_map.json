@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "method": "global_minimum_absolute_duration_sbp_only",
+  "metadata_videos": 59,
+  "candidate_files": 70,
+  "median_duration_error_seconds": 0.9600000000000364,
+  "max_duration_error_seconds": 84.96000000000004,
+  "mappings": {
+    "multibypass_SBP01": {
+      "original_video_path": "multibypass/SBP01.mp4",
+      "resolved_video_path": "multibypass/SBP01.mp4",
+      "declared_duration_seconds": 5140.0,
+      "actual_duration_seconds": 5141.4,
+      "duration_error_seconds": 1.3999999999996362
+    },
+    "multibypass_SBP02": {
+      "original_video_path": "multibypass/SBP02.mp4",
+      "resolved_video_path": "multibypass/SBP31.mp4",
+      "declared_duration_seconds": 7235.0,
+      "actual_duration_seconds": 7235.72,
+      "duration_error_seconds": 0.7200000000002547
+    },
+    "multibypass_SBP04": {
+      "original_video_path": "multibypass/SBP04.mp4",
+      "resolved_video_path": "multibypass/SBP03.mp4",
+      "declared_duration_seconds": 7630.0,
+      "actual_duration_seconds": 7629.96,
+      "duration_error_seconds": 0.03999999999996362
+    },
+    "multibypass_SBP05": {
+      "original_video_path": "multibypass/SBP05.mp4",
+      "resolved_video_path": "multibypass/SBP04.mp4",
+      "declared_duration_seconds": 4151.0,
+      "actual_duration_seconds": 4150.96,
+      "duration_error_seconds": 0.03999999999996362
+    },
+    "multibypass_SBP06": {
+      "original_video_path": "multibypass/SBP06.mp4",
+      "resolved_video_path": "multibypass/SBP05.mp4",
+      "declared_duration_seconds": 4406.0,
+      "actual_duration_seconds": 4405.96,
+      "duration_error_seconds": 0.03999999999996362
+    },
+    "multibypass_SBP07": {
+      "original_video_path": "multibypass/SBP07.mp4",
+      "resolved_video_path": "multibypass/SBP06.mp4",
+      "declared_duration_seconds": 4830.0,
+      "actual_duration_seconds": 4830.52,
+      "duration_error_seconds": 0.5200000000004366
+    },
+    "multibypass_SBP08": {
+      "original_video_path": "multibypass/SBP08.mp4",
+      "resolved_video_path": "multibypass/SBP07.mp4",
+      "declared_duration_seconds": 2611.0,
+      "actual_duration_seconds": 2610.96,
+      "duration_error_seconds": 0.03999999999996362
+    },
+    "multibypass_SBP09": {
+      "original_video_path": "multibypass/SBP09.mp4",
+      "resolved_video_path": "multibypass/SBP08.mp4",
+      "declared_duration_seconds": 4212.0,
+      "actual_duration_seconds": 4211.96,
+      "duration_error_seconds": 0.03999999999996362
+    },
+    "multibypass_SBP10": {
+      "original_video_path": "multibypass/SBP10.mp4",
+      "resolved_video_path": "multibypass/SBP09.mp4",
+      "declared_duration_seconds": 5792.0,
+      "actual_duration_seconds": 5791.96,
+      "duration_error_seconds": 0.03999999999996362
+    },
+    "multibypass_SBP11": {
+      "original_video_path": "multibypass/SBP11.mp4",
+      "resolved_video_path": "multibypass/SBP10.mp4",
+      "declared_duration_seconds": 5007.0,
+      "actual_duration_seconds": 5006.96,
+      "duration_error_seconds": 0.03999999999996362
+    },
+    "multibypass_SBP12": {
+      "original_video_path": "multibypass/SBP12.mp4",
+      "resolved_video_path": "multibypass/SBP11.mp4",
+      "declared_duration_seconds": 7579.0,
+      "actual_duration_seconds": 7580.32,
+      "duration_error_seconds": 1.319999999999709
+    },
+    "multibypass_SBP14": {
+      "original_video_path": "multibypass/SBP14.mp4",
+      "resolved_video_path": "multibypass/SBP12.mp4",
+      "declared_duration_seconds": 5147.0,
+      "actual_duration_seconds": 5148.4,
+      "duration_error_seconds": 1.3999999999996362
+    },
+    "multibypass_SBP15": {
+      "original_video_path": "multibypass/SBP15.mp4",
+      "resolved_video_path": "multibypass/SBP13.mp4",
+      "declared_duration_seconds": 3804.0,
+      "actual_duration_seconds": 3805.0,
+      "duration_error_seconds": 1.0
+    },
+    "multibypass_SBP16": {
+      "original_video_path": "multibypass/SBP16.mp4",
+      "resolved_video_path": "multibypass/SBP14.mp4",
+      "declared_duration_seconds": 3072.0,
+      "actual_duration_seconds": 3074.04,
+      "duration_error_seconds": 2.0399999999999636
+    },
+    "multibypass_SBP17": {
+      "original_video_path": "multibypass/SBP17.mp4",
+      "resolved_video_path": "multibypass/SBP15.mp4",
+      "declared_duration_seconds": 7844.0,
+      "actual_duration_seconds": 7845.8,
+      "duration_error_seconds": 1.800000000000182
+    },
+    "multibypass_SBP19": {
+      "original_video_path": "multibypass/SBP19.mp4",
+      "resolved_video_path": "multibypass/SBP17.mp4",
+      "declared_duration_seconds": 7863.0,
+      "actual_duration_seconds": 7864.0,
+      "duration_error_seconds": 1.0
+    },
+    "multibypass_SBP20": {
+      "original_video_path": "multibypass/SBP20.mp4",
+      "resolved_video_path": "multibypass/SBP18.mp4",
+      "declared_duration_seconds": 7485.0,
+      "actual_duration_seconds": 7484.96,
+      "duration_error_seconds": 0.03999999999996362
+    },
+    "multibypass_SBP21": {
+      "original_video_path": "multibypass/SBP21.mp4",
+      "resolved_video_path": "multibypass/SBP19.mp4",
+      "declared_duration_seconds": 4849.0,
+      "actual_duration_seconds": 4851.04,
+      "duration_error_seconds": 2.0399999999999636
+    },
+    "multibypass_SBP22": {
+      "original_video_path": "multibypass/SBP22.mp4",
+      "resolved_video_path": "multibypass/SBP20.mp4",
+      "declared_duration_seconds": 10555.0,
+      "actual_duration_seconds": 10557.04,
+      "duration_error_seconds": 2.040000000000873
+    },
+    "multibypass_SBP23": {
+      "original_video_path": "multibypass/SBP23.mp4",
+      "resolved_video_path": "multibypass/SBP21.mp4",
+      "declared_duration_seconds": 10705.0,
+      "actual_duration_seconds": 10706.64,
+      "duration_error_seconds": 1.639999999999418
+    },
+    "multibypass_SBP24": {
+      "original_video_path": "multibypass/SBP24.mp4",
+      "resolved_video_path": "multibypass/SBP22.mp4",
+      "declared_duration_seconds": 6082.0,
+      "actual_duration_seconds": 6082.88,
+      "duration_error_seconds": 0.8800000000001091
+    },
+    "multibypass_SBP25": {
+      "original_video_path": "multibypass/SBP25.mp4",
+      "resolved_video_path": "multibypass/SBP23.mp4",
+      "declared_duration_seconds": 6264.0,
+      "actual_duration_seconds": 6265.04,
+      "duration_error_seconds": 1.0399999999999636
+    },
+    "multibypass_SBP26": {
+      "original_video_path": "multibypass/SBP26.mp4",
+      "resolved_video_path": "multibypass/SBP24.mp4",
+      "declared_duration_seconds": 7700.0,
+      "actual_duration_seconds": 7701.04,
+      "duration_error_seconds": 1.0399999999999636
+    },
+    "multibypass_SBP28": {
+      "original_video_path": "multibypass/SBP28.mp4",
+      "resolved_video_path": "multibypass/SBP26.mp4",
+      "declared_duration_seconds": 6733.0,
+      "actual_duration_seconds": 6733.96,
+      "duration_error_seconds": 0.9600000000000364
+    },
+    "multibypass_SBP29": {
+      "original_video_path": "multibypass/SBP29.mp4",
+      "resolved_video_path": "multibypass/SBP27.mp4",
+      "declared_duration_seconds": 3621.0,
+      "actual_duration_seconds": 3620.96,
+      "duration_error_seconds": 0.03999999999996362
+    },
+    "multibypass_SBP31": {
+      "original_video_path": "multibypass/SBP31.mp4",
+      "resolved_video_path": "multibypass/SBP28.mp4",
+      "declared_duration_seconds": 6263.0,
+      "actual_duration_seconds": 6262.96,
+      "duration_error_seconds": 0.03999999999996362
+    },
+    "multibypass_SBP32": {
+      "original_video_path": "multibypass/SBP32.mp4",
+      "resolved_video_path": "multibypass/SBP29.mp4",
+      "declared_duration_seconds": 8125.0,
+      "actual_duration_seconds": 8124.96,
+      "duration_error_seconds": 0.03999999999996362
+    },
+    "multibypass_SBP33": {
+      "original_video_path": "multibypass/SBP33.mp4",
+      "resolved_video_path": "multibypass/SBP30.mp4",
+      "declared_duration_seconds": 3958.0,
+      "actual_duration_seconds": 3958.04,
+      "duration_error_seconds": 0.03999999999996362
+    },
+    "multibypass_SBP36": {
+      "original_video_path": "multibypass/SBP36.mp4",
+      "resolved_video_path": "multibypass/SBP02.mp4",
+      "declared_duration_seconds": 7235.0,
+      "actual_duration_seconds": 7236.96,
+      "duration_error_seconds": 1.9600000000000364
+    },
+    "multibypass_SBP37": {
+      "original_video_path": "multibypass/SBP37.mp4",
+      "resolved_video_path": "multibypass/SBP32.mp4",
+      "declared_duration_seconds": 8018.0,
+      "actual_duration_seconds": 8017.96,
+      "duration_error_seconds": 0.03999999999996362
+    },
+    "multibypass_SBP38": {
+      "original_video_path": "multibypass/SBP38.mp4",
+      "resolved_video_path": "multibypass/SBP33.mp4",
+      "declared_duration_seconds": 7965.0,
+      "actual_duration_seconds": 7966.4,
+      "duration_error_seconds": 1.3999999999996362
+    },
+    "multibypass_SBP39": {
+      "original_video_path": "multibypass/SBP39.mp4",
+      "resolved_video_path": "multibypass/SBP34.mp4",
+      "declared_duration_seconds": 10249.0,
+      "actual_duration_seconds": 10249.16,
+      "duration_error_seconds": 0.15999999999985448
+    },
+    "multibypass_SBP40": {
+      "original_video_path": "multibypass/SBP40.mp4",
+      "resolved_video_path": "multibypass/SBP35.mp4",
+      "declared_duration_seconds": 9744.0,
+      "actual_duration_seconds": 9744.8,
+      "duration_error_seconds": 0.7999999999992724
+    },
+    "multibypass_SBP41": {
+      "original_video_path": "multibypass/SBP41.mp4",
+      "resolved_video_path": "multibypass/SBP36.mp4",
+      "declared_duration_seconds": 5768.0,
+      "actual_duration_seconds": 5769.48,
+      "duration_error_seconds": 1.4799999999995634
+    },
+    "multibypass_SBP42": {
+      "original_video_path": "multibypass/SBP42.mp4",
+      "resolved_video_path": "multibypass/SBP37.mp4",
+      "declared_duration_seconds": 5310.0,
+      "actual_duration_seconds": 5311.6,
+      "duration_error_seconds": 1.6000000000003638
+    },
+    "multibypass_SBP43": {
+      "original_video_path": "multibypass/SBP43.mp4",
+      "resolved_video_path": "multibypass/SBP38.mp4",
+      "declared_duration_seconds": 6738.0,
+      "actual_duration_seconds": 6738.48,
+      "duration_error_seconds": 0.47999999999956344
+    },
+    "multibypass_SBP45": {
+      "original_video_path": "multibypass/SBP45.mp4",
+      "resolved_video_path": "multibypass/SBP39.mp4",
+      "declared_duration_seconds": 6777.0,
+      "actual_duration_seconds": 6777.16,
+      "duration_error_seconds": 0.15999999999985448
+    },
+    "multibypass_SBP46": {
+      "original_video_path": "multibypass/SBP46.mp4",
+      "resolved_video_path": "multibypass/SBP40.mp4",
+      "declared_duration_seconds": 5445.0,
+      "actual_duration_seconds": 5446.32,
+      "duration_error_seconds": 1.319999999999709
+    },
+    "multibypass_SBP47": {
+      "original_video_path": "multibypass/SBP47.mp4",
+      "resolved_video_path": "multibypass/SBP41.mp4",
+      "declared_duration_seconds": 4655.0,
+      "actual_duration_seconds": 4739.96,
+      "duration_error_seconds": 84.96000000000004
+    },
+    "multibypass_SBP48": {
+      "original_video_path": "multibypass/SBP48.mp4",
+      "resolved_video_path": "multibypass/SBP42.mp4",
+      "declared_duration_seconds": 7916.0,
+      "actual_duration_seconds": 7941.96,
+      "duration_error_seconds": 25.960000000000036
+    },
+    "multibypass_SBP49": {
+      "original_video_path": "multibypass/SBP49.mp4",
+      "resolved_video_path": "multibypass/SBP43.mp4",
+      "declared_duration_seconds": 10541.0,
+      "actual_duration_seconds": 10540.96,
+      "duration_error_seconds": 0.040000000000873115
+    },
+    "multibypass_SBP50": {
+      "original_video_path": "multibypass/SBP50.mp4",
+      "resolved_video_path": "multibypass/SBP44.mp4",
+      "declared_duration_seconds": 8597.0,
+      "actual_duration_seconds": 8598.96,
+      "duration_error_seconds": 1.9599999999991269
+    },
+    "multibypass_SBP51": {
+      "original_video_path": "multibypass/SBP51.mp4",
+      "resolved_video_path": "multibypass/SBP45.mp4",
+      "declared_duration_seconds": 8422.0,
+      "actual_duration_seconds": 8424.96,
+      "duration_error_seconds": 2.959999999999127
+    },
+    "multibypass_SBP52": {
+      "original_video_path": "multibypass/SBP52.mp4",
+      "resolved_video_path": "multibypass/SBP46.mp4",
+      "declared_duration_seconds": 9017.0,
+      "actual_duration_seconds": 9018.96,
+      "duration_error_seconds": 1.9599999999991269
+    },
+    "multibypass_SBP54": {
+      "original_video_path": "multibypass/SBP54.mp4",
+      "resolved_video_path": "multibypass/SBP48.mp4",
+      "declared_duration_seconds": 7050.0,
+      "actual_duration_seconds": 7050.0,
+      "duration_error_seconds": 0.0
+    },
+    "multibypass_SBP55": {
+      "original_video_path": "multibypass/SBP55.mp4",
+      "resolved_video_path": "multibypass/SBP49.mp4",
+      "declared_duration_seconds": 6160.0,
+      "actual_duration_seconds": 6160.0,
+      "duration_error_seconds": 0.0
+    },
+    "multibypass_SBP57": {
+      "original_video_path": "multibypass/SBP57.mp4",
+      "resolved_video_path": "multibypass/SBP51.mp4",
+      "declared_duration_seconds": 4836.0,
+      "actual_duration_seconds": 4836.0,
+      "duration_error_seconds": 0.0
+    },
+    "multibypass_SBP58": {
+      "original_video_path": "multibypass/SBP58.mp4",
+      "resolved_video_path": "multibypass/SBP52.mp4",
+      "declared_duration_seconds": 10644.0,
+      "actual_duration_seconds": 10644.0,
+      "duration_error_seconds": 0.0
+    },
+    "multibypass_SBP59": {
+      "original_video_path": "multibypass/SBP59.mp4",
+      "resolved_video_path": "multibypass/SBP53.mp4",
+      "declared_duration_seconds": 4902.0,
+      "actual_duration_seconds": 4903.0,
+      "duration_error_seconds": 1.0
+    },
+    "multibypass_SBP60": {
+      "original_video_path": "multibypass/SBP60.mp4",
+      "resolved_video_path": "multibypass/SBP54.mp4",
+      "declared_duration_seconds": 8338.0,
+      "actual_duration_seconds": 8338.96,
+      "duration_error_seconds": 0.9599999999991269
+    },
+    "multibypass_SBP61": {
+      "original_video_path": "multibypass/SBP61.mp4",
+      "resolved_video_path": "multibypass/SBP55.mp4",
+      "declared_duration_seconds": 4801.0,
+      "actual_duration_seconds": 4802.0,
+      "duration_error_seconds": 1.0
+    },
+    "multibypass_SBP62": {
+      "original_video_path": "multibypass/SBP62.mp4",
+      "resolved_video_path": "multibypass/SBP56.mp4",
+      "declared_duration_seconds": 3671.0,
+      "actual_duration_seconds": 3671.96,
+      "duration_error_seconds": 0.9600000000000364
+    },
+    "multibypass_SBP63": {
+      "original_video_path": "multibypass/SBP63.mp4",
+      "resolved_video_path": "multibypass/SBP57.mp4",
+      "declared_duration_seconds": 7328.0,
+      "actual_duration_seconds": 7327.96,
+      "duration_error_seconds": 0.03999999999996362
+    },
+    "multibypass_SBP64": {
+      "original_video_path": "multibypass/SBP64.mp4",
+      "resolved_video_path": "multibypass/SBP58.mp4",
+      "declared_duration_seconds": 5802.0,
+      "actual_duration_seconds": 5803.0,
+      "duration_error_seconds": 1.0
+    },
+    "multibypass_SBP65": {
+      "original_video_path": "multibypass/SBP65.mp4",
+      "resolved_video_path": "multibypass/SBP59.mp4",
+      "declared_duration_seconds": 8849.0,
+      "actual_duration_seconds": 8847.96,
+      "duration_error_seconds": 1.0400000000008731
+    },
+    "multibypass_SBP66": {
+      "original_video_path": "multibypass/SBP66.mp4",
+      "resolved_video_path": "multibypass/SBP60.mp4",
+      "declared_duration_seconds": 7212.0,
+      "actual_duration_seconds": 7210.96,
+      "duration_error_seconds": 1.0399999999999636
+    },
+    "multibypass_SBP67": {
+      "original_video_path": "multibypass/SBP67.mp4",
+      "resolved_video_path": "multibypass/SBP61.mp4",
+      "declared_duration_seconds": 5795.0,
+      "actual_duration_seconds": 5796.0,
+      "duration_error_seconds": 1.0
+    },
+    "multibypass_SBP68": {
+      "original_video_path": "multibypass/SBP68.mp4",
+      "resolved_video_path": "multibypass/SBP62.mp4",
+      "declared_duration_seconds": 6540.0,
+      "actual_duration_seconds": 6540.0,
+      "duration_error_seconds": 0.0
+    },
+    "multibypass_SBP70": {
+      "original_video_path": "multibypass/SBP70.mp4",
+      "resolved_video_path": "multibypass/SBP64.mp4",
+      "declared_duration_seconds": 2446.0,
+      "actual_duration_seconds": 2449.0,
+      "duration_error_seconds": 3.0
+    }
+  }
+}

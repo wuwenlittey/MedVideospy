@@ -1,22 +1,9 @@
-import base64
-from io import BytesIO
-
 import numpy as np
-from PIL import Image
 
 from videospy.model import ModelClient
+from .images import frame_grid_content
 from .inspection import inspection_prompt, sampling_summary
 from videospy.utils import sampled_subtitles_text
-
-
-def _encode_image(frame: np.ndarray) -> dict:
-    image_buffer = BytesIO()
-    Image.fromarray(frame).save(image_buffer, format="jpeg")
-    image_data = base64.b64encode(image_buffer.getvalue()).decode("utf-8")
-    return {
-        "type": "image_url",
-        "image_url": {"url": f"data:image/jpeg;base64,{image_data}"},
-    }
 
 
 overview_tool = {
@@ -70,10 +57,22 @@ def execute_overview(config: dict, parameters: dict) -> str:
         else total_frames
     )
 
-    frame_indices = np.linspace(0, total_frames - 1, num_frames).astype(int)
+    sampler = getattr(video_reader, "sample_indices", None)
+    frame_indices = np.asarray(
+        sampler(0.0, duration, num_frames)
+        if callable(sampler)
+        else np.linspace(0, total_frames - 1, num_frames).astype(int),
+        dtype=int,
+    )
+    timestamp_for_index = getattr(video_reader, "timestamp_for_index", None)
     timestamps = np.array(
-        [index / video_reader.get_avg_fps() for index in frame_indices],
-        dtype=np.float32,
+        [
+            timestamp_for_index(int(index))
+            if callable(timestamp_for_index)
+            else index / video_reader.get_avg_fps()
+            for index in frame_indices
+        ],
+        dtype=float,
     )
     subtitle_context_seconds = config.get("subtitle_context_seconds", 0)
     subtitles = sampled_subtitles_text(
@@ -83,26 +82,11 @@ def execute_overview(config: dict, parameters: dict) -> str:
         context_seconds=subtitle_context_seconds,
         start_time=0,
         end_time=duration,
+        reader=video_reader,
     )
     timestamp_values = ", ".join(f"{timestamp:.1f}s" for timestamp in timestamps)
-    coverage = sampling_summary(timestamps)
+    coverage = sampling_summary(timestamps, reader=video_reader)
     frames = video_reader.get_batch(frame_indices).asnumpy()
-
-    _, height, width, _ = frames.shape
-    scale = 256 / min(height, width)
-    target_height = max(1, int(round(height * scale)))
-    target_width = max(1, int(round(width * scale)))
-    frames = np.stack(
-        [
-            np.array(
-                Image.fromarray(frame).resize(
-                    (target_width, target_height), Image.BICUBIC
-                )
-            )
-            for frame in frames
-        ],
-        axis=0,
-    )
 
     content = [
         {
@@ -114,38 +98,7 @@ def execute_overview(config: dict, parameters: dict) -> str:
             ),
         }
     ]
-    # Image.fromarray(frames[0]).show()
-    if num_frames >= 8:
-        _, height, width, channels = frames.shape
-        timestamp_grids = timestamps.reshape(-1, 2, 4)
-        frame_grids = frames.reshape(-1, 2, 4, height, width, channels)
-        frame_grids = frame_grids.transpose(0, 1, 3, 2, 4, 5).reshape(
-            -1, 2 * height, 4 * width, channels
-        )
-        for frame, timestamp_grid in zip(frame_grids, timestamp_grids):
-            row_1 = ", ".join(f"{value:.1f}s" for value in timestamp_grid[0])
-            row_2 = ", ".join(f"{value:.1f}s" for value in timestamp_grid[1])
-            content.extend(
-                [
-                    {
-                        "type": "text",
-                        "text": (
-                            f"[{timestamp_grid[0, 0]:.1f}s - "
-                            f"{timestamp_grid[-1, -1]:.1f}s]:\n"
-                            f"Timestamp Matrix:\n[[{row_1}],\n[{row_2}]]\n"
-                        ),
-                    },
-                    _encode_image(frame),
-                ]
-            )
-    else:
-        for frame, timestamp in zip(frames, timestamps):
-            content.extend(
-                [
-                    {"type": "text", "text": f"{timestamp:.1f}s"},
-                    _encode_image(frame),
-                ]
-            )
+    content.extend(frame_grid_content(frames, timestamps))
 
     content.append(
         {

@@ -128,12 +128,19 @@ def load_evaluation_llm_config() -> dict:
         raise ValueError("evaluation.llm.enable_thinking must be a boolean.")
     if type(settings["timeout"]) not in (int, float) or not 0 < settings["timeout"] < float("inf"):
         raise ValueError("evaluation.llm.timeout must be a positive finite number.")
+    def resolve(value):
+        if not isinstance(value, str):
+            return value
+        if value.startswith("MEDVIDBENCH_JUDGE_") and not os.getenv(value):
+            raise ValueError(f"Set environment variable {value}; see .env.example.")
+        return os.getenv(value) or value
+
     return {
         **settings,
         "config_path": str(config_path),
-        "model": llm.get("model") or DEFAULT_EVALUATION_MODEL,
-        "api_base": llm.get("api_base"),
-        "api_key": llm.get("api_key"),
+        "model": resolve(llm.get("model")) or DEFAULT_EVALUATION_MODEL,
+        "api_base": resolve(llm.get("api_base")),
+        "api_key": resolve(llm.get("api_key")),
     }
 
 

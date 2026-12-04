@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "protocol": {
+    "name": "video_summary_template_prior_seed42",
+    "source_manifest": "experiments/data_splits/main/medvidbench/video_summary_template_source_seed42.json",
+    "test_manifest": "experiments/data_splits/main/medvidbench/video_summary_template_test_seed42.json",
+    "source_questions": 290,
+    "test_questions": 290,
+    "source_videos": 25,
+    "test_videos": 24,
+    "video_overlap": 0,
+    "policy": "Source-only modular answer templates; no held-out answer text is read at inference."
+  },
+  "video_summary_templates": {
+    "CholecT50": {
+      "procedure": "laparoscopic cholecystectomy",
+      "support_videos": 20,
+      "support_questions": 68,
+      "mean_reference_words": 80.37,
+      "confidence": "full",
+      "ordered_modules": {
+        "exposure_retraction": {
+          "instruction": "[Exposure] State what the grasper retracts and which anatomy becomes visible.",
+          "support_questions": 68,
+          "support_videos": 20,
+          "question_ratio": 1.0
+        },
+        "calot_dissection": {
+          "instruction": "[Triangle dissection] Describe dissection around the infundibulum, cystic duct, or cystic artery only if observed.",
+          "support_questions": 38,
+          "support_videos": 17,
+          "question_ratio": 0.558824
+        },
+        "clipping_cutting": {
+          "instruction": "[Clipping/cutting] Identify any structure clipped or divided and preserve its temporal order.",
+          "support_questions": 37,
+          "support_videos": 15,
+          "question_ratio": 0.544118
+        },
+        "gallbladder_dissection": {
+          "instruction": "[Gallbladder dissection] Summarize separation of the gallbladder from the liver bed and the instruments used.",
+          "support_questions": 49,
+          "support_videos": 20,
+          "question_ratio": 0.720588
+        },
+        "packaging": {
+          "instruction": "[Packaging] Describe introduction, opening, and loading of the specimen bag only when visible.",
+          "support_questions": 43,
+          "support_videos": 19,
+          "question_ratio": 0.632353
+        },
+        "cleaning_hemostasis": {
+          "instruction": "[Cleaning/hemostasis] Mention irrigation, aspiration, coagulation, or inspection of the operative bed when present.",
+          "support_questions": 46,
+          "support_videos": 19,
+          "question_ratio": 0.676471
+        },
+        "extraction": {
+          "instruction": "[Extraction] State whether and how the bagged specimen is withdrawn; do not infer completion without evidence.",
+          "support_questions": 26,
+          "support_videos": 15,
+          "question_ratio": 0.382353
+        }
+      },
+      "output_rule": "Write one concise chronological paragraph. Include only visually supported modules; name instruments, anatomy, action, and immediate result when visible."
+    },
+    "CoPESD": {
+      "procedure": "endoscopic submucosal dissection",
+      "support_videos": 5,
+      "support_questions": 222,
+      "mean_reference_words": 23.78,
+      "confidence": "partial",
+      "ordered_modules": {
+        "position": {
+          "instruction": "[Position] Describe how forceps and/or knife position or reposition the mucosal flap.",
+          "support_questions": 43,
+          "support_videos": 2,
+          "question_ratio": 0.193694
+        },
+        "retract": {
+          "instruction": "[Retraction] Describe flap-edge retraction and the instrument combination when visible.",
+          "support_questions": 206,
+          "support_videos": 5,
+          "question_ratio": 0.927928
+        },
+        "lift": {
+          "instruction": "[Lift] Mention lifting or elevation of the flap only when directly observed.",
+          "support_questions": 64,
+          "support_videos": 4,
+          "question_ratio": 0.288288
+        },
+        "stabilize": {
+          "instruction": "[Stabilize] Describe stabilization of the flap and its purpose in maintaining the dissection plane.",
+          "support_questions": 29,
+          "support_videos": 4,
+          "question_ratio": 0.130631
+        },
+        "dissect": {
+          "instruction": "[Dissection] Summarize knife dissection of flap or submucosal tissue and any repeated manipulation cycle.",
+          "support_questions": 221,
+          "support_videos": 5,
+          "question_ratio": 0.995495
+        }
+      },
+      "output_rule": "Write one concise chronological paragraph. Include only visually supported modules; name instruments, anatomy, action, and immediate result when visible."
+    }
+  }
+}
